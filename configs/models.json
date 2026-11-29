@@ -1,5 +1,5 @@
 {
-  "_note": "Vertex model ids and regions must match what Model Garden shows for your project; override with --model-id / --location if they differ. Prices are USD per 1M tokens (Vertex list prices, checked 2026-11-28) and only feed the cost estimate.",
+  "_note": "Vertex model ids and regions must match what Model Garden shows for your project; override with --model-id / --location if they differ. Prices are USD per 1M tokens (Vertex list prices, checked 2026-11-28) and only feed the cost estimate. claude-haiku-4.5 runs with extended thinking off (the paper's no-reasoning setting); gemini-2.5-flash is the fallback if Claude is not enabled.",
   "models": {
     "gpt-oss-120b": {
       "backend": "vertex",
@@ -8,7 +8,22 @@
       "reasoning_effort": "medium",
       "temperature": 0.3,
       "max_tokens": 4096,
-      "price_per_million": {"input": 0.09, "output": 0.36}
+      "price_per_million": {
+        "input": 0.09,
+        "output": 0.36
+      }
+    },
+    "gpt-oss-120b-low": {
+      "backend": "vertex",
+      "model": "openai/gpt-oss-120b-maas",
+      "location": "global",
+      "reasoning_effort": "low",
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "price_per_million": {
+        "input": 0.09,
+        "output": 0.36
+      }
     },
     "qwen3-235b": {
       "backend": "vertex",
@@ -16,7 +31,10 @@
       "location": "global",
       "temperature": 0.3,
       "max_tokens": 2048,
-      "price_per_million": {"input": 0.22, "output": 0.88}
+      "price_per_million": {
+        "input": 0.22,
+        "output": 0.88
+      }
     },
     "gpt-oss-20b": {
       "backend": "vertex",
@@ -25,7 +43,10 @@
       "reasoning_effort": "medium",
       "temperature": 0.3,
       "max_tokens": 4096,
-      "price_per_million": {"input": 0.07, "output": 0.25}
+      "price_per_million": {
+        "input": 0.07,
+        "output": 0.25
+      }
     },
     "gpt-oss:20b": {
       "backend": "ollama",
@@ -33,6 +54,29 @@
       "think": "medium",
       "temperature": 0.3,
       "num_ctx": 8192
+    },
+    "claude-haiku-4.5": {
+      "backend": "vertex-anthropic",
+      "model": "claude-haiku-4-5@20251001",
+      "location": "global",
+      "temperature": 0.3,
+      "max_tokens": 2048,
+      "price_per_million": {
+        "input": 1.0,
+        "output": 5.0
+      }
+    },
+    "gemini-2.5-flash": {
+      "backend": "vertex",
+      "model": "google/gemini-2.5-flash",
+      "location": "global",
+      "reasoning_effort": "none",
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "price_per_million": {
+        "input": 0.3,
+        "output": 2.5
+      }
     }
   }
 }

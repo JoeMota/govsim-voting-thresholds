@@ -153,6 +153,73 @@ class VertexOpenAI:
         raise ModelError("Retries exhausted")
 
 
+class VertexAnthropic:
+    """Claude on Vertex AI (Anthropic Messages API through `rawPredict`, pay per token).
+
+    Extended thinking is off unless `thinking_budget` is set, matching the paper's no-reasoning
+    baseline. The JSON schema is already in every prompt, so replies are parsed and repaired by
+    the runner exactly as for the other clients. Claude has no sampling seed; `seed` is ignored.
+    """
+    backend = "vertex-anthropic"
+
+    def __init__(self, model, project=None, location="global", temperature=0.3, max_tokens=2048,
+                 thinking_budget=None, timeout=300, max_retries=6, **_):
+        self.model = model
+        self.project = project or os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("VERTEX_PROJECT")
+        if not self.project:
+            raise ModelError("Set --project or GOOGLE_CLOUD_PROJECT")
+        self.location, self.temperature, self.max_tokens = location, temperature, max_tokens
+        self.thinking_budget, self.timeout, self.max_retries = thinking_budget, timeout, max_retries
+        host = "aiplatform.googleapis.com" if location == "global" else f"{location}-aiplatform.googleapis.com"
+        self.url = (f"https://{host}/v1/projects/{self.project}/locations/{location}"
+                    f"/publishers/anthropic/models/{model}:rawPredict")
+        self.tokens = _GcloudToken()
+
+    def config(self):
+        return {"backend": self.backend, "model": self.model, "location": self.location,
+                "temperature": self.temperature, "max_tokens": self.max_tokens,
+                "thinking_budget": self.thinking_budget, "seed": "unsupported"}
+
+    def _payload(self, messages):
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        turns = [{"role": m["role"], "content": m["content"]} for m in messages if m["role"] != "system"]
+        p = {"anthropic_version": "vertex-2023-10-16", "messages": turns, "max_tokens": self.max_tokens}
+        if system:
+            p["system"] = system
+        if self.thinking_budget:
+            p["thinking"] = {"type": "enabled", "budget_tokens": self.thinking_budget}
+        else:
+            p["temperature"] = self.temperature
+        return p
+
+    def chat(self, messages, seed, schema=None):
+        delay, refreshed = 2.0, False
+        payload = self._payload(messages)
+        for attempt in range(self.max_retries):
+            try:
+                result = _post(self.url, payload, {"Authorization": "Bearer " + self.tokens.get()}, self.timeout)
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode(errors="replace")[:2000]
+                if exc.code == 401 and not refreshed:
+                    self.tokens.get(force=True); refreshed = True; continue
+                if (exc.code in TRANSIENT or exc.code == 529) and attempt < self.max_retries - 1:
+                    time.sleep(delay); delay = min(delay * 2, 60); continue
+                raise ModelError(f"HTTP {exc.code}: {body}")
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+                if attempt < self.max_retries - 1:
+                    time.sleep(delay); delay = min(delay * 2, 60); continue
+                raise ModelError(f"Network error: {exc}")
+            if result.get("stop_reason") == "max_tokens":
+                raise ModelError("Response truncated (max_tokens)")
+            usage = result.get("usage") or {}
+            text = "".join(b.get("text", "") for b in result.get("content", []) if b.get("type") == "text")
+            return {"content": text,
+                    "usage": {"prompt_tokens": usage.get("input_tokens", 0),
+                              "completion_tokens": usage.get("output_tokens", 0)},
+                    "raw": result}
+        raise ModelError("Retries exhausted")
+
+
 def load_model(name, presets_path, **overrides):
     """Build a client from a preset in configs/models.json (or a raw model id)."""
     presets = json.loads(open(presets_path).read())["models"]
@@ -160,6 +227,6 @@ def load_model(name, presets_path, **overrides):
     spec.update({k: v for k, v in overrides.items() if v is not None})
     backend = spec.pop("backend")
     prices = spec.pop("price_per_million", None)
-    client = {"ollama": Ollama, "vertex": VertexOpenAI}[backend](**spec)
+    client = {"ollama": Ollama, "vertex": VertexOpenAI, "vertex-anthropic": VertexAnthropic}[backend](**spec)
     client.preset, client.prices = name, prices
     return client

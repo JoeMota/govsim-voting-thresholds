@@ -34,3 +34,33 @@ class VertexClientTests(unittest.TestCase):
             self.assertNotIn("response_format",Handler.calls[-1])
         finally:
             server.shutdown(); del os.environ["VERTEX_ACCESS_TOKEN"]
+
+class AnthropicHandler(BaseHTTPRequestHandler):
+    calls=[]
+    def log_message(self,*a): pass
+    def do_POST(self):
+        body=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        AnthropicHandler.calls.append(body)
+        if len(AnthropicHandler.calls)==1: return self.reply(529,{"error":"overloaded"})
+        self.reply(200,{"content":[{"type":"text","text":'{"catch": 5}'}],"stop_reason":"end_turn",
+                        "usage":{"input_tokens":20,"output_tokens":6}})
+    reply=Handler.reply
+
+class VertexAnthropicTests(unittest.TestCase):
+    def test_system_split_retry_and_usage(self):
+        server=HTTPServer(("127.0.0.1",0),AnthropicHandler); threading.Thread(target=server.serve_forever,daemon=True).start()
+        os.environ["VERTEX_ACCESS_TOKEN"]="test-token"
+        try:
+            c=M.VertexAnthropic("claude-haiku-4-5@20251001",project="p",max_retries=4)
+            self.assertTrue(c.url.endswith("/publishers/anthropic/models/claude-haiku-4-5@20251001:rawPredict"))
+            c.url=f"http://127.0.0.1:{server.server_port}/raw"
+            with mock.patch.object(M.time,"sleep"):
+                r=c.chat([{"role":"system","content":"You are A."},{"role":"user","content":"hi"}],1)
+            self.assertEqual(r["content"],'{"catch": 5}')
+            self.assertEqual(r["usage"],{"prompt_tokens":20,"completion_tokens":6})
+            last=AnthropicHandler.calls[-1]
+            self.assertEqual(last["system"],"You are A.")
+            self.assertEqual(last["messages"],[{"role":"user","content":"hi"}])
+            self.assertNotIn("thinking",last); self.assertEqual(last["anthropic_version"],"vertex-2023-10-16")
+        finally:
+            server.shutdown(); del os.environ["VERTEX_ACCESS_TOKEN"]
