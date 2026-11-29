@@ -1,15 +1,20 @@
-# Compute setup (pilot)
+# Cloud setup (Vertex AI, pay per token)
 
-Use a Google Cloud G2 instance with one NVIDIA L4 GPU, subject to quota and credit eligibility. Do not start an instance until pricing and billing are confirmed. Use a GPU-enabled Linux image with working NVIDIA drivers.
+The default model is gpt-oss-120b on Vertex AI's managed open-model API, billed to the project's
+billing account. No GPU, VM or quota request is needed.
 
-Verify with `nvidia-smi`. Install Ollama using its official Linux instructions (https://docs.ollama.com/linux), then run:
+1. In the Cloud console, pick the project linked to the credit and set a budget alert (e.g. $25 and $40).
+   Alerts warn; they do not cap spending. `code/batch.py --budget` stops launching runs at a limit.
+2. Enable the API: `gcloud services enable aiplatform.googleapis.com`
+3. In Vertex AI Model Garden, open "gpt-oss 120B" and "Qwen3 235B" and click **Enable** if asked
+   (accepts the model terms). If the model id or region differs from `configs/models.json`, pass
+   `--model-id` / `--location` or edit the preset.
+4. Authentication uses `gcloud auth print-access-token` (Cloud Shell is already signed in), or the
+   `VERTEX_ACCESS_TOKEN` environment variable. Never commit keys or tokens.
+5. Check access with `python3 code/smoke.py gpt-oss-120b qwen3-235b --project PROJECT_ID`.
 
-    ollama pull gpt-oss:20b
-    ollama list
-    ollama run gpt-oss:20b "Return only the number 2."
+Long batches: Cloud Shell stops after about an hour without browser activity. For the full run, use a
+small VM (e2-small, no GPU, a few cents an hour) or keep the tab active, and run inside `tmux`.
+`code/batch.py` skips finished runs, so rerunning the same command resumes.
 
-Record the model digest, Ollama version, driver version, region and hourly price. Keep Ollama bound to localhost. Stop the VM when not actively running experiments; disks can continue to incur costs. Budget alerts are not hard spending caps.
-
-Run unit tests from the repository root: `python3 -m unittest discover -s tests`.
-
-The full fishery and governance engine is not implemented yet. Do not start production runs until the paper's mechanics are verified and a pilot is complete.
+The local Ollama path (`--model gpt-oss:20b`) still works for a self-hosted GPU.
