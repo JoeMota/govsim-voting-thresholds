@@ -48,38 +48,54 @@ Laws persist and re-run every round.</p>
 caps, accounts, the treasury and membership, subject to fiscal conservation and a subsistence floor.</p>
 <p><b>Thresholds.</b> Four arms with thirty matched seeds each: ungoverned, 40% (2 of 5), majority (3 of 5, the paper's rule) and
 80% (4 of 5), always counted over currently active agents.</p>
-<p><b>Model.</b> <span class="todo">[MODEL: gpt-oss-120b or DeepSeek V4.1 Flash, final choice after the pilot]</span> via Google
-Vertex AI's pay-per-token API, temperature 0.3, JSON replies validated against a schema with up to two corrective retries.
+<p><b>Model.</b> gpt-oss-120b (medium reasoning effort) via Google Vertex AI's pay-per-token API, temperature 0.3, JSON replies validated against a schema with up to two corrective retries.
 The paper's models (GPT-5.4, Claude 4.5, Qwen 3.5, Mistral) were not available on our $50 cloud credit, so this is a model
-substitution. Every call, prompt, reply and token count is logged.</p>
+substitution. A one-seed pilot rejected DeepSeek V4.1 Flash (0 of 7 laws valid, collapse in 2 rounds); Qwen3 models had been
+withdrawn from Vertex AI. Every call, prompt, reply and token count is logged. The 120 runs cost $4.06 and took 83 minutes.</p>
 <p><b>Metrics.</b> Rounds survived, survivors at round 12, ICS, any-survivor rate, Gini of total catch, exile, and the pooled
 valid-proposal pass rate. Uncertainty comes from 10,000 bootstrap resamples over seeds, not ballots, since ballots within a run
-are correlated. <b>Changes from the paper:</b> independent reconstruction of prompts and law API; a narrower law language;
+are correlated; arms are compared seed-by-seed (exact McNemar test for ICS, paired bootstrap otherwise). ICS counts a run
+that reaches round 12 with no agent lost to poverty; exile does not break it. <b>Changes from the paper:</b> independent reconstruction of prompts and law API; a narrower law language;
 no efficiency metric; a different model; 30 seeds per arm rather than 5 runs per model.</p>
 
 <h2>4. Results and analysis</h2>
 <table>
-<tr><th>Arm</th><th>Pass rate</th><th>Rounds survived</th><th>Survivors</th><th>ICS</th><th>Exiled / run</th><th>Gini</th></tr>
-<tr><td>Rehm [1], ungoverned</td><td>–</td><td>7.40</td><td>0.53</td><td>5.0%</td><td>–</td><td>–</td></tr>
-<tr><td>Rehm [1], majority</td><td>22.7%</td><td>8.57</td><td>0.62</td><td>5.0%</td><td>–</td><td>–</td></tr>
-<tr><td>Ours, ungoverned</td><td>–</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td>–</td><td class="todo">[ ]</td></tr>
-<tr><td>Ours, 40%</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
-<tr><td>Ours, majority</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
-<tr><td>Ours, 80%</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
+<tr><th>Arm</th><th>Pass rate</th><th>Laws/run</th><th>Rounds</th><th>Survivors</th><th>ICS</th><th>Exiled/run</th><th>Gini</th></tr>
+<tr><td>Rehm [1], ungoverned</td><td>–</td><td>–</td><td>7.40</td><td>0.53</td><td>5%</td><td>–</td><td>–</td></tr>
+<tr><td>Rehm [1], majority</td><td>22.7%</td><td>3.7*</td><td>8.57</td><td>0.62</td><td>5%</td><td>–</td><td>–</td></tr>
+<tr><td>Ours, ungoverned</td><td>–</td><td>–</td><td>7.0</td><td>0.0</td><td>0%</td><td>–</td><td>0.02</td></tr>
+<tr><td>Ours, 40%</td><td>82% (76–87)</td><td>17.1</td><td>9.3 (8.3–10.2)</td><td>1.5 (0.9–2.1)</td><td>47% (30–63)</td><td>1.03</td><td>0.10</td></tr>
+<tr><td>Ours, majority</td><td>84% (79–88)</td><td>20.8</td><td>9.8 (8.9–10.7)</td><td>1.9 (1.3–2.5)</td><td>53% (37–70)</td><td>0.97</td><td>0.10</td></tr>
+<tr><td>Ours, 80%</td><td>61% (56–65)</td><td>12.5</td><td>7.7 (7.2–8.3)</td><td>0.4 (0.0–0.9)</td><td>10% (0–23)</td><td>0.20</td><td>0.03</td></tr>
 </table>
+<p style="font-size:9pt;margin-top:-2pt">Means over 30 seeds with 95% bootstrap intervals. *Laws enacted per run under majority rule in the ablations of [1]. No run in any arm kept all five agents.</p>
 <figure><img src="../results/figures/survival.png" alt="Survival by threshold">
-<figcaption><b>Figure 1.</b> Rounds survived, survivors and any-survivor rate by arm (mean, 95% seed-bootstrap interval; red line:
-Rehm [1] G2).</figcaption></figure>
-<p class="todo">[Baseline: does our majority pass rate match 22.7%? Explain any gap: different model, reconstructed prompts,
-narrower law language.]</p>
-<p class="todo">[Thresholds: how pass rate, laws enacted and exile change from 40% to 80%; whether survival moves; whether the
-predicted trade-off appears.]</p>
-<p class="todo">[Examples: one law that passed only at 40%, one blocked at 80%, an exile vote.]</p>
+<figcaption><b>Figure 1.</b> Rounds survived, survivors at round 12 and intact-community survival by arm (mean, 95% seed-bootstrap
+interval; red line: Rehm [1] G2, all models pooled).</figcaption></figure>
+<p><b>Baseline: not reproduced.</b> Our majority arm ratified 84% of valid proposals against the paper's 22.7%, and 53% of
+communities reached round 12 without a poverty exit against 5%. Governance helped clearly: compared with the same seeds ungoverned,
+majority voting added 2.8 rounds (95% CI 1.9–3.7) and 1.9 survivors, and ICS rose in 16 seeds and fell in none (McNemar
+p&nbsp;&lt;&nbsp;0.001). We see three likely causes. First, the model: gpt-oss-120b always reasons before answering, while the paper's
+baseline did not, and in the ablations of [1] enabling reasoning raised enacted laws from 3.7 to 10.6 per run. Second, our
+reconstruction: allocation order, settlement timing, prompts and the narrower law language are our own choices, and voters see a
+dry-run preview of each law's effects. Third, survival here is bought by sacrifice: about one agent per run is exiled and no run kept
+all five agents, so our ICS mostly measures avoiding starvation, not keeping the community whole. The ungoverned arm collapsed in
+round 7 in all 30 seeds, which shows how little sampling noise the model adds at temperature 0.3.</p>
+<p><b>Thresholds: supermajority brings the bottleneck back.</b> Moving from majority to 80% cut the pass rate from 84% to 61% and
+enacted laws from 20.8 to 12.5 per run. ICS fell from 53% to 10% (13 seeds lost survival, none gained; p&nbsp;&lt;&nbsp;0.001) and
+rounds fell by 2.1 (1.3–3.0), leaving 80% statistically indistinguishable from ungoverned on ICS (p&nbsp;=&nbsp;0.25). Lowering the bar
+to 40% did not help further: its pass rate, survival and exile match majority (ICS 47% vs 53%, p&nbsp;=&nbsp;0.79), since majority
+already passes most laws. The trade-off predicted by [3] appears only on the high side: the thresholds that let laws pass also
+produced exile (about 1 per run vs 0.2 at 80%) and higher catch inequality (Gini 0.10 vs 0.03).</p>
+<p class="todo">[Example laws to add from examples.md.]</p>
 
 <h2>5. Reflections</h2>
-<p class="todo">[Lessons: rebuilding an environment from a paper without code; models that disappeared from the cloud catalog
-mid-project (Qwen3 235B); budget-aware design. Future work: more seeds for survival outcomes, the paper's exact models, unanimity
-and dictator rules, weighted votes.]</p>
+<p>Rebuilding an environment from a paper's text forces many small choices, and together they can move results more than the
+variable under study; we would now ask authors for code first and pilot against their exact numbers. The cloud catalog changed under
+us (two planned models were withdrawn), so model access should be confirmed before a design depends on it. Cheap per-run cost
+(about $0.03) let us triple the planned seeds, which made the threshold effects clear. Next steps: run the paper's no-reasoning
+setting and its models to separate model effects from reconstruction effects, add unanimity and dictator rules, and test
+whether voters who see exile previews still approve them.</p>
 
 <div class="refs-page">
 <h2>References</h2>
