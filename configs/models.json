@@ -1,5 +1,5 @@
 {
-  "_note": "Vertex model ids and regions must match what Model Garden shows for your project; override with --model-id / --location if they differ. Prices are USD per 1M tokens (Vertex list prices, checked 2026-11-28) and only feed the cost estimate. claude-haiku-4.5 runs with extended thinking off (the paper's no-reasoning setting); gemini-2.5-flash is the fallback if Claude is not enabled.",
+  "_note": "Vertex model ids and regions must match what Model Garden shows for your project; override with --model-id / --location if they differ. Prices are USD per 1M tokens (Vertex list prices, checked 2026-11-29) and only feed the cost estimate. Gemini presets use minimal thinking (closest to the paper's no-reasoning setting); claude-haiku-4.5 needs Vertex quota, which project aiforscience-516123 does not have.",
   "models": {
     "gpt-oss-120b": {
       "backend": "vertex",
@@ -66,16 +66,28 @@
         "output": 5.0
       }
     },
-    "gemini-2.5-flash": {
+    "gemini-3-flash": {
       "backend": "vertex",
-      "model": "google/gemini-2.5-flash",
+      "model": "google/gemini-3-flash-preview",
       "location": "global",
-      "reasoning_effort": "none",
+      "reasoning_effort": "minimal",
       "temperature": 0.3,
       "max_tokens": 4096,
       "price_per_million": {
-        "input": 0.3,
-        "output": 2.5
+        "input": 0.5,
+        "output": 3.0
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "backend": "vertex",
+      "model": "google/gemini-3.1-flash-lite",
+      "location": "global",
+      "reasoning_effort": "minimal",
+      "temperature": 0.3,
+      "max_tokens": 4096,
+      "price_per_million": {
+        "input": 0.25,
+        "output": 1.5
       }
     }
   }

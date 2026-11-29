@@ -146,9 +146,12 @@ class VertexOpenAI:
             if choice.get("finish_reason") == "length":
                 raise ModelError("Response truncated (max_tokens)")
             usage = result.get("usage") or {}
+            prompt, completion = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+            # Some endpoints (Gemini) leave reasoning tokens out of completion_tokens but bill them;
+            # total_tokens always includes them, so count every non-prompt token as output.
+            completion = max(completion, usage.get("total_tokens", 0) - prompt)
             return {"content": choice["message"].get("content") or "",
-                    "usage": {"prompt_tokens": usage.get("prompt_tokens", 0),
-                              "completion_tokens": usage.get("completion_tokens", 0)},
+                    "usage": {"prompt_tokens": prompt, "completion_tokens": completion},
                     "raw": result}
         raise ModelError("Retries exhausted")
 
