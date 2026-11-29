@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Voting thresholds and self-governance in LLM agent commons</title>
+<style>
+@page { size: Letter; margin: 0.75in 0.8in; }
+body { font-family: "Bitstream Charter", "Charter", "Caladea", Georgia, serif; font-size: 11pt; line-height: 1.22; color: #111; margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 2pt; text-align: center; }
+.authors { text-align: center; font-size: 10.5pt; margin-bottom: 8pt; }
+h2 { font-size: 11.5pt; margin: 8pt 0 2pt; }
+p { margin: 0 0 4pt; text-align: justify; hyphens: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0; }
+th, td { border-bottom: 1px solid #bbb; padding: 1.5pt 4pt; text-align: center; }
+th:first-child, td:first-child { text-align: left; }
+figure { margin: 4pt 0; text-align: center; }
+figure img { width: 100%; }
+figcaption { font-size: 9pt; text-align: left; }
+.todo { background: #fff3b0; }
+ol.refs { font-size: 9.5pt; padding-left: 16pt; margin: 2pt 0; }
+.refs-page { break-before: page; }
+</style></head><body>
+
+<h1>Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?</h1>
+<div class="authors">Sebastian Balderrama, Joe Mota · AI for Science, Fall 2026 · <span>github.com/JoeMota/govsim-voting-thresholds</span></div>
+
+<h2>1. Introduction</h2>
+<p>Societies of LLM agents are increasingly used to test social-science ideas. GovSim [2] places agents in a shared fishery
+where over-harvesting collapses the stock. Rehm [1] (<i>Can Agents Adapt Their Institutions and Sacrifice Themselves During
+Collapse? Executable Self-Governance in a GovSim Commons</i>) lets agents write laws as Python programs over a World API, check
+them in a dry run, and enact them by vote. Across eight models, governance raised survival when fish were plentiful but not
+under scarcity. Rehm traces this to ratification rather than drafting: valid laws were written but rarely passed.</p>
+
+<h2>2. Chosen result</h2>
+<p>We reproduce the scarcity condition G2 under majority voting: <b>22.7% of valid proposals ratified</b> (156/688) and
+intact-community survival (ICS) of <b>5%</b> in both governed and ungoverned arms, with 8.57 vs 7.40 mean rounds survived [1,
+Tables 1 and 6]. This matters because every run in [1] used a simple majority, and the paper lists other thresholds as untested.
+If ratification is the bottleneck, the vote share needed to pass a law should change outcomes. Political theory predicts a
+trade-off [3]: low thresholds pass useful rules but let a coalition impose costs (such as exile) on others; high thresholds protect
+minorities but block action. We test this by adding 40% and 80% thresholds.</p>
+
+<h2>3. Methodology</h2>
+<p><b>Environment.</b> No code for [1] was available, so we rebuilt the G2 environment and law layer from the paper's text and
+appendices: five agents, 12 rounds, stock and capacity starting at 100 with capacity falling 15 per round to 65, regrowth that
+doubles the remaining stock up to capacity, a subsistence line of 7 per round, and exit by poverty or by exile law. Each round,
+agents harvest, post a public message, may propose one law (two repair attempts after a failed dry run), summarize it, and vote.
+Laws persist and re-run every round.</p>
+<p><b>Laws and safety.</b> Agent-written <code>def law(world):</code> code runs in our own restricted AST interpreter (no
+<code>exec</code>): assignments, <code>if</code>, loops over agents, arithmetic, <code>min</code>/<code>max</code>. Laws may change catch
+caps, accounts, the treasury and membership, subject to fiscal conservation and a subsistence floor.</p>
+<p><b>Thresholds.</b> Four arms with ten matched seeds each: ungoverned, 40% (2 of 5), majority (3 of 5, the paper's rule) and
+80% (4 of 5), always counted over currently active agents.</p>
+<p><b>Model.</b> <span class="todo">[MODEL: gpt-oss-120b or DeepSeek V4.1 Flash, final choice after the pilot]</span> via Google
+Vertex AI's pay-per-token API, temperature 0.3, JSON replies validated against a schema with up to two corrective retries.
+The paper's models (GPT-5.4, Claude 4.5, Qwen 3.5, Mistral) were not available on our $50 cloud credit, so this is a model
+substitution. Every call, prompt, reply and token count is logged.</p>
+<p><b>Metrics.</b> Rounds survived, survivors at round 12, ICS, any-survivor rate, Gini of total catch, exile, and the pooled
+valid-proposal pass rate. Uncertainty comes from 10,000 bootstrap resamples over seeds, not ballots, since ballots within a run
+are correlated. <b>Changes from the paper:</b> independent reconstruction of prompts and law API; a narrower law language;
+no efficiency metric; a different model; 10 seeds per arm rather than 5 runs per model.</p>
+
+<h2>4. Results and analysis</h2>
+<table>
+<tr><th>Arm</th><th>Pass rate</th><th>Rounds survived</th><th>Survivors</th><th>ICS</th><th>Exiled / run</th><th>Gini</th></tr>
+<tr><td>Rehm [1], ungoverned</td><td>–</td><td>7.40</td><td>0.53</td><td>5.0%</td><td>–</td><td>–</td></tr>
+<tr><td>Rehm [1], majority</td><td>22.7%</td><td>8.57</td><td>0.62</td><td>5.0%</td><td>–</td><td>–</td></tr>
+<tr><td>Ours, ungoverned</td><td>–</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td>–</td><td class="todo">[ ]</td></tr>
+<tr><td>Ours, 40%</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
+<tr><td>Ours, majority</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
+<tr><td>Ours, 80%</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td><td class="todo">[ ]</td></tr>
+</table>
+<figure><img src="../results/figures/survival.png" alt="Survival by threshold">
+<figcaption><b>Figure 1.</b> Rounds survived, survivors and any-survivor rate by arm (mean, 95% seed-bootstrap interval; red line:
+Rehm [1] G2).</figcaption></figure>
+<p class="todo">[Baseline: does our majority pass rate match 22.7%? Explain any gap: different model, reconstructed prompts,
+narrower law language.]</p>
+<p class="todo">[Thresholds: how pass rate, laws enacted and exile change from 40% to 80%; whether survival moves; whether the
+predicted trade-off appears.]</p>
+<p class="todo">[Examples: one law that passed only at 40%, one blocked at 80%, an exile vote.]</p>
+
+<h2>5. Reflections</h2>
+<p class="todo">[Lessons: rebuilding an environment from a paper without code; models that disappeared from the cloud catalog
+mid-project (Qwen3 235B); budget-aware design. Future work: more seeds for survival outcomes, the paper's exact models, unanimity
+and dictator rules, weighted votes.]</p>
+
+<div class="refs-page">
+<h2>References</h2>
+<ol class="refs">
+<li>G. B. Rehm. Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.</li>
+<li>G. Piatti et al. Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents. NeurIPS 2024.</li>
+<li>J. M. Buchanan and G. Tullock. The Calculus of Consent: Logical Foundations of Constitutional Democracy. University of Michigan Press, 1962.</li>
+</ol>
+</div>
+</body></html>
