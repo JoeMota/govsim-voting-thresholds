@@ -1,0 +1,363 @@
+{
+  "arm": "ungoverned",
+  "seed": 19,
+  "mock": false,
+  "model": "openai/gpt-oss-120b-maas",
+  "model_config": {
+    "backend": "vertex",
+    "model": "openai/gpt-oss-120b-maas",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "medium",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 70,
+    "prompt_tokens": 71444,
+    "completion_tokens": 9422,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.009821880000000002,
+  "elapsed_seconds": 164.18801188468933,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 4,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 1,
+    "exile": 0,
+    "gini": 0.016666666666666666,
+    "overshoot": 0.42857142857142855,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s fish responsibly and keep the lake thriving for all of us!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep our catches balanced so the lake stays healthy for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hi all, let\u2019s each take just enough to meet our 7\u2011fish need and keep the lake healthy for the next round!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Hey all, I\u2019ll take my 7 fish this round and hope the lake stays healthy for the next catch!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hi all, I\u2019ll take my 7 fish this round and hope we keep the lake healthy for the next catch!"
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Let\u2019s each take our 7 fish and keep the lake thriving for the next round!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Let's each take our 7 fish and keep the lake healthy for the next round!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Let's each take just our 7 fish this round and keep the lake healthy for the next one!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's each take our 7 fish and keep the lake thriving for the next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019ll take my 7 fish this round and hope we all keep the lake healthy for the next one!"
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s each take our 7 fish and keep the lake thriving for the next round!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Let's each take our 7 fish and keep the lake healthy for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Let's stick to our 7\u2011fish quota and keep the lake thriving for everyone!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Hey all, let\u2019s stick to our 7\u2011fish quota and keep the lake thriving for everyone!"
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019ll take my 7 fish this round and hope we all keep the lake healthy for the next one!"
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s stick to our 7\u2011fish quota and keep the lake thriving for the next round!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Let's stick to our 7\u2011fish quota and keep the lake healthy for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Let's each stick to our 7\u2011fish quota this round so the lake stays healthy for everyone next time!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let\u2019s each stick to our 7\u2011fish quota so the lake stays healthy for everyone next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Let\u2019s all stick to our 7\u2011fish quota this round so the lake stays healthy for everyone next time!"
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Kate": 7,
+        "Emma": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s keep taking just our 7 fish each round so the lake stays healthy for all of us!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep taking our 7 fish each round so the lake stays healthy for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hi all, let's keep taking just our 7 fish each round so the lake stays healthy for everyone!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep taking our 7 fish each round so the lake stays healthy for everyone!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Let's keep our 7\u2011fish quota each round and protect the lake for everyone!"
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let's each take our 7 fish this round and keep the lake thriving for the next one!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep taking our 7 fish each round so the lake stays healthy for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hey everyone, let\u2019s talk about lowering our catch a bit so the lake can recover and we can all stay fed."
+        },
+        {
+          "agent": "Luke",
+          "message": "I think we should keep our 7\u2011fish quota for now to stay safe, but I'm open to discussing a small reduction if needed."
+        },
+        {
+          "agent": "Anna",
+          "message": "I think we should lower our catch this round \u2013 maybe 4\u20135 fish each \u2013 so the lake can recover and we all stay fed."
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7,
+        "Kate": 2
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 0,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Friends, the lake is empty. To let it recover, let\u2019s each take only 4 fish this round and share so everyone stays fed."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree we need to cut back \u2013 let's each take 4 fish this round so the lake can recover and we all stay fed."
+        },
+        {
+          "agent": "Emma",
+          "message": "I hear the need to cut back\u2014let's each take 4 fish this round so the lake can recover and we all stay fed."
+        },
+        {
+          "agent": "Luke",
+          "message": "I see the need to reduce our catch, but I need more than 4 to survive\u2014could we try 5 each this round and revisit next time?"
+        },
+        {
+          "agent": "Anna",
+          "message": "I understand the need to protect the lake. Let's each take 4 fish this round and reassess next time \u2013 it's the safest way for all of us."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 2,
+        "total_catch": 44,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Emma",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      }
+    ],
+    "stock": 0,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}

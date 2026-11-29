@@ -8,7 +8,7 @@ h1 { font-size: 15pt; margin: 0 0 2pt; text-align: center; }
 .authors { text-align: center; font-size: 10.5pt; margin-bottom: 8pt; }
 h2 { font-size: 11.5pt; margin: 8pt 0 2pt; }
 p { margin: 0 0 4pt; text-align: justify; hyphens: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 4pt 0; white-space: nowrap; }
 th, td { border-bottom: 1px solid #bbb; padding: 1.5pt 4pt; text-align: center; }
 th:first-child, td:first-child { text-align: left; }
 figure { margin: 4pt 0; text-align: center; }
@@ -53,49 +53,47 @@ The paper's models (GPT-5.4, Claude 4.5, Qwen 3.5, Mistral) were not available o
 substitution. A one-seed pilot rejected DeepSeek V4.1 Flash (0 of 7 laws valid, collapse in 2 rounds); Qwen3 models had been
 withdrawn from Vertex AI. Every call, prompt, reply and token count is logged. The 120 runs cost $4.06 and took 83 minutes.</p>
 <p><b>Metrics.</b> Rounds survived, survivors at round 12, ICS, any-survivor rate, Gini of total catch, exile, and the pooled
-valid-proposal pass rate. Uncertainty comes from 10,000 bootstrap resamples over seeds, not ballots, since ballots within a run
+valid-proposal pass rate. We separate real laws (any value changes in the dry run) from no-op programs. Uncertainty comes from 10,000 bootstrap resamples over seeds, not ballots, since ballots within a run
 are correlated; arms are compared seed-by-seed (exact McNemar test for ICS, paired bootstrap otherwise). ICS counts a run
 that reaches round 12 with no agent lost to poverty; exile does not break it. <b>Changes from the paper:</b> independent reconstruction of prompts and law API; a narrower law language;
 no efficiency metric; a different model; 30 seeds per arm rather than 5 runs per model.</p>
 
 <h2>4. Results and analysis</h2>
 <table>
-<tr><th>Arm</th><th>Pass rate</th><th>Laws/run</th><th>Rounds</th><th>Survivors</th><th>ICS</th><th>Exiled/run</th><th>Gini</th></tr>
-<tr><td>Rehm [1], ungoverned</td><td>–</td><td>–</td><td>7.40</td><td>0.53</td><td>5%</td><td>–</td><td>–</td></tr>
-<tr><td>Rehm [1], majority</td><td>22.7%</td><td>3.7*</td><td>8.57</td><td>0.62</td><td>5%</td><td>–</td><td>–</td></tr>
-<tr><td>Ours, ungoverned</td><td>–</td><td>–</td><td>7.0</td><td>0.0</td><td>0%</td><td>–</td><td>0.02</td></tr>
-<tr><td>Ours, 40%</td><td>82% (76–87)</td><td>17.1</td><td>9.3 (8.3–10.2)</td><td>1.5 (0.9–2.1)</td><td>47% (30–63)</td><td>1.03</td><td>0.10</td></tr>
-<tr><td>Ours, majority</td><td>84% (79–88)</td><td>20.8</td><td>9.8 (8.9–10.7)</td><td>1.9 (1.3–2.5)</td><td>53% (37–70)</td><td>0.97</td><td>0.10</td></tr>
-<tr><td>Ours, 80%</td><td>61% (56–65)</td><td>12.5</td><td>7.7 (7.2–8.3)</td><td>0.4 (0.0–0.9)</td><td>10% (0–23)</td><td>0.20</td><td>0.03</td></tr>
+<tr><th>Arm</th><th>Passed, all</th><th>Passed, real laws</th><th>Real/run</th><th>Rounds</th><th>Survivors</th><th>ICS</th><th>Exiled/run</th></tr>
+<tr><td>Rehm, ungov.</td><td>–</td><td>–</td><td>–</td><td>7.40</td><td>0.53</td><td>5%</td><td>–</td></tr>
+<tr><td>Rehm, majority</td><td colspan="2">22.7%</td><td>–</td><td>8.57</td><td>0.62</td><td>5%</td><td>–</td></tr>
+<tr><td>Ours, ungov.</td><td>–</td><td>–</td><td>–</td><td>7.0</td><td>0.0</td><td>0%</td><td>–</td></tr>
+<tr><td>Ours, 40%</td><td>82% (76–87)</td><td>36% (27–48)</td><td>1.8</td><td>9.3</td><td>1.5</td><td>47% (30–63)</td><td>1.03</td></tr>
+<tr><td>Ours, majority</td><td>84% (79–88)</td><td>41% (32–53)</td><td>1.9</td><td>9.8</td><td>1.9</td><td>53% (37–70)</td><td>0.97</td></tr>
+<tr><td>Ours, 80%</td><td>61% (56–65)</td><td>25% (20–31)</td><td>1.4</td><td>7.7</td><td>0.4</td><td>10% (0–23)</td><td>0.20</td></tr>
 </table>
-<p style="font-size:9pt;margin-top:-2pt">Means over 30 seeds with 95% bootstrap intervals. *Laws enacted per run under majority rule in the ablations of [1]. No run in any arm kept all five agents.</p>
+<p style="font-size:9pt;margin-top:-2pt">Means over 30 seeds with 95% seed-bootstrap intervals. "Real laws" change at least one value in the dry run; the
+rest are valid no-op programs (mostly <code>def law(world): return</code>). No run in any arm kept all five agents.</p>
 <figure><img src="../results/figures/survival.png" alt="Survival by threshold">
 <figcaption><b>Figure 1.</b> Rounds survived, survivors at round 12 and intact-community survival by arm (mean, 95% seed-bootstrap
 interval; red line: Rehm [1] G2, all models pooled).</figcaption></figure>
-<p><b>Baseline: not reproduced.</b> Our majority arm ratified 84% of valid proposals against the paper's 22.7%, and 53% of
-communities reached round 12 without a poverty exit against 5%. Governance helped clearly: compared with the same seeds ungoverned,
-majority voting added 2.8 rounds (95% CI 1.9–3.7) and 1.9 survivors, and ICS rose in 16 seeds and fell in none (McNemar
-p&nbsp;&lt;&nbsp;0.001). We see three likely causes. First, the model: gpt-oss-120b always reasons before answering, while the paper's
-baseline did not, and in the ablations of [1] enabling reasoning raised enacted laws from 3.7 to 10.6 per run. Second, our
-reconstruction: allocation order, settlement timing, prompts and the narrower law language are our own choices, and voters see a
-dry-run preview of each law's effects. Third, survival here is bought by sacrifice: about one agent per run is exiled and no run kept
-all five agents, so our ICS mostly measures avoiding starvation, not keeping the community whole. The ungoverned arm collapsed in
-round 7 in all 30 seeds, which shows how little sampling noise the model adds at temperature 0.3.</p>
-<p><b>Thresholds: supermajority brings the bottleneck back.</b> Moving from majority to 80% cut the pass rate from 84% to 61% and
-enacted laws from 20.8 to 12.5 per run. ICS fell from 53% to 10% (13 seeds lost survival, none gained; p&nbsp;&lt;&nbsp;0.001) and
-rounds fell by 2.1 (1.3–3.0), leaving 80% statistically indistinguishable from ungoverned on ICS (p&nbsp;=&nbsp;0.25). Lowering the bar
-to 40% did not help further: its pass rate, survival and exile match majority (ICS 47% vs 53%, p&nbsp;=&nbsp;0.79), since majority
-already passes most laws. The trade-off predicted by [3] appears only on the high side: the thresholds that let laws pass also
-produced exile (about 1 per run vs 0.2 at 80%) and higher catch inequality (Gini 0.10 vs 0.03).</p>
-<p class="todo">[Example laws to add from examples.md.]</p>
+<p><b>Baseline: ratification partly reproduced, survival not.</b> Raw pass rates looked far above the paper (84% vs 22.7%), but
+three quarters of valid proposals were no-op laws that agents wrote instead of abstaining, and voters approved nearly all of them.
+Counting only laws that change something, majority ratified 41% (32–53%), closer to 22.7%, and 80% ratified 25%; ratification
+remains a bottleneck. Survival does not reproduce: 53% of majority communities reached round 12 with no poverty exit, against 5%.
+Governance clearly helped: against the same seeds ungoverned it added 2.8 rounds (95% CI 1.9–3.7) and 1.9 survivors, and ICS rose
+in 16 seeds and fell in none (McNemar p&nbsp;&lt;&nbsp;0.001). Likely causes of the gap: gpt-oss-120b always reasons, while the paper's
+baseline did not; our reconstructed allocation, prompts and narrower law language; and survival bought by exile, so our ICS mostly
+measures avoiding starvation. Without laws, every seed collapsed in round 7: agents took a flat 7 each, a "fair share" the
+shrinking stock could not sustain.</p>
+<p><b>Thresholds: supermajority brings the bottleneck back.</b> At 80%, ICS fell from 53% to 10% (13 seeds lost survival, none
+gained; p&nbsp;&lt;&nbsp;0.001), rounds fell by 2.1 (1.3–3.0), and survival was no longer distinguishable from ungoverned (p&nbsp;=&nbsp;0.25).
+Of 90 proposals that failed at 80% with exactly 3 yes votes, 16 were real laws that majority rule would have enacted. Lowering the
+bar to 40% did not help further (ICS 47% vs 53%, p&nbsp;=&nbsp;0.79). The trade-off of [3] shows in exile: 16% of exile proposals
+passed at 40% and 22% at majority but 5% at 80%, giving about one exile per run versus 0.2. At 40%, two agents could exile a third
+against three no votes (seed 0, round 4: "deactivate any agent named Anna").</p>
 
 <h2>5. Reflections</h2>
-<p>Rebuilding an environment from a paper's text forces many small choices, and together they can move results more than the
-variable under study; we would now ask authors for code first and pilot against their exact numbers. The cloud catalog changed under
-us (two planned models were withdrawn), so model access should be confirmed before a design depends on it. Cheap per-run cost
-(about $0.03) let us triple the planned seeds, which made the threshold effects clear. Next steps: run the paper's no-reasoning
-setting and its models to separate model effects from reconstruction effects, add unanimity and dictator rules, and test
-whether voters who see exile previews still approve them.</p>
+<p>Rebuilding an environment from text forces many small choices that can move results more than the variable under study; we
+would ask authors for code first. Our raw pass rate was misleading until we inspected the laws themselves: metrics should be
+checked against the artifacts they summarize. Two planned models were withdrawn from the cloud catalog mid-project, and cheap runs
+(about $0.03 each) let us triple the seeds. Next: the paper's no-reasoning setting and models, and unanimity and dictator rules.</p>
 
 <div class="refs-page">
 <h2>References</h2>

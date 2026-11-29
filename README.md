@@ -62,26 +62,29 @@ Compute: all 120 runs cost $4.06 on Vertex AI and took 83 minutes with 16 parall
 
 ## Results
 
-| Arm | Pass rate | Laws/run | Rounds (of 12) | Survivors | ICS | Exiled/run |
+| Arm | Passed (all valid) | Passed (real laws) | Rounds (of 12) | Survivors | ICS | Exiled/run |
 | --- | --- | --- | --- | --- | --- | --- |
-| Rehm 2026, majority (G2) | 22.7% | – | 8.57 | 0.62 | 5% | – |
+| Rehm 2026, majority (G2) | 22.7% | 22.7% | 8.57 | 0.62 | 5% | – |
 | Ungoverned | – | – | 7.0 | 0.0 | 0% | – |
-| 40% (2 of 5) | 82% | 17.1 | 9.3 | 1.5 | 47% | 1.03 |
-| Majority (3 of 5) | 84% | 20.8 | 9.8 | 1.9 | 53% | 0.97 |
-| 80% (4 of 5) | 61% | 12.5 | 7.7 | 0.4 | 10% | 0.20 |
+| 40% (2 of 5) | 82% | 36% | 9.3 | 1.5 | 47% | 1.03 |
+| Majority (3 of 5) | 84% | 41% | 9.8 | 1.9 | 53% | 0.97 |
+| 80% (4 of 5) | 61% | 25% | 7.7 | 0.4 | 10% | 0.20 |
+
+"Real laws" change at least one value in the dry run; about three quarters of valid proposals were no-op programs
+(`def law(world): return`) that agents wrote instead of abstaining.
 
 ![Survival by threshold](results/figures/survival.png)
 
-- **Baseline not reproduced.** With gpt-oss-120b, majority voting passed 84% of valid laws (paper: 22.7%) and
-  governance clearly improved survival over the same seeds ungoverned (ICS 53% vs 0%, McNemar p < 0.001). Likely
-  causes: a reasoning model (the paper's baseline did not reason), our reconstructed environment and prompts, and
-  survival bought by exile (no run kept all five agents).
-- **An 80% threshold brings the ratification bottleneck back:** pass rate 61%, ICS 10% (p < 0.001 vs majority),
+- **Ratification partly reproduced, survival not.** Counting real laws, majority ratified 41% (95% CI 32-53%) vs the
+  paper's 22.7%. But governance clearly improved survival over the same seeds ungoverned (ICS 53% vs 0%, McNemar
+  p < 0.001), unlike the paper's 5% vs 5%. Likely causes: a reasoning model (the paper's baseline did not reason), our
+  reconstructed environment and prompts, and survival bought by exile (no run kept all five agents).
+- **An 80% threshold brings the ratification bottleneck back:** real-law pass rate 25%, ICS 10% (p < 0.001 vs majority),
   no longer distinguishable from ungoverned. **40% adds nothing over majority** (p = 0.79).
 - **Trade-off:** thresholds that let laws pass also produce exile (~1 per run vs 0.2 at 80%) and higher inequality.
 
 Per-arm intervals: `results/runs/gpt-oss-120b/summary.csv`; seed-paired tests: `paired_tests.csv`; per-run table:
-`per_run.csv`. Raw run JSON and call logs are kept outside the repository (see `run_info.md`).
+`per_run.csv`; every run's JSON is in the same folder and the full call logs are in `call_logs.tar.gz`.
 
 ## References
 
