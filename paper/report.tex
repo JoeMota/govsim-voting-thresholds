@@ -1,0 +1,72 @@
+\documentclass[conference,11pt]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,xcolor,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=footnotesize,labelfont=bf,skip=3pt]{caption}
+\graphicspath{{../results/figures/}}
+\input{tables/macros}
+\setlength{\textfloatsep}{6pt plus 2pt}
+\setlength{\floatsep}{5pt}
+\setlength{\abovedisplayskip}{3pt}
+
+\begin{document}
+\title{Do Voting Thresholds Unblock Self-Governance\\in LLM Agent Commons?}
+\author{\IEEEauthorblockN{Sebastian Balderrama \qquad Joe Mota}
+\IEEEauthorblockA{AI for Science, Fall 2026 \;\textbullet\; \url{https://github.com/JoeMota/govsim-voting-thresholds}}}
+\maketitle
+
+\section{Introduction}
+Societies of LLM agents are increasingly used as testbeds for social science. GovSim~\cite{piatti2024} places five agents in a shared fishery where over-harvesting collapses the stock. Rehm~\cite{rehm2026} (\emph{Executable Self-Governance in a GovSim Commons}) lets agents write laws as Python programs against a World API, dry-run them, and enact them by vote. Across eight models, governance helped under abundance but not under scarcity, and Rehm locates the failure in \emph{ratification}: valid laws were drafted but rarely passed.
+
+\section{Chosen Result}
+We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid proposals ratified (156/688) and intact-community survival (ICS) of 5\% with or without governance~\cite[Tables~1,~6]{rehm2026}. Every run in~\cite{rehm2026} used a simple majority, and the paper lists other thresholds as untested. If ratification is the bottleneck, the vote share needed to pass a law should matter. Constitutional theory predicts a trade-off~\cite{buchanan1962}: low thresholds pass useful rules but let coalitions impose costs such as exile; high thresholds protect minorities but block action. We therefore add 40\% and 80\% arms.
+
+\section{Methodology}
+\textbf{Environment.} No code for~\cite{rehm2026} is public (its release is described but not linked), so we rebuilt G2 and the law layer from its text and appendices: 5 agents, 12 rounds, capacity 100 falling by 15 per round to 65, regrowth that doubles the remaining stock up to capacity, a subsistence need of 7 per round, and exit by poverty or exile law. Each round agents harvest, post a message, may propose one law (two repairs after a failed dry run), summarize it, and vote; enacted laws persist.
+\textbf{Laws.} Agent code runs in our restricted AST interpreter (no \texttt{exec}): assignments, \texttt{if}, loops over agents, arithmetic, \texttt{min}/\texttt{max}, bare \texttt{return}; laws may set catch caps, accounts, treasury and membership under fiscal-balance and subsistence checks.
+\textbf{Arms.} Ungoverned, 40\% (2/5), majority (3/5, the paper's rule), 80\% (4/5), counted over active agents; 30 matched seeds each.
+\textbf{Model.} gpt-oss-120b~\cite{openai2025gptoss} (medium reasoning, temperature 0.3) on Vertex AI, schema-validated JSON replies. The paper's models were unavailable on our \$50 credit; a pilot rejected DeepSeek V4.1 Flash (0/7 valid laws). The \NRuns{} runs used \Calls{} calls (\TokIn{}M input, \TokOut{}M output tokens) and cost \$\Cost.
+\textbf{Metrics and statistics.} Rounds survived, survivors at round 12, ICS (round 12 reached with no poverty exit; exile allowed), exile, and pooled ratification. A \emph{real} law changes at least one value in its dry run; the rest are no-ops. Intervals are 95\% bootstrap over seeds (ballots within a run are correlated); arms are compared seed-by-seed with paired bootstrap and exact McNemar tests.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Outcomes by arm (mean over 30 seeds, 95\% seed-bootstrap CI). Real laws change at least one value when dry-run.}
+\label{tab:main}
+\input{tables/main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_survival.pdf}
+\caption{Survival by arm (mean, 95\% seed-bootstrap CI). Dashed lines: Rehm~\cite{rehm2026}, G2 (all models pooled).}
+\label{fig:main}
+\end{figure*}
+
+\section{Results and Analysis}
+\textbf{The bottleneck reproduces once no-ops are removed.} Raw ratification looked four times the paper's (84\% vs 22.7\%), but \NoopShare\% of valid majority-arm proposals were no-op programs (\texttt{def law(world): return}) written instead of abstaining, and voters passed 94\% of them. Counting real laws, majority ratified 41\% and 80\% ratified 25\% (Table~\ref{tab:main}). The split by type mirrors~\cite{rehm2026}: catch caps pass easily (80\% vs the paper's 35.4\%) while exile of a named agent is mostly refused (22\% vs 1.6\%) (Table~\ref{tab:types}).
+
+\textbf{Survival does not reproduce.} With majority voting 53\% of communities reached round 12 without a poverty exit, against 5\% in the paper; governance beat the ungoverned arm on every seed where they differed (16/0, $p<0.001$), adding 2.8 rounds and 1.9 survivors (Table~\ref{tab:paired}). Without laws, every seed collapsed in round 7: agents took a flat ``fair share'' of 7 that the shrinking stock could not sustain. We see three causes. (i) Model: gpt-oss-120b always reasons, while the paper's baseline did not; in~\cite{rehm2026} enabling reasoning tripled enacted laws. (ii) Reconstruction: allocation order, settlement timing, prompts and the narrower law language are our choices. (iii) Sacrifice: no run kept all five agents; survival is bought by exiling about one agent per run, so our ICS measures avoiding starvation, not keeping the community whole.
+
+\begin{table}[t]
+\centering\setlength{\tabcolsep}{2pt}
+\caption{Paired differences from the majority arm (same seeds). $+$/$-$: seeds where ICS was higher/lower than majority.}
+\label{tab:paired}
+\resizebox{\columnwidth}{!}{\input{tables/paired}}
+\end{table}
+\begin{table}[t]
+\centering\setlength{\tabcolsep}{3pt}
+\caption{Ratified/proposed by law type. $^\dagger$Welfare laws in~\cite{rehm2026}.}
+\label{tab:types}
+\resizebox{\columnwidth}{!}{\input{tables/lawtypes}}
+\end{table}
+
+\textbf{Supermajority brings the bottleneck back; 40\% adds nothing.} At 80\%, real-law ratification fell to 25\%, ICS fell 43 points (13/0 seeds, $p<0.001$) and survival became indistinguishable from no government. Ninety failed proposals had exactly 3 yes votes; 16 were real laws majority rule would have enacted. Lowering the bar to 40\% changed nothing measurable (ICS $-7$ pp, $p=0.79$): majority already passes nearly every cap. The trade-off of~\cite{buchanan1962} appears only on the high side: exile passed 16--22\% of the time at 40\% and majority but 5\% at 80\%. At 40\%, two agents exiled a third over three ``no'' votes.
+
+\section{Reflections}
+Rebuilding an environment from text forces many small choices that can move outcomes more than the variable under study; we would request the authors' release first. Our headline ratification number was wrong until we read the laws themselves: metrics must be checked against the artifacts they summarize. Two planned models were withdrawn from the cloud catalog mid-project, and cheap runs (\$0.03 each) let us triple the seeds. Next steps: the paper's no-reasoning setting and models, unanimity and dictator rules, and a cost for no-op proposals.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
