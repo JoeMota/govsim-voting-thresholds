@@ -49,7 +49,7 @@ def law_type(p):
     if any(k.endswith(".catch_cap") for k in e): return "catch cap"
     return "transfer"  # accounts / treasury only
 
-def main(folder):
+def main(folder, out_path="results/stats.json"):
     runs = {a: [] for a in ARMS}
     for f in sorted(pathlib.Path(folder).glob("*-*.json")):
         r = json.loads(f.read_text())
@@ -115,7 +115,10 @@ def main(folder):
     out["compute"] = {"runs": sum(len(v) for v in runs.values()), "cost_usd": total_cost, "calls": total_calls,
                       "prompt_tokens": tokens[0], "completion_tokens": tokens[1],
                       "model": runs["majority"][0]["model_config"]}
-    path = pathlib.Path("results/stats.json"); path.write_text(json.dumps(out, indent=1))
-    print("wrote", path)
+    path = pathlib.Path(out_path); path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1)); print("wrote", path)
+    return out, runs
 
-if __name__ == "__main__": main(sys.argv[1] if len(sys.argv) > 1 else "results/runs/gpt-oss-120b")
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "results/runs/gpt-oss-120b",
+         sys.argv[2] if len(sys.argv) > 2 else "results/stats.json")
