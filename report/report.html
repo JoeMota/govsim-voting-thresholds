@@ -46,7 +46,7 @@ Laws persist and re-run every round.</p>
 <p><b>Laws and safety.</b> Agent-written <code>def law(world):</code> code runs in our own restricted AST interpreter (no
 <code>exec</code>): assignments, <code>if</code>, loops over agents, arithmetic, <code>min</code>/<code>max</code>. Laws may change catch
 caps, accounts, the treasury and membership, subject to fiscal conservation and a subsistence floor.</p>
-<p><b>Thresholds.</b> Four arms with ten matched seeds each: ungoverned, 40% (2 of 5), majority (3 of 5, the paper's rule) and
+<p><b>Thresholds.</b> Four arms with thirty matched seeds each: ungoverned, 40% (2 of 5), majority (3 of 5, the paper's rule) and
 80% (4 of 5), always counted over currently active agents.</p>
 <p><b>Model.</b> <span class="todo">[MODEL: gpt-oss-120b or DeepSeek V4.1 Flash, final choice after the pilot]</span> via Google
 Vertex AI's pay-per-token API, temperature 0.3, JSON replies validated against a schema with up to two corrective retries.
@@ -55,7 +55,7 @@ substitution. Every call, prompt, reply and token count is logged.</p>
 <p><b>Metrics.</b> Rounds survived, survivors at round 12, ICS, any-survivor rate, Gini of total catch, exile, and the pooled
 valid-proposal pass rate. Uncertainty comes from 10,000 bootstrap resamples over seeds, not ballots, since ballots within a run
 are correlated. <b>Changes from the paper:</b> independent reconstruction of prompts and law API; a narrower law language;
-no efficiency metric; a different model; 10 seeds per arm rather than 5 runs per model.</p>
+no efficiency metric; a different model; 30 seeds per arm rather than 5 runs per model.</p>
 
 <h2>4. Results and analysis</h2>
 <table>

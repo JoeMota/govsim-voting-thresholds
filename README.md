@@ -35,7 +35,7 @@ majority voting. We reproduce the G2 majority baseline and then vary the thresho
 - **Model:** gpt-oss-120b via Vertex AI (medium reasoning, temperature 0.3). Qwen3 235B Instruct is the
   alternative under test. The paper's eight models (GPT-5.4 Nano/Mini, Claude 4.5 Haiku/Sonnet,
   Qwen 3.5, Mistral) are not available on our Google Cloud credit, so this is a model substitution.
-- **Design:** 4 arms (ungoverned, 40%, majority, 80%) x 10 matched seeds, 5 agents, 12 rounds.
+- **Design:** 4 arms (ungoverned, 40%, majority, 80%) x 30 matched seeds, 5 agents, 12 rounds.
 - **Replies:** agents answer in JSON; malformed replies get up to two corrective retries, all logged.
 - **Metrics:** rounds survived, survivors, intact-community survival (ICS), any-survivor rate, Gini,
   overshoot, exile, and pooled valid-proposal pass rate (bootstrap over seeds, not ballots).
@@ -52,13 +52,13 @@ Vertex AI API enabled and `gcloud` signed in (Cloud Shell works out of the box).
 python3 -m unittest discover -s tests                       # software tests, no cost
 python3 code/smoke.py gpt-oss-120b --project PROJECT_ID     # one call, checks access
 bash scripts/model_test.sh PROJECT_ID                       # one seed on each candidate model, ~$1-2
-python3 code/batch.py --model gpt-oss-120b --project PROJECT_ID --workers 4 --budget 30
+python3 code/batch.py --model gpt-oss-120b --project PROJECT_ID --workers 16 --budget 15
 python3 code/analysis.py results/runs/gpt-oss-120b --out results/runs/gpt-oss-120b/summary.csv
 python3 code/plots.py results/runs/gpt-oss-120b/summary.csv --out results/figures
 ```
 
-Compute: about 19,000 model calls for all 40 runs; estimated $10-15 on gpt-oss-120b (to be confirmed by
-the model test).
+Compute: the pilot run on gpt-oss-120b took 326 calls, 13 minutes and $0.06; all 120 runs are expected to cost
+about $5-8 and take 1.5-2 hours with 16 parallel workers.
 
 ## Results
 
