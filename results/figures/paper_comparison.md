@@ -9,3 +9,4 @@
 | majority | rounds | 9.8 (8.9-10.7), n=30 | 8.57 |
 | majority | survivors | 1.9 (1.27-2.53), n=30 | 0.62 |
 | majority | pooled_pass_rate | 0.84 (0.793-0.878), n=30 | 0.227 |
+| majority | substantive_pass_rate | 0.414 (0.318-0.529), n=30 | 0.227 |

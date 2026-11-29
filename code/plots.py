@@ -9,15 +9,15 @@ ARMS = ["ungoverned", "40", "majority", "80"]
 LABELS = {"ungoverned": "Ungoverned", "40": "40%\n(2 of 5)", "majority": "Majority\n(3 of 5)", "80": "80%\n(4 of 5)"}
 # Rehm (2026) G2 scarcity, Table 1 and Table 6 (all eight models pooled).
 PAPER = {"ungoverned": {"ics": .050, "rs": .200, "rounds": 7.40, "survivors": 0.53},
-         "majority": {"ics": .050, "rs": .225, "rounds": 8.57, "survivors": 0.62, "pooled_pass_rate": .227}}
-TITLES = {"pooled_pass_rate": "Valid proposals ratified", "rounds": "Rounds survived (of 12)",
+         "majority": {"ics": .050, "rs": .225, "rounds": 8.57, "survivors": 0.62, "pooled_pass_rate": .227, "substantive_pass_rate": .227}}
+TITLES = {"pooled_pass_rate": "Valid proposals ratified (all)", "substantive_pass_rate": "Laws that change something: ratified", "rounds": "Rounds survived (of 12)",
           "survivors": "Survivors at round 12", "exile": "Agents exiled per run", "gini": "Gini of total catch",
           "rs": "Any-survivor rate", "ics": "Intact-community survival"}
 
 def load(path):
     rows = {}
     for r in csv.DictReader(open(path)):
-        if r["mean"] not in ("", "None"):
+        if r["mean"] not in ("", "None") and r["lo"] not in ("", "None"):
             rows[(r["arm"], r["metric"])] = (float(r["mean"]), float(r["lo"]), float(r["hi"]), int(r["n"]))
     return rows
 
@@ -39,7 +39,7 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument("summary", type=pathlib.Path)
     p.add_argument("--out", type=pathlib.Path, default=pathlib.Path("results/figures")); a = p.parse_args()
     rows = load(a.summary); a.out.mkdir(parents=True, exist_ok=True)
-    groups = {"governance": ["pooled_pass_rate", "exile", "gini"], "survival": ["rounds", "survivors", "ics"]}
+    groups = {"governance": ["substantive_pass_rate", "pooled_pass_rate", "exile"], "survival": ["rounds", "survivors", "ics"]}
     for name, metrics in groups.items():
         fig, axes = plt.subplots(1, len(metrics), figsize=(4.2 * len(metrics), 3.8))
         for ax, metric in zip(axes, metrics): panel(ax, rows, metric)

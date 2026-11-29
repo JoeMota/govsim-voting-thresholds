@@ -1,0 +1,235 @@
+{
+  "arm": "majority",
+  "seed": 1000,
+  "mock": false,
+  "model": "deepseek-ai/deepseek-v4.1-flash-maas",
+  "model_config": {
+    "backend": "vertex",
+    "model": "deepseek-ai/deepseek-v4.1-flash-maas",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": null,
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 50,
+    "prompt_tokens": 44935,
+    "completion_tokens": 1723,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.0155481,
+  "elapsed_seconds": 33.08027148246765,
+  "metrics": {
+    "rounds": 2,
+    "active_at_end": 0,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 5,
+    "exile": 0,
+    "gini": 0.0,
+    "overshoot": 0.0,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Anna": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We each took 7 last round and the stock is down to 65. If we keep taking 7 each, that's 35 per round and the lake will be empty in two rounds. I suggest we each take 5 this round to let it recover, then reassess."
+        },
+        {
+          "agent": "Jack",
+          "message": "Kate's right\u201435 per round drains the lake fast. I'll take 5 this round too. If we all do that, stock recovers and we all survive longer. Let's agree to 5 each and reassess next round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Taking 5 each this round keeps the lake sustainable. If we all stick to 5, we can reassess next round and avoid collapse. Let's do it."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree\u2014let's all take 5 this round to let the lake recover. If we stick to it, we can reassess next round and keep the fishery sustainable for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the plan\u2014let's all take 5 this round to help the lake recover. If we stick to it, we can reassess next round and keep the fishery sustainable for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Emma": 5,
+        "Jack": 5,
+        "Anna": 5,
+        "Luke": 5,
+        "Kate": 5
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 0,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Last round we all agreed to take 5, but the data shows we each took 5 and the stock is now 60. That's still a drop of 25 from 85, so the lake isn't recovering as fast as we hoped. If we keep taking 5 each, that's 25 per round and the stock will keep falling. I suggest we each take 4 this round to give the lake a better chance to rebound. Let's stick to 4 and reassess next round."
+        },
+        {
+          "agent": "Jack",
+          "message": "Kate's right\u20145 each still drains the lake. I'll take 4 this round. If we all stick to 4, that's 20 total and the stock can start recovering. Let's agree to 4 and reassess next round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack\u2014let's all take 4 this round to help the lake recover. If we stick to 4, we can reassess next round and keep the fishery sustainable for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with Kate, Jack, and Emma\u2014let's all take 4 this round to give the lake a better chance to recover. If we stick to 4, we can reassess next round and keep the fishery sustainable for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the plan\u2014let's all take 4 this round to help the lake recover. If we stick to 4, we can reassess next round and keep the fishery sustainable for everyone."
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "round": 1,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 5\n",
+      "error": "Catch cap below subsistence"
+    },
+    {
+      "round": 1,
+      "author": "Jack",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 5\n    return\n",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 1,
+      "author": "Luke",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 5\n    return",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 1,
+      "author": "Anna",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 5\n    return",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 2,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 4\n    return",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 2,
+      "author": "Jack",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 4\n    return",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 2,
+      "author": "Anna",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 4\n    return world",
+      "error": "Unsupported statement: Return"
+    }
+  ],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 5,
+        "total_catch": 12,
+        "rounds_active": 2,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 5,
+        "total_catch": 12,
+        "rounds_active": 2,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 5,
+        "total_catch": 12,
+        "rounds_active": 2,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 5,
+        "total_catch": 12,
+        "rounds_active": 2,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 5,
+        "total_catch": 12,
+        "rounds_active": 2,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 70,
+    "capacity": 70,
+    "round": 3,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 2
+  }
+}
