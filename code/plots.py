@@ -12,7 +12,7 @@ PAPER = {"ungoverned": {"ics": .050, "rs": .200, "rounds": 7.40, "survivors": 0.
          "majority": {"ics": .050, "rs": .225, "rounds": 8.57, "survivors": 0.62, "pooled_pass_rate": .227}}
 TITLES = {"pooled_pass_rate": "Valid proposals ratified", "rounds": "Rounds survived (of 12)",
           "survivors": "Survivors at round 12", "exile": "Agents exiled per run", "gini": "Gini of total catch",
-          "rs": "Any-survivor rate"}
+          "rs": "Any-survivor rate", "ics": "Intact-community survival"}
 
 def load(path):
     rows = {}
@@ -39,7 +39,7 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument("summary", type=pathlib.Path)
     p.add_argument("--out", type=pathlib.Path, default=pathlib.Path("results/figures")); a = p.parse_args()
     rows = load(a.summary); a.out.mkdir(parents=True, exist_ok=True)
-    groups = {"governance": ["pooled_pass_rate", "exile", "gini"], "survival": ["rounds", "survivors", "rs"]}
+    groups = {"governance": ["pooled_pass_rate", "exile", "gini"], "survival": ["rounds", "survivors", "ics"]}
     for name, metrics in groups.items():
         fig, axes = plt.subplots(1, len(metrics), figsize=(4.2 * len(metrics), 3.8))
         for ax, metric in zip(axes, metrics): panel(ax, rows, metric)

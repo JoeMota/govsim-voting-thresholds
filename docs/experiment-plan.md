@@ -14,9 +14,9 @@ Log per-round state, proposals, validation, ballots, enacted laws, harvests, exi
 ## Milestones
 - [ ] Verify original environment, prompts, law API and metrics
 - [x] Implement and test environment and governance
-- [ ] Validate Vertex AI integration and pilot cost (scripts/model_test.sh)
-- [ ] Run 40 simulations
-- [ ] Analyze measured results
+- [x] Validate Vertex AI integration and pilot cost (scripts/model_test.sh)
+- [x] Run 120 simulations (30 seeds per arm)
+- [x] Analyze measured results
 - [ ] Produce poster and two-page report
 
-No experimental results have been collected yet.
+Results: see README and results/runs/gpt-oss-120b/.

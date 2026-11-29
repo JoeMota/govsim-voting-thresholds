@@ -4,7 +4,7 @@ Five LLM agents share a shrinking fishery, write laws as Python programs and vot
 We ask whether the share of votes needed to pass a law (40%, a simple majority, or 80%)
 changes which laws pass and whether the community survives.
 
-**Status:** pipeline built and tested; real-model runs not yet collected. No results below are final.
+**Status:** all 120 runs complete (gpt-oss-120b, 30 seeds per arm, $4.06). Report and poster are in progress.
 
 ## Paper and the result we reproduce
 
@@ -55,14 +55,33 @@ bash scripts/model_test.sh PROJECT_ID                       # one seed on each c
 python3 code/batch.py --model gpt-oss-120b --project PROJECT_ID --workers 16 --budget 15
 python3 code/analysis.py results/runs/gpt-oss-120b --out results/runs/gpt-oss-120b/summary.csv
 python3 code/plots.py results/runs/gpt-oss-120b/summary.csv --out results/figures
+python3 code/paired.py results/runs/gpt-oss-120b/per_run.csv
 ```
 
-Compute: the pilot run on gpt-oss-120b took 326 calls, 13 minutes and $0.06; all 120 runs are expected to cost
-about $5-8 and take 1.5-2 hours with 16 parallel workers.
+Compute: all 120 runs cost $4.06 on Vertex AI and took 83 minutes with 16 parallel workers (Cloud Shell).
 
 ## Results
 
-Pending.
+| Arm | Pass rate | Laws/run | Rounds (of 12) | Survivors | ICS | Exiled/run |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rehm 2026, majority (G2) | 22.7% | – | 8.57 | 0.62 | 5% | – |
+| Ungoverned | – | – | 7.0 | 0.0 | 0% | – |
+| 40% (2 of 5) | 82% | 17.1 | 9.3 | 1.5 | 47% | 1.03 |
+| Majority (3 of 5) | 84% | 20.8 | 9.8 | 1.9 | 53% | 0.97 |
+| 80% (4 of 5) | 61% | 12.5 | 7.7 | 0.4 | 10% | 0.20 |
+
+![Survival by threshold](results/figures/survival.png)
+
+- **Baseline not reproduced.** With gpt-oss-120b, majority voting passed 84% of valid laws (paper: 22.7%) and
+  governance clearly improved survival over the same seeds ungoverned (ICS 53% vs 0%, McNemar p < 0.001). Likely
+  causes: a reasoning model (the paper's baseline did not reason), our reconstructed environment and prompts, and
+  survival bought by exile (no run kept all five agents).
+- **An 80% threshold brings the ratification bottleneck back:** pass rate 61%, ICS 10% (p < 0.001 vs majority),
+  no longer distinguishable from ungoverned. **40% adds nothing over majority** (p = 0.79).
+- **Trade-off:** thresholds that let laws pass also produce exile (~1 per run vs 0.2 at 80%) and higher inequality.
+
+Per-arm intervals: `results/runs/gpt-oss-120b/summary.csv`; seed-paired tests: `paired_tests.csv`; per-run table:
+`per_run.csv`. Raw run JSON and call logs are kept outside the repository (see `run_info.md`).
 
 ## References
 
