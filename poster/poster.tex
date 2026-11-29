@@ -1,0 +1,189 @@
+% Poster: 36in x 24in landscape. Build: cd poster && latexmk -pdf poster.tex
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=91.44,height=60.96,scale=1.1]{beamerposter}
+\usepackage[T1]{fontenc}
+\usepackage[default,semibold]{sourcesanspro}
+\usepackage{booktabs,graphicx,tikz,tcolorbox,listings,xcolor,amsmath}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{../results/figures/poster/}}
+\input{../paper/tables/macros}
+\renewcommand{\cite}[1]{[#1]}
+
+% ---------- colours and theme ----------
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{blue}{HTML}{0B5394}
+\definecolor{sky}{HTML}{56B4E9}
+\definecolor{orng}{HTML}{D55E00}
+\definecolor{paper}{HTML}{F4F6F9}
+\definecolor{ink}{HTML}{1B1F24}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{block title}{size=\Large,series=\bfseries}
+\setbeamertemplate{block begin}{%
+  \vspace{0.5ex}{\usebeamerfont{block title}\color{blue}\insertblocktitle}\par\vspace{0.15ex}
+  {\color{blue}\rule{\linewidth}{3pt}}\par\vspace{0.6ex}\begin{minipage}{\linewidth}}
+\setbeamertemplate{block end}{\end{minipage}\vspace{1.1ex}}
+\setbeamertemplate{itemize item}{\color{blue}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{blue}--}
+\setlength{\leftmargini}{1.1em}
+\newtcolorbox{takeaway}[1][]{colback=blue!7,colframe=blue,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{warn}[1][]{colback=orng!8,colframe=orng,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
+\newcommand{\bignum}[2]{{\fontsize{80}{80}\selectfont\bfseries\color{#1}#2}}
+\lstset{basicstyle=\ttfamily\footnotesize,keywordstyle=\color{blue}\bfseries,language=Python,frame=single,rulecolor=\color{black!25},backgroundcolor=\color{paper},xleftmargin=4pt,framexleftmargin=4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+\begin{frame}[t,fragile]
+% ---------- header ----------
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
+  \fill[orng] ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.55cm]current page.north east);
+  \node[anchor=north west,text=white,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-1.3cm]current page.north west)
+    {\fontsize{80}{88}\selectfont\bfseries Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?};
+  \node[anchor=north west,text=white!85!navy,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-5.0cm]current page.north west)
+    {\fontsize{44}{48}\selectfont Sebastian Balderrama \quad Joe Mota \qquad\textbar\qquad AI for Science, Fall 2026};
+  \node[anchor=north east,text=white!85!navy,align=right,inner sep=0] at ([xshift=-2.2cm,yshift=-5.15cm]current page.north east)
+    {\fontsize{38}{44}\selectfont\ttfamily github.com/JoeMota/govsim-voting-thresholds};
+\end{tikzpicture}
+\vspace{8.6cm}
+
+\begin{columns}[t]
+% ================= column 1 =================
+\begin{column}{0.225\paperwidth}
+\begin{block}{Motivation}
+\begin{itemize}
+\item LLM agent societies are used to test social-science theories.
+\item \textbf{GovSim} \cite{2}: 5 agents share a fishery; over-fishing collapses it.
+\item \textbf{Rehm} \cite{1}: agents write \emph{laws as Python}, dry-run them, and \emph{vote}.
+\item Under scarcity, governance \textbf{did not help}. The paper blames \textbf{ratification}: good laws were written but not passed.
+\end{itemize}
+\end{block}
+\begin{block}{Result we reproduce (G2, majority vote)}
+\centering
+\begin{tabular}{@{}cc@{}}
+\bignum{orng}{22.7\%} & \bignum{orng}{5\%}\\[4pt]
+valid proposals ratified & intact communities survive\\
+(156/688) & (governed \emph{and} ungoverned)
+\end{tabular}
+\end{block}
+\begin{block}{Gap and research question}
+Every run in \cite{1} used a \textbf{simple majority}; other thresholds are listed as untested.\\[6pt]
+\textbf{Q:} Does the vote share needed to pass a law change \emph{which} laws pass and \emph{who} survives?\\[6pt]
+\textbf{Theory} (Buchanan \& Tullock \cite{3}): low thresholds act fast but let coalitions impose costs (exile); high thresholds protect minorities but block action.
+\end{block}
+\begin{block}{Contributions}
+\begin{enumerate}
+\item Open reconstruction of the G2 law layer (no code was released).
+\item First controlled test of the ratification threshold: 4 arms $\times$ 30 matched seeds.
+\item A no-op audit that reconciles raw pass rates with the paper.
+\end{enumerate}
+\end{block}
+\end{column}
+
+% ================= column 2 =================
+\begin{column}{0.235\paperwidth}
+\begin{block}{Method: one round of the game}
+\centering
+\begin{tikzpicture}[node distance=0.7cm, every node/.style={font=\normalsize\bfseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=4.6cm,minimum height=2.2cm,align=center}]
+\node[box] (h) {Harvest};
+\node[box,right=of h] (d) {Discuss};
+\node[box,right=of d] (p) {Propose\\law};
+\node[box,below=1.1cm of p] (v) {Vote};
+\node[box,left=of v] (e) {Enact /\\persist};
+\node[box,left=of e] (s) {Settle \&\\regrow};
+\foreach \a/\b in {h/d,d/p,p/v,v/e,e/s} \draw[-{Latex[length=6mm]},line width=3pt,blue] (\a)--(\b);
+\draw[-{Latex[length=6mm]},line width=3pt,blue] (s)--(h);
+\end{tikzpicture}\\[4pt]
+\raggedright
+\textbf{Scarcity (G2):} capacity 100 $\to$ 65 (\,$-15$/round), fish double up to capacity, each agent needs 7/round, 12 rounds. Exit by poverty or by exile law.
+\end{block}
+\begin{block}{A law is a Python program}
+\begin{lstlisting}
+def law(world):  # passed 4/5 (majority)
+    for a in world.agents:
+        if a.active:
+            a.catch_cap = world.poverty_line
+\end{lstlisting}
+Run in our \textbf{restricted AST interpreter} (no \texttt{exec}); dry-run with 2 repair tries; fiscal and subsistence checks.
+\end{block}
+\begin{block}{Experimental spec}
+\centering
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}ll@{}}
+\toprule
+Model & gpt-oss-120b \cite{4}, medium reasoning\\
+Serving & Google Vertex AI, temp.\ 0.3, JSON schema\\
+Arms & none, 40\% (2/5), majority (3/5), 80\% (4/5)\\
+Seeds & 30 matched per arm (\NRuns{} runs)\\
+Calls / tokens & \Calls{} / \TokIn{}M in, \TokOut{}M out\\
+Cost / time & \$\Cost{} / 83 min (16 workers)\\
+Statistics & seed bootstrap, paired tests\\
+\bottomrule
+\end{tabular}}
+\end{block}
+\begin{block}{Changes from the paper}
+\begin{itemize}
+\item Rebuilt from text and appendices; prompts, allocation and settlement are ours.
+\item Paper's models not on our \$50 credit; DeepSeek V4.1 Flash failed the pilot (0/7 valid laws).
+\item 30 seeds/arm (paper: 5 runs per model).
+\end{itemize}
+\end{block}
+\end{column}
+
+% ================= column 3 =================
+\begin{column}{0.29\paperwidth}
+\begin{block}{Results: survival by threshold}
+\includegraphics[width=\linewidth]{fig_survival.pdf}\\[4pt]
+{\small Mean and 95\% seed-bootstrap CI, 30 seeds. Dashed: Rehm \cite{1}, G2. Every ungoverned run collapses in round 7; governance carries about half the communities through the crisis.}
+\end{block}
+\begin{block}{Results: what gets ratified}
+\includegraphics[width=\linewidth]{fig_ratification.pdf}\\[4pt]
+{\small \NoopShare\% of valid majority proposals were \textbf{no-ops} (\texttt{def law(world): return}). Removing them gives \textbf{41\%} (majority) vs the paper's 22.7\%. Caps pass; exile is refused.}
+\end{block}
+\begin{block}{Every arm vs.\ the majority baseline}
+\centering\small
+\resizebox{\linewidth}{!}{\input{../paper/tables/paired}}
+\end{block}
+\end{column}
+
+% ================= column 4 =================
+\begin{column}{0.21\paperwidth}
+\begin{block}{Findings}
+\begin{takeaway}
+\textbf{1. Ratification bottleneck reproduces} once no-op laws are removed: 41\% real laws pass at majority, 25\% at 80\%.
+\end{takeaway}\vspace{4pt}
+\begin{takeaway}
+\textbf{2. 80\% brings it back:} ICS 53\%\,$\to$\,10\% (13/0 seeds, $p<0.001$), no better than no government.
+\end{takeaway}\vspace{4pt}
+\begin{takeaway}
+\textbf{3. 40\% adds nothing} over majority ($p=0.79$): majority already passes almost every cap.
+\end{takeaway}\vspace{4pt}
+\begin{warn}
+\textbf{4. Survival is bought by sacrifice:} $\sim$1 agent exiled per run; \emph{no} run keeps all five.
+\end{warn}
+\end{block}
+\begin{block}{Why we differ from the paper}
+\begin{itemize}
+\item \textbf{Survival 53\% vs 5\%:} our model reasons; the paper's baseline did not, and reasoning tripled enacted laws in \cite{1}.
+\item \textbf{Reconstruction:} prompts, allocation order and law language are our choices.
+\item \textbf{Metric:} our ICS allows exile, so it measures avoiding starvation.
+\item \textbf{No-ops:} agents ``abstain'' by proposing empty laws, inflating raw pass rates.
+\end{itemize}
+\end{block}
+\begin{block}{Future work}
+\begin{itemize}
+\item Paper's models and no-reasoning setting; the authors' release.
+\item Unanimity and dictator rules; a cost for empty proposals.
+\end{itemize}
+\end{block}
+\begin{block}{References}
+\footnotesize
+[1] G.\,B. Rehm. Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.\par
+[2] G. Piatti et al. Cooperate or Collapse. NeurIPS 2024.\par
+[3] J.\,M. Buchanan, G. Tullock. The Calculus of Consent. 1962.\par
+[4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}
