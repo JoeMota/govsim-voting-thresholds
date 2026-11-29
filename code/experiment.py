@@ -11,7 +11,7 @@ API="""Write one restricted Python function def law(world): or an empty string t
 Readable world fields: agents, stock, capacity, round, poverty_line, treasury.
 Agent fields: name, last_catch, total_catch, rounds_active, active, catch_cap, account.
 Writable agent fields: active, catch_cap, account. Writable world field: treasury.
-Use assignments, if, for a in world.agents, basic numeric arithmetic, comparisons, min and max.
+Use assignments, if, for a in world.agents, basic numeric arithmetic, comparisons, min, max and a bare return.
 No imports, I/O, comprehensions, arbitrary functions or while loops. Fiscal changes must balance.
 At least one active agent must remain; active agents must have cap plus account >= poverty_line.
 Laws persist and run again each round."""

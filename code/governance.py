@@ -8,6 +8,9 @@ import math
 class InvalidLaw(ValueError):
     pass
 
+class _Return(Exception):
+    """A bare `return` ends the law early."""
+
 AGENT_READ = {"name","last_catch","total_catch","rounds_active","active","catch_cap","account"}
 WORLD_READ = {"agents","stock","capacity","round","poverty_line","treasury"}
 AGENT_WRITE = {"active","catch_cap","account"}
@@ -109,8 +112,10 @@ def apply_law(source, world):
                     env[n.target.id]=a
                     block(n.body)
             elif isinstance(n,ast.Pass): pass
+            elif isinstance(n,ast.Return) and (n.value is None or (isinstance(n.value,ast.Constant) and n.value.value is None)): raise _Return()
             else: raise InvalidLaw("Unsupported statement: "+type(n).__name__)
-    block(f.body)
+    try: block(f.body)
+    except _Return: pass
     if abs(w.treasury-world.treasury+sum(a.account-b.account for a,b in zip(w.agents,world.agents)))>0.001:
         raise InvalidLaw("Fiscal conservation violated")
     if w.treasury<0 or not 1<=w.max_agents<=5 or not 0<=w.penalty_rate<=1:
