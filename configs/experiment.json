@@ -1,8 +1,6 @@
 {
-  "model": "gpt-oss:20b",
-  "think": "medium",
-  "temperature": 0.3,
-  "num_ctx": 8192,
+  "model": "gpt-oss-120b",
+  "model_presets": "configs/models.json",
   "agents": 5,
   "max_rounds": 12,
   "seeds": [

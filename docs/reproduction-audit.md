@@ -9,4 +9,4 @@ Implementation assumptions pending validation: capacity schedule uses maximum de
 
 Security: never execute unrestricted model-generated Python. Use a restricted interpreter or isolated execution with resource and mutation checks. No production runs until governance is implemented and reviewed.
 
-Model change: GPT-OSS 20B, medium reasoning initially; differs from paper's no-think baseline. Freeze model digest and all settings after pilot. No results yet.
+Model change: gpt-oss-120b via Vertex AI, medium reasoning initially; differs from paper's no-think baseline. Freeze model digest and all settings after pilot. No results yet.

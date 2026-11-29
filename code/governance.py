@@ -9,9 +9,10 @@ class InvalidLaw(ValueError):
     pass
 
 AGENT_READ = {"name","last_catch","total_catch","rounds_active","active","catch_cap","account"}
-WORLD_READ = {"agents","stock","capacity","round","poverty_line","treasury","max_agents","penalty_rate"}
+WORLD_READ = {"agents","stock","capacity","round","poverty_line","treasury"}
 AGENT_WRITE = {"active","catch_cap","account"}
-WORLD_WRITE = {"treasury","max_agents","penalty_rate"}
+# max_agents and penalty_rate are not exposed: they had no effect in the environment.
+WORLD_WRITE = {"treasury"}
 
 def apply_law(source, world):
     if len(source)>6000:
