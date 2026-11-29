@@ -14,8 +14,8 @@ for t in a.tries:
     preset, _, mid = rest.partition("=")
     try:
         m = load_model(preset, ROOT / "configs" / "models.json", project=a.project, model=mid or None,
-                       location=loc or None, max_retries=1)
+                       location=loc or None, max_retries=3)
         r = m.chat([{"role": "user", "content": 'Reply with JSON only: {"catch": <number 0-20>}'}], 1)
-        print(f"OK   {t}: {r['content'][:60]!r} {r['usage']}", flush=True)
+        print(f"OK   {t}: {r['content'][:60]!r} {r['usage']} dropped={m.config().get('dropped_fields')}", flush=True)
     except Exception as exc:
         print(f"FAIL {t}: {str(exc)[:160]}".replace("\n", " "), flush=True)
