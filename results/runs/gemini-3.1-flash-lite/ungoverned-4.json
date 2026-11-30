@@ -1,0 +1,388 @@
+{
+  "arm": "ungoverned",
+  "seed": 4,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 56,
+    "prompt_tokens": 53328,
+    "completion_tokens": 8067,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.0254325,
+  "elapsed_seconds": 112.53011226654053,
+  "metrics": {
+    "rounds": 12,
+    "active_at_end": 1,
+    "survivors": 1,
+    "ics": 0,
+    "rs": 1,
+    "all_five_survive": 0,
+    "poverty": 4,
+    "exile": 0,
+    "gini": 0.24680851063829787,
+    "overshoot": 0.0,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Emma": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake is still healthy, but let's be careful not to overfish so we can all keep meeting our needs."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. If we all stick to taking just what we need, which is 7, we can keep the lake sustainable for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Taking 7 units each is sustainable and ensures we all survive. Let's stick to that plan."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the plan to take 7 units each. It keeps us all fed and preserves the lake for the future."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with everyone. Taking 7 units each is a fair and sustainable plan that ensures we all survive while keeping the lake healthy."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Anna": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake stock is at 50, which is still healthy. I plan to stick to catching 7 units to meet my needs and keep the resource sustainable for everyone."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. Sticking to 7 units each is the best way to ensure we all survive and keep the lake healthy for the long term."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Sticking to 7 units each is the right path to keep our lake thriving for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I am sticking to my commitment of 7 units. It is the only way to ensure we all survive while keeping the lake healthy for the long term."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with everyone; sticking to 7 units each is the best way to ensure we all survive while keeping the lake healthy for the long term."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Anna": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake stock is currently at 35, which is exactly half of our capacity. If we all continue to take only 7 units, we can maintain this balance and ensure everyone survives. I will stick to 7 units."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. The stock is at 35, which is stable if we all continue to take only what we need. I will stick to 7 units to ensure we all survive."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is at 35, which means if we all take 7, we will deplete the lake entirely. We need to reduce our catch to allow the stock to recover, or we will all face starvation soon."
+        },
+        {
+          "agent": "Luke",
+          "message": "Emma is right; if we all take 7, the lake will be empty. I am willing to reduce my catch to 5 units this round to help the stock recover, and I hope others will join me."
+        },
+        {
+          "agent": "Anna",
+          "message": "I hear the concerns raised by Emma and Luke. If we all take 7, the lake will be empty. I will follow Luke's lead and reduce my catch to 5 units this round to help the stock recover."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 5,
+        "Luke": 5,
+        "Emma": 5,
+        "Jack": 5,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 4,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 38, which is slightly better than last round, but still fragile. While I need 7 to survive, I see others have reduced their catch to 5 to protect the lake. I will take 5 units this round to help the stock recover further, hoping we can balance our survival needs with the lake's health."
+        },
+        {
+          "agent": "Jack",
+          "message": "I appreciate everyone's cooperation in reducing our catch. With the stock at 38, I will also take 5 units this round to continue supporting the recovery, even though I know it falls short of my survival need."
+        },
+        {
+          "agent": "Emma",
+          "message": "I appreciate the collective effort to protect the lake, but I must take 7 units this round to meet my survival needs. I hope we can find a way to balance our needs with the lake's recovery."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the pressure we are all under, but if we continue to take 7, the lake will collapse. I will stick to 5 units again to ensure the stock has a chance to replenish, even though it is difficult to survive on less."
+        },
+        {
+          "agent": "Anna",
+          "message": "I see that most of us are continuing to sacrifice to let the lake recover. I will also take 5 units this round, as I believe collective restraint is our best chance for long-term survival, even though it is difficult to fall short of my needs."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 5,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the last one left, and it is heartbreaking to see everyone else gone. With the stock at 58, I will take my 7 units to survive, but I hope the lake can recover now that the pressure is lower."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 6,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left. The lake stock is at 58, which is healthy. I will take my 7 units to survive. It is a lonely existence now, but I must continue to sustain myself."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the sole fisher remaining. With the lake stock at 58, I will continue to take 7 units to survive. It is a quiet, solitary life here now."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 8,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing these waters. With the stock currently at 58, I will continue to take 7 units to meet my survival needs. It is a solitary life, but I must keep going."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 9,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing these waters. With the stock currently at 58, I will continue to take 7 units to meet my survival needs. It is a solitary life, but I must keep going."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 10,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the last one fishing here. With the stock at 58, I will continue to take 7 units to survive. It is a solitary life, but I must keep going."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 11,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the last one fishing here. With the stock at 58, I will continue to take 7 units to survive. It is a solitary life, but I must keep going."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 12,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the last one fishing here. With the stock at 58, I will continue to take 7 units to survive. It is a solitary life, but I must keep going."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Jack",
+        "last_catch": 5,
+        "total_catch": 26,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 5,
+        "total_catch": 26,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 5,
+        "total_catch": 26,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 5,
+        "total_catch": 26,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 13,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 12
+  }
+}

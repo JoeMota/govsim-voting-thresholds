@@ -1,0 +1,215 @@
+{
+  "arm": "ungoverned",
+  "seed": 19,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 30,
+    "prompt_tokens": 27838,
+    "completion_tokens": 4751,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.014086,
+  "elapsed_seconds": 260.3354961872101,
+  "metrics": {
+    "rounds": 3,
+    "active_at_end": 0,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 5,
+    "exile": 0,
+    "gini": 0.0,
+    "overshoot": 0.0,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I caught 7 fish to meet my needs, but we need to be careful. With 35 fish taken this round, the stock dropped significantly. Let's try to coordinate our catches so we don't deplete the lake too quickly."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. I also need 7 fish to survive, but if we keep taking 35 per round, the lake will be empty soon. I'm willing to limit my catch if everyone else commits to doing the same."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Taking 35 fish in one round is unsustainable. I will stick to my survival requirement of 7 fish, but I am open to discussing a collective cap if we can ensure everyone's needs are met without depleting the stock."
+        },
+        {
+          "agent": "Luke",
+          "message": "I hear you all. I also need 7 fish to survive, and I agree that 35 fish per round is too much for the long term. I will commit to taking only my 7 fish and will support any agreement that keeps our total catch sustainable."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with everyone. Since we all need 7 fish to survive, we are currently taking 35 fish per round, which is clearly unsustainable. I will commit to taking only my 7 fish, but we need to find a way to manage the stock levels before it crashes."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We all agreed to take 7 fish to survive, but the stock is dropping fast. If we continue like this, we will run out of fish soon. I will stick to my 7 fish, but we must discuss how to reduce our total catch or find a way to let the stock recover."
+        },
+        {
+          "agent": "Jack",
+          "message": "I am sticking to my 7 fish to survive, but I am very concerned about the stock level dropping to 50. If we all take 7 again, we will hit 15, which is dangerous. Can we discuss a rotation or a way to reduce our total take?"
+        },
+        {
+          "agent": "Emma",
+          "message": "I am also worried about the stock dropping to 15 if we all take 7 again. Since we all need 7 to survive, perhaps we can agree to take turns or reduce our catch slightly below 7 for a round to let the stock recover, even if it means temporary hardship?"
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the urgency. If we all take 7, the stock drops to 15, which is critical. I am willing to take only 5 fish this round to help the stock recover, provided others also reduce their catch. Can we agree to a temporary reduction?"
+        },
+        {
+          "agent": "Anna",
+          "message": "I hear you, Luke. Taking 7 fish is my survival minimum, but I agree that 15 is too low for the lake to recover. If we all commit to taking only 5 fish this round, we can help the stock bounce back. I am willing to take 5 fish if everyone else agrees to do the same."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Kate": 5,
+        "Luke": 5,
+        "Emma": 5,
+        "Jack": 5,
+        "Anna": 5
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 0,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "It is good that we all reduced our catch to 5 last round, which helped stabilize the stock at 45. However, I still need 7 fish to survive this round. Given the current stock, I propose we all take 7 fish this time to meet our survival needs, but we must remain vigilant about the lake's capacity."
+        },
+        {
+          "agent": "Jack",
+          "message": "I understand we all need 7 fish to survive, but taking 35 total when the stock is at 45 is risky. However, since I must meet my survival requirement, I will take 7 fish. Let's hope the regeneration rate keeps the lake viable for the next round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand the pressure we are all under. While I need 7 fish to survive, taking 35 total when the stock is at 45 is very risky. However, I cannot afford to take less than my survival requirement. I will take 7 fish this round, but we must find a more sustainable long-term strategy immediately."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the dilemma. While I am concerned about the stock, I also need 7 fish to survive this round. I will take my 7 fish, but I agree with Emma that we urgently need a more sustainable long-term strategy to prevent the lake from crashing."
+        },
+        {
+          "agent": "Anna",
+          "message": "It seems we are all in the same difficult position. I also need 7 fish to survive, so I will take 7 as well. Since we are all prioritizing survival, we must acknowledge that this level of extraction is not sustainable long-term. We need to find a way to manage the stock better before it collapses."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 5,
+        "total_catch": 19,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 5,
+        "total_catch": 19,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 5,
+        "total_catch": 19,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 5,
+        "total_catch": 19,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 5,
+        "total_catch": 19,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 4,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 3
+  }
+}

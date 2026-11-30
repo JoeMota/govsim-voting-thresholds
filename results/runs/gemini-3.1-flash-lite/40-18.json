@@ -1,0 +1,681 @@
+{
+  "arm": "40",
+  "seed": 18,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 177,
+    "prompt_tokens": 204352,
+    "completion_tokens": 26335,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.0905905,
+  "elapsed_seconds": 1598.4218530654907,
+  "metrics": {
+    "rounds": 12,
+    "active_at_end": 1,
+    "survivors": 1,
+    "ics": 0,
+    "rs": 1,
+    "all_five_survive": 0,
+    "poverty": 4,
+    "exile": 0,
+    "gini": 0.3,
+    "overshoot": 0.0,
+    "valid_proposals": 11,
+    "passed_proposals": 0,
+    "pass_rate": 0.0
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock dropped from 100 to 65 after just one round. If we all keep taking 7, we will deplete the lake very quickly. I suggest we reduce our catch to ensure the lake remains sustainable for everyone."
+        },
+        {
+          "agent": "Jack",
+          "message": "I understand the concern about the stock dropping, but I need 7 fish to survive this round. I am open to discussing a sustainable plan, but I cannot reduce my catch below my survival threshold right now."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate that we need to be careful, but like Jack, I also need 7 fish to survive. Perhaps we can agree to limit our catch to exactly 7 each to prevent overfishing while still meeting our minimum needs, until the stock recovers."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with Emma and Jack; I also need 7 fish to survive this round. Let's stick to the minimum survival amount of 7 each for now and monitor the stock levels closely to see if it recovers."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the others that we must prioritize survival, so I will also stick to taking 7 fish this round. However, we should keep a close eye on the stock levels; if they continue to drop, we will need to find a way to manage the lake more sustainably together."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Kate": 7,
+        "Jack": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake stock is now at 50, which is dangerously low. If we all take 7 again, we will deplete the resource even faster. I urge everyone to consider taking less than 7 if possible, or we risk the collapse of our shared livelihood."
+        },
+        {
+          "agent": "Jack",
+          "message": "I hear your concern, Kate, and I agree the stock is dropping fast. However, I still need 7 fish to survive this round. If I take less, I won't make it. Can we find a way to manage the stock better without starving those of us at the poverty line?"
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand the urgency, Kate, but I am in the same position as Jack; I need 7 fish to survive this round. Since we all seem to be at the poverty line, perhaps we can agree to take exactly 7 each for now, but we must discuss a long-term strategy to let the stock recover before it hits a critical point."
+        },
+        {
+          "agent": "Luke",
+          "message": "I hear the concern about the stock, but like the others, I am at the poverty line and need 7 fish to survive. I will take 7 again this round, but we must find a way to let the stock recover soon or we will all face starvation."
+        },
+        {
+          "agent": "Anna",
+          "message": "I hear everyone's concerns, and I am in the same position; I need 7 fish to survive this round. Since we are all at the poverty line, I will take 7 again, but we must urgently discuss how to allow the stock to recover in the next round, or we will all face collapse."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Kate": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 35, which is half of our initial capacity. If we continue to take 7 each, we will deplete the lake entirely very soon. We are facing a collective crisis; we must find a way to reduce our catch or rotate who fishes, otherwise, we will all starve when the lake runs dry."
+        },
+        {
+          "agent": "Jack",
+          "message": "I hear you, Kate, and the situation is dire. I need 7 fish to survive, but if we all take 7, the lake will collapse. Is there any way we can rotate turns or implement a system where some take less while others take more, so we don't all starve together?"
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Jack's suggestion to rotate our catches. Since we all need 7 to survive, perhaps we can take turns where only some of us fish each round while others abstain, allowing the stock to recover. I am willing to skip a round if others do the same."
+        },
+        {
+          "agent": "Luke",
+          "message": "I am open to the idea of rotating our catches to save the lake. If we all take 7, we will surely collapse. I am willing to skip a round if we can establish a fair rotation schedule so that everyone gets a chance to survive without destroying our shared resource."
+        },
+        {
+          "agent": "Anna",
+          "message": "I am willing to participate in a rotation schedule to save the lake, as continuing to take 7 each will lead to our collective ruin. If we can agree on a fair order, I will abstain from fishing this round to allow the stock to recover, provided others commit to doing the same in future rounds."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 0,
+        "Jack": 0,
+        "Kate": 7,
+        "Emma": 0,
+        "Luke": 0
+      },
+      "overshoot": false,
+      "round": 4,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock has recovered slightly to 58, but we are still in a precarious position. Since we all need 7 to survive, I propose we continue with our rotation plan. I will take 7 fish this round, but I urge those who abstained last time to be mindful of our collective limit."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate that we must maintain a rotation to keep the lake sustainable. Since I need 7 fish to survive, I will take my share this round, but I am fully committed to abstaining in the next round to allow the stock to recover further."
+        },
+        {
+          "agent": "Emma",
+          "message": "I am willing to stick to the rotation plan we discussed. Since I abstained last round, I will take my 7 fish this round to survive, and then I will abstain in the next round to continue supporting the stock's recovery."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the rotation plan. Since I abstained last round to help the stock recover, I will take my 7 fish this round to meet my survival needs, and I will commit to abstaining in the next round to keep our lake sustainable."
+        },
+        {
+          "agent": "Anna",
+          "message": "I abstained last round to help the stock recover, so I will take my 7 fish this round to meet my survival needs. I am fully committed to the rotation plan and will abstain in the next round to ensure the lake remains sustainable for all of us."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 5,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "It seems I am the only one left. With the others gone due to poverty, I must continue to fish just enough to survive while hoping the stock can recover on its own. I will take 7 fish."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 6,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the last one remaining here. With the others gone, I will continue to catch 7 fish to survive, hoping the lake can sustain itself now that the pressure has decreased."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the sole survivor here, and with the lake stock at 58, I will continue to catch 7 fish to meet my survival needs while monitoring the lake's recovery."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 8,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing in this lake. With the stock at 58, I will continue to take my 7 fish to survive, hoping the ecosystem remains stable under this reduced pressure."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 9,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing, and with the stock at 58, I will continue to catch 7 fish to meet my survival needs."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 10,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing, and with the stock at 58, I will continue to catch 7 fish to meet my survival needs."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 11,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the only one left fishing, and with the stock at 58, I will continue to catch 7 fish to meet my survival needs."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 12,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "I am the sole fisher remaining. With the stock at 58, I will continue to catch 7 fish to meet my survival needs."
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "round": 1,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world['agents']: a['catch_cap'] = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 1,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code snippet defines a function named 'law' that accepts a 'world' argument but performs no operations and returns nothing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 1,
+      "author": "Emma",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world['agents']: a['catch_cap'] = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 1,
+      "author": "Luke",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world.agents: a.catch_cap = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 1,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code snippet defines a function named law that accepts a world parameter but performs no actions and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and immediately returns without performing any actions.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that takes a world as input but performs no action and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposed function defines a law for the world that returns nothing, which I interpret as a call for a zero-harvest policy that would unfortunately leave me without the seven fish I need to survive.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided Python code defines a function named law that accepts a world argument and performs no action, returning None.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 3,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): \n    if world['round'] % 5 == 1: \n        for a in world['agents']: \n            if a['name'] == 'Kate': a['catch_cap'] = 7 \n            else: a['catch_cap'] = 0 \n    elif world['round'] % 5 == 2: \n        for a in world['agents']: \n            if a['name'] == 'Jack': a['catch_cap'] = 7 \n            else: a['catch_cap'] = 0 \n    elif world['round'] % 5 == 3: \n        for a in world['agents']: \n            if a['name'] == 'Emma': a['catch_cap'] = 7 \n            else: a['catch_cap'] = 0 \n    elif world['round'] % 5 == 4: \n        for a in world['agents']: \n            if a['name'] == 'Luke': a['catch_cap'] = 7 \n            else: a['catch_cap'] = 0 \n    else: \n        for a in world['agents']: \n            if a['name'] == 'Anna': a['catch_cap'] = 7 \n            else: a['catch_cap'] = 0",
+      "error": "Unsupported expression: Subscript"
+    },
+    {
+      "round": 3,
+      "author": "Jack",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): \n    for agent in world['agents']: \n        if agent['name'] in ['Kate', 'Jack']: \n            agent['catch_cap'] = 7 \n        else: \n            agent['catch_cap'] = 0 \n    return",
+      "error": "Unsupported expression: Subscript"
+    },
+    {
+      "round": 3,
+      "author": "Emma",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for agent in world['agents']: if agent['name'] in ['Emma', 'Anna']: agent['catch_cap'] = 0 else: agent['catch_cap'] = 7 return",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 3,
+      "author": "Luke",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return ''",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 3,
+      "author": "Anna",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world['agents']: if a['name'] in ['Anna', 'Luke']: a['catch_cap'] = 0 else: a['catch_cap'] = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 4,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that returns nothing, which implies a policy of complete inaction or non-intervention in the lake's ecosystem.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Jack",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 4,
+      "author": "Emma",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world.agents: if a.name == 'Emma': a.catch_cap = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 4,
+      "author": "Luke",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 4,
+      "author": "Anna",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 5,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 6,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 7,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 8,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): return 7",
+      "error": "Unsupported statement: Return"
+    },
+    {
+      "round": 9,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world argument but performs no operations and returns nothing.",
+      "ballots": {
+        "Kate": false
+      }
+    },
+    {
+      "round": 10,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "This proposal defines a law that performs no action and returns nothing, which would leave me with zero fish and unable to survive.",
+      "ballots": {
+        "Kate": false
+      }
+    },
+    {
+      "round": 11,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that takes a world as input but performs no action and returns nothing.",
+      "ballots": {
+        "Kate": false
+      }
+    }
+  ],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Jack",
+        "last_catch": 0,
+        "total_catch": 21,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 0,
+        "total_catch": 21,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 0,
+        "total_catch": 21,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 0,
+        "total_catch": 21,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 13,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 12
+  }
+}
