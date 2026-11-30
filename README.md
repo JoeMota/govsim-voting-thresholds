@@ -126,6 +126,8 @@ no Vertex quota for it; gpt-oss-20b is not enabled on the project.
 
 ![Model scale](results/figures/fig_models.png)
 
+![Agents still fishing by round, per model](results/figures/fig_models_time.png)
+
 **Reasoning, not ratification, explains the survival gap.** Without reasoning, Gemini 3 Flash reproduces the paper's
 null result: majority ICS 0% and no benefit from government (no discordant seeds vs ungoverned), against 53% for
 gpt-oss-120b on the same seeds (16/0 discordant seeds, p < 0.001). Its laws were not blocked (75% of real laws

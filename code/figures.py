@@ -11,12 +11,13 @@ K = 1.0  # font multiplier
 ARMS = ["ungoverned", "40", "majority", "80"]
 NAME = {"ungoverned": "Ungoverned", "40": "40% (2/5)", "majority": "Majority (3/5)", "80": "80% (4/5)"}
 SHORT = {"ungoverned": "None", "40": "40%", "majority": "Maj.", "80": "80%"}
-# Black-and-white only: arms differ by fill grey + hatch (bars) and line style + marker (lines).
-COL = {"ungoverned": "#d4d4d4", "40": "#ffffff", "majority": "#1a1a1a", "80": "#8c8c8c"}
-HATCH = {"ungoverned": "", "40": "////", "majority": "", "80": "...."}
+# Colour-blind-safe Okabe-Ito palette, one colour per voting rule (and per model below).
+# Lines also differ by style and marker so the figures still read in greyscale.
+COL = {"ungoverned": "#999999", "40": "#56B4E9", "majority": "#0072B2", "80": "#D55E00"}
+HATCH = {"ungoverned": "", "40": "", "majority": "", "80": ""}
 LS = {"ungoverned": (0, (1, 1.5)), "40": (0, (4, 2)), "majority": "-", "80": (0, (6, 2, 1, 2))}
 MK = {"ungoverned": "x", "40": "s", "majority": "o", "80": "^"}
-LC = {"ungoverned": "#9a9a9a", "40": "#555555", "majority": "#000000", "80": "#333333"}
+LC = COL
 PAPER_C = "#000000"
 from matplotlib import patheffects as pe
 HALO = [pe.withStroke(linewidth=3.2, foreground="white")]
@@ -118,7 +119,7 @@ def fig_forest(s, out):
     for ax, (k, sc, title) in zip(axes, rows):
         for i, a in enumerate(arms):
             m, lo, hi = s["vs_majority"][a][k]
-            ax.errorbar(m * sc, i, xerr=[[(m - lo) * sc], [(hi - m) * sc]], fmt=MK[a], color="black", mfc="white" if a != "majority" else "black", ms=4, capsize=2, elinewidth=1)
+            ax.errorbar(m * sc, i, xerr=[[(m - lo) * sc], [(hi - m) * sc]], fmt=MK[a], color=COL[a], mfc=COL[a], ms=4, capsize=2, elinewidth=1)
         ax.axvline(0, color="#999999", lw=0.7, ls="--"); ax.set_title(title)
         ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(range(3), [L(NAME[a]) for a in arms]); axes[0].set_ylim(-0.6, 2.6); axes[0].invert_yaxis()
@@ -132,15 +133,15 @@ def fig_ballots(s, out):
         ys = [sum(v[0] for k, v in h.items() if k == f"{y}/5") for y in range(6)]
         ps = [sum(v[1] for k, v in h.items() if k == f"{y}/5") for y in range(6)]
         bar(ax, range(6), ys, "white", w=0.7, label="proposed, failed")
-        bar(ax, range(6), ps, "#4d4d4d", w=0.7, label="passed")
+        bar(ax, range(6), ps, COL[a], w=0.7, label="passed")
         need = {"40": 2, "majority": 3, "80": 4}[a]
         ax.axvline(need - 0.5, color="black", lw=0.8, ls="--"); ax.set_title(L(NAME[a]) + f": needs {need}")
         ax.set_xticks(range(6)); ax.set_xlabel("Yes votes (of 5)")
     axes[0].set_ylabel("Real laws"); axes[0].legend(frameon=False)
     fig.tight_layout(w_pad=1.0); save(fig, out, "fig_ballots")
 
-MCOL = {"gpt-oss-120b": "#1a1a1a", "gpt-oss-120b-low": "#ffffff", "gemini-3-flash": "#8c8c8c", "gemini-3.1-flash-lite": "#d4d4d4"}
-MHATCH = {"gpt-oss-120b": "", "gpt-oss-120b-low": "////", "gemini-3-flash": "", "gemini-3.1-flash-lite": "xxxx"}
+MCOL = {"gpt-oss-120b": "#009E73", "gpt-oss-120b-low": "#E69F00", "gemini-3-flash": "#CC79A7", "gemini-3.1-flash-lite": "#F0E442"}
+MHATCH = {m: "" for m in MCOL}
 
 def mname(e): return f"{e['label']} ({e['reasoning']})"
 
@@ -175,6 +176,26 @@ def fig_models(out):
                bbox_to_anchor=(0.5, (-0.08 if H == 1.0 else -0.05) - (0.07 if n >= 4 else 0)), handlelength=1.2, columnspacing=1.0)
     fig.tight_layout(w_pad=1.2); save(fig, out, "fig_models")
 
+def fig_models_time(out):
+    """Agents still fishing by round: one panel per model, one line per voting rule."""
+    p = pathlib.Path("results/stats_models.json")
+    if not p.exists(): return
+    sm = json.loads(p.read_text()); order = sm["order"]; n = len(order)
+    fig, axes = plt.subplots(1, n, figsize=(7.0, 1.75 * H), sharey=True)
+    t = list(range(1, 13))
+    for ax, m in zip(axes, order):
+        A = sm["models"][m]["stats"]["arms"]
+        ax.axvspan(6.5, 7.5, color="#eeeeee", zorder=0, lw=0)
+        for a in ARMS:
+            ax.plot(t, A[a]["alive_by_round"], color=COL[a], ls=LS[a], marker=MK[a], ms=2.5, mfc="white", label=L(NAME[a]))
+        e = sm["models"][m]; ax.set_title(L(e["label"]) + "\n" + L(e["reasoning"]))
+        ax.set_xticks([1, 4, 7, 10]); ax.set_xlabel("Round"); ax.set_ylim(0, 5.2)
+    axes[0].set_ylabel("Agents still fishing")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.tight_layout(w_pad=0.6)
+    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), handlelength=2.2)
+    save(fig, out, "fig_models_time")
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--out", type=pathlib.Path, default=pathlib.Path("results/figures"))
     p.add_argument("--no-tex", action="store_true")
@@ -186,7 +207,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     style(not a.no_tex, 1.5 if a.poster else 1.0)
     for f in (fig_survival, fig_curves, fig_ratification, fig_forest, fig_ballots): f(s, a.out)
-    fig_models(a.out)
+    fig_models(a.out); fig_models_time(a.out)
     print("figures written to", a.out)
 
 if __name__ == "__main__": main()
