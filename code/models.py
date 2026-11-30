@@ -15,7 +15,7 @@ MODELS = {  # folder -> (label, reasoning setting)
     "gemini-3.1-flash-lite": ("Gemini 3.1 Flash-Lite", "minimal thinking"),
     "gpt-oss-120b-low": ("gpt-oss-120b", "low reasoning"),
     "gpt-oss-120b": ("gpt-oss-120b", "medium reasoning"),
-    "gemini-3-flash": ("Gemini 3 Flash", "thinking off"),
+    "gemini-3-flash": ("Gemini 3 Flash", "minimal thinking"),
 }
 
 def paired(A, B):

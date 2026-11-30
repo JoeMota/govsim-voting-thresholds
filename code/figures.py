@@ -115,12 +115,12 @@ def fig_ballots(s, out):
     axes[0].set_ylabel("Real laws"); axes[0].legend(frameon=False)
     fig.tight_layout(w_pad=1.0); save(fig, out, "fig_ballots")
 
-MCOL = ["#9ecae1", "#6baed6", "#0B5394", "#D55E00", "#009E73", "#CC79A7"]
+MCOL = {"gpt-oss-120b": "#0B5394", "gpt-oss-120b-low": "#56B4E9", "gemini-3-flash": "#D55E00", "gemini-3.1-flash-lite": "#E69F00"}
 
 def mname(e): return f"{e['label']} ({e['reasoning']})"
 
 def fig_models(out):
-    """Same 4 arms on each model: ICS, real-law ratification and no-op share."""
+    """Same 4 arms on each model: ICS, real-law ratification and exiles."""
     p = pathlib.Path("results/stats_models.json")
     if not p.exists(): return
     sm = json.loads(p.read_text()); order = sm["order"]; n = len(order)
@@ -129,25 +129,24 @@ def fig_models(out):
     w = 0.8 / n
     panels = [(axes[0], ARMS, "ics", "Intact-community survival (" + pct(0) + ")", (0, 100)),
               (axes[1], ARMS[1:], "pass_rate_real", "Real laws passed (" + pct(0) + ")", (0, 100)),
-              (axes[2], ARMS[1:], "noop_share", "No-op share of valid proposals (" + pct(0) + ")", (0, 100))]
+              (axes[2], ARMS[1:], "exiled", "Agents exiled per run", None)]
     for ax, arms, key, ylab, ylim in panels:
         for j, m in enumerate(order):
             A = sm["models"][m]["stats"]["arms"]
             for i, a in enumerate(arms):
                 v = A[a][key]; x = i + (j - (n - 1) / 2) * w
-                if isinstance(v, list):
-                    if v[0] is None: continue
-                    ax.bar(x, 100 * v[0], width=w * 0.92, color=MCOL[j], edgecolor="none")
-                    ax.errorbar(x, 100 * v[0], yerr=[[100 * (v[0] - v[1])], [100 * (v[2] - v[0])]], fmt="none",
-                                ecolor="black", elinewidth=0.6, capsize=1.2)
-                else:
-                    ax.bar(x, 100 * v, width=w * 0.92, color=MCOL[j], edgecolor="none")
+                if v[0] is None: continue
+                k = 1 if key == "exiled" else 100
+                ax.bar(x, k * v[0], width=w * 0.92, color=MCOL[m], edgecolor="none")
+                ax.errorbar(x, k * v[0], yerr=[[k * (v[0] - v[1])], [k * (v[2] - v[0])]], fmt="none",
+                            ecolor="black", elinewidth=0.6, capsize=1.2)
         ax.set_xticks(range(len(arms)), [L(SHORT[a]) for a in arms]); ax.tick_params(axis="x", length=0)
-        ax.set_ylabel(ylab); ax.set_ylim(*ylim)
+        ax.set_ylabel(ylab)
+        if ylim: ax.set_ylim(*ylim)
     axes[0].plot([1.6, 2.4], [5, 5], color=PAPER_C, lw=1.4, ls=(0, (2, 1)))
     axes[0].plot([-0.4, 0.4], [5, 5], color=PAPER_C, lw=1.4, ls=(0, (2, 1)))
     axes[1].axhline(22.7, color=PAPER_C, lw=1.2, ls=(0, (2, 1)))
-    handles = [plt.Rectangle((0, 0), 1, 1, color=MCOL[j], label=L(mname(sm["models"][m]))) for j, m in enumerate(order)]
+    handles = [plt.Rectangle((0, 0), 1, 1, color=MCOL[m], label=L(mname(sm["models"][m]))) for m in order]
     fig.legend(handles=handles + [paper_handle()], loc="lower center", ncol=n + 1, frameon=False,
                bbox_to_anchor=(0.5, -0.08 if H == 1.0 else -0.05), handlelength=1.2, columnspacing=1.0)
     fig.tight_layout(w_pad=1.2); save(fig, out, "fig_models")
