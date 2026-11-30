@@ -1,0 +1,363 @@
+{
+  "arm": "ungoverned",
+  "seed": 17,
+  "mock": false,
+  "model": "google/gemini-3-flash-preview",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3-flash-preview",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 70,
+    "prompt_tokens": 80037,
+    "completion_tokens": 1474,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.0444405,
+  "elapsed_seconds": 78.97843217849731,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 5,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 0,
+    "exile": 0,
+    "gini": 0.01911764705882353,
+    "overshoot": 0.7142857142857143,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Kate": 10,
+        "Emma": 10,
+        "Jack": 10,
+        "Luke": 10,
+        "Anna": 10
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hello everyone. To ensure the lake stays healthy for all of us, I suggest we each aim for a sustainable catch of 10 units this round."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. Catching 10 units each keeps the stock stable while ensuring we all exceed the survival threshold."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with the plan to catch 10 units each; it covers our needs and keeps the stock sustainable."
+        },
+        {
+          "agent": "Luke",
+          "message": "I support the plan to catch 10 units each. It is a fair balance between our survival needs and the health of the lake."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the consensus. I will also aim for a catch of 10 units to maintain the stock and support our community."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Kate": 10,
+        "Luke": 10,
+        "Anna": 10,
+        "Jack": 10,
+        "Emma": 10
+      },
+      "overshoot": true,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is decreasing faster than expected. To ensure we don't deplete the lake, I suggest we all reduce our catch to 7 units this round, which is exactly what we need to survive."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. The stock is at 35, so we must drop to 7 units each to avoid total depletion and ensure everyone survives this round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with the reduction to 7 units. Protecting the remaining stock is essential for our survival in the coming rounds."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. With the stock at 35, catching 7 units each is the only way to ensure we all survive while preventing the lake from collapsing."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the proposal. I will also reduce my catch to 7 units this round to protect the stock and ensure our collective survival."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Emma": 7,
+        "Jack": 8,
+        "Luke": 8,
+        "Anna": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 33, which is very low. We must strictly limit ourselves to 7 units each to ensure we all survive and give the lake a chance to recover."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree, Kate. The stock is critical at 33. I will commit to catching exactly 7 units to ensure we all survive and the lake can recover."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. We must stick to 7 units each to survive and prevent the stock from collapsing further."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. The stock is at a critical level of 33, so I will also catch exactly 7 units to ensure our survival and the lake's recovery."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the group. With the stock at 33, I will also catch exactly 7 units to ensure we all survive and the lake has a chance to replenish."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is currently at 30, which is dangerously low. We must all continue to catch exactly 7 units to ensure our survival while preventing the lake from collapsing."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. The stock is at 30, so we must strictly stick to 7 units each to survive and avoid total depletion of the lake."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. With the stock at 30, we must strictly catch only 7 units each to ensure our survival and prevent the lake from collapsing."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. The stock is at 30, so I will catch exactly 7 units to ensure we all survive and the lake remains viable."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the group. The stock is critical at 30, so I will also catch exactly 7 units to ensure our survival and protect the lake."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Kate": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock has fallen to 25, which is extremely critical. We must all strictly catch only 7 units to ensure we survive this round and prevent the lake from collapsing entirely."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. The stock is at 25, so we must all strictly stick to 7 units to survive and prevent the lake from collapsing."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. With the stock at 25, we must strictly catch only 7 units each to ensure our survival and prevent the lake from collapsing."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. The stock is at 25, so I will catch exactly 7 units to ensure we all survive and the lake remains viable."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree. The stock is at a critical level of 25, so I will also catch exactly 7 units to ensure we all survive and protect the lake's future."
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Anna": 7,
+        "Jack": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 15, which is extremely dangerous. If we all catch 7 units, we will deplete the lake entirely. We must consider catching less if we want any chance of the stock regenerating."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree, Kate. With the stock at 15 and five of us, catching 7 each is impossible. I will catch 3 units to try and save the lake."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. The stock is critical at 15. I will also catch only 3 units to help the lake recover and ensure we have a future."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. The stock is at 15, so I will also limit my catch to 3 units to prevent total depletion and allow for regeneration."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree. With the stock at 15, we cannot all take 7. I will also commit to catching only 3 units to prevent the lake from collapsing."
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Emma": 2
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 0,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 0. We have exhausted the lake. There is nothing left to catch this round."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is completely depleted. We have failed to sustain the lake and there is nothing left for any of us to catch."
+        },
+        {
+          "agent": "Emma",
+          "message": "The lake is empty and we have all failed to survive. Our lack of restraint has led to total collapse."
+        },
+        {
+          "agent": "Luke",
+          "message": "The lake is empty and we have failed to maintain the resource. There is nothing left to catch."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at zero and the lake has collapsed. We failed to coordinate effectively to ensure our long-term survival."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 55,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 6,
+        "exit_reason": ""
+      },
+      {
+        "name": "Jack",
+        "last_catch": 7,
+        "total_catch": 56,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 7,
+        "exit_reason": ""
+      },
+      {
+        "name": "Emma",
+        "last_catch": 2,
+        "total_catch": 50,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 1,
+        "exit_reason": ""
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 56,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 7,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 7,
+        "total_catch": 55,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 6,
+        "exit_reason": ""
+      }
+    ],
+    "stock": 0,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}
