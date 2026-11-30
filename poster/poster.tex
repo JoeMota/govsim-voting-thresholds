@@ -1,8 +1,9 @@
 % Poster: 36in x 24in landscape. Build: cd poster && latexmk -pdf poster.tex
 \documentclass[final]{beamer}
+\usefonttheme{serif}
 \usepackage[size=custom,width=91.44,height=60.96,scale=1.1]{beamerposter}
 \usepackage[T1]{fontenc}
-\usepackage[default,semibold]{sourcesanspro}
+\usepackage{newtxtext,newtxmath}
 \usepackage{booktabs,graphicx,tikz,tcolorbox,listings,xcolor,amsmath}
 \usetikzlibrary{arrows.meta,positioning}
 \graphicspath{{../results/figures/poster/}}
@@ -10,12 +11,12 @@
 \renewcommand{\cite}[1]{[#1]}
 
 % ---------- colours and theme ----------
-\definecolor{navy}{HTML}{0B2545}
-\definecolor{blue}{HTML}{0B5394}
-\definecolor{sky}{HTML}{56B4E9}
-\definecolor{orng}{HTML}{D55E00}
-\definecolor{paper}{HTML}{F4F6F9}
-\definecolor{ink}{HTML}{1B1F24}
+% black and white only
+\definecolor{navy}{HTML}{000000}
+\definecolor{blue}{HTML}{000000}
+\definecolor{orng}{HTML}{000000}
+\definecolor{paper}{HTML}{F2F2F2}
+\definecolor{ink}{HTML}{000000}
 \setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{normal text}{fg=ink}
 \setbeamertemplate{navigation symbols}{}
@@ -27,8 +28,8 @@
 \setbeamertemplate{itemize item}{\color{blue}$\blacktriangleright$}
 \setbeamertemplate{itemize subitem}{\color{blue}--}
 \setlength{\leftmargini}{1.1em}
-\newtcolorbox{takeaway}[1][]{colback=blue!7,colframe=blue,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
-\newtcolorbox{warn}[1][]{colback=orng!8,colframe=orng,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{takeaway}[1][]{colback=white,colframe=blue,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{warn}[1][]{colback=black!10,colframe=orng,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
 \newcommand{\bignum}[2]{{\fontsize{80}{80}\selectfont\bfseries\color{#1}#2}}
 \lstset{basicstyle=\ttfamily\footnotesize,keywordstyle=\color{blue}\bfseries,language=Python,frame=single,rulecolor=\color{black!25},backgroundcolor=\color{paper},xleftmargin=4pt,framexleftmargin=4pt}
 \renewcommand{\arraystretch}{1.15}
@@ -38,9 +39,9 @@
 % ---------- header ----------
 \begin{tikzpicture}[remember picture,overlay]
   \fill[navy] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
-  \fill[orng] ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.55cm]current page.north east);
+  
   \node[anchor=north west,text=white,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-1.3cm]current page.north west)
-    {\fontsize{80}{88}\selectfont\bfseries Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?};
+    {\fontsize{74}{82}\selectfont\bfseries Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?};
   \node[anchor=north west,text=white!85!navy,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-5.0cm]current page.north west)
     {\fontsize{44}{48}\selectfont Sebastian Balderrama \quad Joe Mota \qquad\textbar\qquad AI for Science, Fall 2026};
   \node[anchor=north east,text=white!85!navy,align=right,inner sep=0] at ([xshift=-2.2cm,yshift=-5.15cm]current page.north east)
@@ -50,14 +51,14 @@
 
 \begin{columns}[t]
 % ================= column 1: question + method =================
-\begin{column}{0.25\paperwidth}
+\begin{column}{0.25\paperwidth}\begin{minipage}[t][49.5cm]{\linewidth}
 \begin{block}{Question}
 \begin{itemize}
 \item LLM agents share a fishery, write \textbf{laws as Python}, and \textbf{vote} \cite{1,2}.
 \item Under scarcity the paper found laws \textbf{did not help}, blaming ratification.
 \item Every run used a \textbf{majority} vote. \textbf{Does the threshold matter?} \cite{3}
 \end{itemize}
-\end{block}
+\end{block}\vfill
 \begin{block}{One round of the game}
 \centering
 \begin{tikzpicture}[node distance=0.6cm, every node/.style={font=\normalsize\bfseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=5.2cm,minimum height=2.2cm,align=center}]
@@ -71,7 +72,7 @@
 \draw[-{Latex[length=6mm]},line width=3pt,blue] (s)--(h);
 \end{tikzpicture}\\[6pt]
 {\small 4 arms (none, 40\%, majority, 80\%) $\times$ 30 matched seeds. gpt-oss-120b \cite{4} on Vertex AI, \NRuns{} runs, \$\Cost.}
-\end{block}
+\end{block}\vfill
 \begin{block}{Ratification is still a bottleneck}
 \centering
 \begin{tabular}{@{}cc@{}}
@@ -80,35 +81,9 @@ real laws passed (ours) & proposals passed \cite{1}
 \end{tabular}\\[6pt]
 \includegraphics[width=\linewidth]{fig_ballots.pdf}\\[2pt]
 {\small Yes votes per real law. Caps pass; exile is refused.}
-\end{block}
-\end{column}
+\end{block}\vfill
 
-% ================= column 2: survival =================
-\begin{column}{0.33\paperwidth}
-\begin{block}{Who survives, by threshold}
-\includegraphics[width=\linewidth]{fig_survival.pdf}\\[2pt]
-{\small Mean, 95\% seed-bootstrap CI. Dashed: Rehm \cite{1}.}\\[10pt]
-\includegraphics[width=\linewidth]{fig_curves.pdf}\\[2pt]
-{\small Every ungoverned run collapses in round 7.}
-\end{block}
-\begin{block}{Findings}
-\begin{takeaway}\textbf{1.} 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{3pt}
-\begin{takeaway}\textbf{2.} 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{3pt}
-\begin{warn}\textbf{3.} Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
-\begin{takeaway}\textbf{4.} No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
-\end{block}
-\end{column}
-
-% ================= column 3: models + findings =================
-\begin{column}{0.36\paperwidth}
-\begin{block}{Does the model explain the gap?}
-\includegraphics[width=\linewidth]{fig_models.pdf}\\[2pt]
-{\small Same arms and seeds. Without reasoning, survival falls to the paper's level. %FLASHLITE
-}
-\end{block}
-\begin{block}{Effect of the threshold (vs majority)}
-\includegraphics[width=\linewidth]{fig_forest.pdf}
-\end{block}
+\vfill
 \begin{block}{References}
 \scriptsize
 [1] G.\,B. Rehm. Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.\par
@@ -117,7 +92,40 @@ real laws passed (ours) & proposals passed \cite{1}
 [4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.\par
 [5] Google DeepMind. Gemini 3 Flash Model Card. 2025.
 \end{block}
-\end{column}
+\end{minipage}\end{column}
+
+% ================= column 2: survival =================
+\begin{column}{0.33\paperwidth}\begin{minipage}[t][49.5cm]{\linewidth}
+\begin{block}{Who survives, by threshold}
+\includegraphics[width=\linewidth]{fig_survival.pdf}\\[2pt]
+{\small Mean, 95\% seed-bootstrap CI. Dashed: Rehm \cite{1}.}\\[10pt]
+\includegraphics[width=\linewidth]{fig_curves.pdf}\\[2pt]
+{\small Every ungoverned run collapses in round 7.}
+\end{block}\vfill
+\begin{block}{Effect of the threshold (vs majority)}
+\includegraphics[width=\linewidth]{fig_forest.pdf}
+\end{block}
+\end{minipage}\end{column}
+
+% ================= column 3: models + findings =================
+\begin{column}{0.36\paperwidth}\begin{minipage}[t][49.5cm]{\linewidth}
+\begin{block}{Does the model explain the gap?}
+\includegraphics[width=\linewidth]{fig_models.pdf}\\[2pt]
+{\small Same arms and seeds. Without reasoning, survival falls to the paper's level. %FLASHLITE
+}
+\end{block}\vfill
+\begin{block}{Which laws pass}
+\includegraphics[width=\linewidth]{fig_ratification.pdf}\\[2pt]
+{\small Most valid proposals are no-ops; real laws pass far less often. Caps pass, exile is refused.}
+\end{block}\vfill
+\begin{block}{Findings}
+\begin{takeaway}\textbf{1.} 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{2pt}
+\begin{takeaway}\textbf{2.} 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{2pt}
+\begin{warn}\textbf{3.} Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
+\begin{takeaway}\textbf{4.} No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
+\end{block}\vfill
+
+\end{minipage}\end{column}
 \end{columns}
 \end{frame}
 \end{document}
