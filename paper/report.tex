@@ -28,7 +28,7 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 \textbf{Laws.} Agent code runs in our restricted AST interpreter (no \texttt{exec}); laws may set catch caps, accounts, treasury and membership under fiscal-balance and subsistence checks.
 \textbf{Arms.} Ungoverned, 40\% (2/5), majority (3/5, the paper's rule), 80\% (4/5), counted over active agents; 30 matched seeds each.
 \textbf{Model.} gpt-oss-120b~\cite{openai2025gptoss} (medium reasoning, temperature 0.3) on Vertex AI, schema-validated JSON replies. The paper's models were unavailable on our \$50 credit; a pilot rejected DeepSeek V4.1 Flash (0/7 valid laws). The \NRuns{} runs used \Calls{} calls (\TokIn{}M input, \TokOut{}M output tokens) and cost \$\Cost.
-\textbf{Model scale.} We reran all arms on the same seeds with gpt-oss-120b at \emph{low} reasoning and with Gemini 3 Flash and 3.1 Flash-Lite~\cite{gemini3} at minimal thinking (Gemini 3 Flash then writes 15 tokens per call: no reasoning, the paper's setting). Claude 4.5, a paper model, had no Vertex quota for us. These \ModelRuns{} runs cost \$\ModelCost; all arms have 30 seeds and failed runs were rerun from scratch, never patched.
+\textbf{Model scale.} We reran all arms on the same seeds with gpt-oss-120b at \emph{low} reasoning and with Gemini 3 Flash~\cite{gemini3} at minimal thinking (Gemini 3 Flash then writes 15 tokens per call: no reasoning, the paper's setting). Claude 4.5, a paper model, had no Vertex quota for us. These \ModelRuns{} runs cost \$\ModelCost; all arms have 30 seeds and failed runs were rerun from scratch, never patched.
 \textbf{Metrics and statistics.} Rounds survived, survivors at round 12, ICS (round 12 reached with no poverty exit; exile allowed), exile, and pooled ratification. A \emph{real} law changes at least one value in its dry run; the rest are no-ops. Intervals are 95\% bootstrap over seeds (ballots within a run are correlated); arms are compared seed-by-seed with paired bootstrap and exact McNemar tests.
 
 \begin{table*}[t]
@@ -61,7 +61,7 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 
 \begin{table}[t]
 \centering\setlength{\tabcolsep}{2pt}
-\caption{Same arms and seeds on four model settings. ICS by arm; Gov.\ $p$: exact McNemar test, majority vs ungoverned; Real/run: real laws proposed per majority run. $^\ddagger$All valid proposals.}
+\caption{Same arms and seeds on three model settings. ICS by arm; Gov.\ $p$: exact McNemar test, majority vs ungoverned; Real/run: real laws proposed per majority run. $^\ddagger$All valid proposals.}
 \label{tab:models}
 \resizebox{\columnwidth}{!}{\input{tables/models}}
 \end{table}

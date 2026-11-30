@@ -5,8 +5,9 @@ We reproduce the majority-vote scarcity baseline of Rehm (2026) and ask whether 
 needed to pass a law (40%, a simple majority, or 80%) changes which laws pass and whether the
 community survives.
 
-**Status:** complete. 120 runs (gpt-oss-120b, 4 arms x 30 matched seeds, $4.06 of Vertex AI),
-a 2-page IEEE report and a 36x24 in poster, all built in LaTeX from the committed run logs.
+**Status:** complete. 120 threshold runs (gpt-oss-120b, 4 arms x 30 matched seeds, $4.06 of Vertex AI) plus a
+model-scale experiment (the same 120 runs on gpt-oss-120b with low reasoning and on Gemini 3 Flash, $16.37), a
+2-page IEEE report and a 36x24 in poster, all built in LaTeX from the committed run logs.
 
 | Deliverable | File | Source |
 | --- | --- | --- |
@@ -15,7 +16,9 @@ a 2-page IEEE report and a 36x24 in poster, all built in LaTeX from the committe
 | All numbers | [`results/stats.json`](results/stats.json) | `code/stats.py` |
 | Figures | [`results/figures/`](results/figures) (`fig_*.pdf/png`, poster versions in `poster/`) | `code/figures.py` |
 | LaTeX tables | [`paper/tables/`](paper/tables) (`main.tex`, `paired.tex`, `lawtypes.tex`, `macros.tex`) | `code/tables.py` |
-| Raw data | [`results/runs/gpt-oss-120b/`](results/runs/gpt-oss-120b) (120 run JSONs + full call logs) | `code/batch.py` |
+| Raw data | [`results/runs/<model>/`](results/runs) (120 run JSONs + full call logs per model) | `code/batch.py` |
+| Model-scale numbers | [`results/stats_models.json`](results/stats_models.json), [`results/models/summary.md`](results/models/summary.md) | `code/models.py` |
+| Data-quality audit | [`results/models/quality.md`](results/models/quality.md) | `code/quality.py` |
 
 ## 1. Paper and the result we reproduce
 
@@ -107,6 +110,35 @@ implemented; 30 seeds per arm instead of the paper's 5 runs per model. See
 Other figures: [`fig_curves.png`](results/figures/fig_curves.png) (runs reaching each round, active agents by
 round) and [`fig_ballots.png`](results/figures/fig_ballots.png) (yes-vote histogram for real laws per arm).
 
+### Does the model explain the gap to the paper? (model scale)
+
+Same environment, arms and seeds 0-29 on three model settings. Gemini 3 Flash with minimal thinking writes about
+15 output tokens per call (no reasoning, the paper's setting); gpt-oss-120b at low reasoning writes 52 and at
+medium 206. Claude Haiku 4.5 (the paper's Claude 4.5 family) was the planned paper-family model, but the project has
+no Vertex quota for it; gpt-oss-20b is not enabled on the project. A Gemini 3.1 Flash-Lite run is in progress.
+
+| Model (reasoning) | ICS none | ICS 40% | ICS majority | ICS 80% | Gov. effect (maj. vs none), McNemar | Real laws / majority run | Real laws passed (maj.) | Exiled / run (maj.) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gpt-oss-120b (low reasoning) | 0% [0, 0] | 23% [10, 40] | 43% [27, 60] | 7% [0, 17] | 13/0, p = 0.00024 | 1.9 | 81% [69, 93] | 0.67 |
+| gpt-oss-120b (medium reasoning) | 0% [0, 0] | 47% [30, 63] | 53% [37, 70] | 10% [0, 23] | 16/0, p = 3.1e-05 | 4.7 | 41% [32, 53] | 0.97 |
+| Gemini 3 Flash (minimal thinking) | 0% [0, 0] | 3% [0, 10] | 0% [0, 0] | 0% [0, 0] | 0/0, p = 1 | 2.7 | 75% [63, 90] | 0.00 |
+
+![Model scale](results/figures/fig_models.png)
+
+**Reasoning, not ratification, explains the survival gap.** Without reasoning, Gemini 3 Flash reproduces the paper's
+null result: majority ICS 0% and no benefit from government (no discordant seeds vs ungoverned), against 53% for
+gpt-oss-120b on the same seeds (16/0 discordant seeds, p < 0.001). Its laws were not blocked (75% of real laws
+passed); they were the wrong laws. It capped every agent at the subsistence line (7-8 fish) and never passed an exile
+(0 vs 20 for gpt-oss-120b), so all five agents starved together in round 7, exactly as without government. Its
+"no-op" proposals are re-statements of caps already in force, not empty `return` laws. Turning gpt-oss-120b down to
+low reasoning kept most of the benefit (ICS 43% vs 53%, McNemar p = 0.66) but cut real proposals per run from 4.7 to
+1.9, which raised their pass rate to 81%. Pass rates are therefore not comparable across models: what matters is
+which laws get written.
+
+**Data quality** ([`results/models/quality.md`](results/models/quality.md)): every model has all 120 runs (4 arms x
+seeds 0-29), no mock runs and one model configuration. A run that hits an API error, a truncated reply or 3
+unparseable replies is aborted and rerun from scratch, so no completed run contains a default or substituted answer.
+
 ## 5. Findings and critical discussion
 
 1. **The ratification bottleneck reproduces once no-ops are removed.** 81% of valid majority proposals were
@@ -130,10 +162,14 @@ round) and [`fig_ballots.png`](results/figures/fig_ballots.png) (yes-vote histog
    the Calculus-of-Consent trade-off made concrete: the threshold that lets the commons act is the one that lets a
    coalition remove a member.
 
-**Limitations.** One model; reconstructed environment; 30 seeds gives wide CIs on ICS (about ±16 pp); the
+6. **The model matters more than the threshold.** A no-reasoning model reproduces the paper's 5%-level survival
+   in every arm: the bottleneck it hits is not ratification but writing laws that ask someone to sacrifice.
+
+**Limitations.** The threshold study uses one model; the model-scale arms do not include the paper's exact models;
+reconstructed environment; 30 seeds gives wide CIs on ICS (about ±16 pp); the
 paper's models were run without reasoning, which we could not match on our credit.
 
-**Future work.** Run the paper's models in no-reasoning mode once the authors' code is released; unanimity and
+**Future work.** Claude 4.5 (needs a Vertex quota increase) and the authors' code once released; unanimity and
 dictator rules; a cost for empty proposals so agents abstain instead of writing no-ops.
 
 ## 6. Repository layout
@@ -155,6 +191,9 @@ dictator rules; a cost for empty proposals so agents abstain instead of writing 
 | `code/plots.py` | Earlier quick-look plots |
 | `configs/experiment.json` | Arms, seeds, frozen settings, pilot notes |
 | `configs/models.json` | Model presets and prices |
+| `results/runs/{gpt-oss-120b-low,gemini-3-flash}/` | Model-scale runs (same layout) |
+| `code/models.py`, `code/quality.py`, `code/probe.py` | Cross-model statistics, data-quality audit, model availability probe |
+| `scripts/model_scale.sh` | Launches the model-scale batches |
 | `results/runs/gpt-oss-120b/` | 120 run JSONs (`<arm>-<seed>.json`), `batch_log.jsonl`, `call_logs.tar.gz` (every prompt and reply), `summary.csv`, `per_run.csv`, `paired_tests.csv`, `run_info.md` |
 | `results/model_test/` | Pilot runs used to choose the model |
 | `results/figures/` | Report figures; `poster/` holds poster-sized versions |
@@ -187,6 +226,8 @@ python3 -m unittest discover -s tests                       # software tests, no
 python3 code/smoke.py gpt-oss-120b --project PROJECT_ID     # one call, checks access
 bash scripts/model_test.sh PROJECT_ID                       # one seed on each candidate model, ~$1-2
 python3 code/batch.py --model gpt-oss-120b --project PROJECT_ID --workers 16 --budget 15   # ~$4, ~85 min
+python3 code/batch.py --model gpt-oss-120b-low --project PROJECT_ID --workers 12 --budget 4  # ~$2.6
+python3 code/batch.py --model gemini-3-flash --project PROJECT_ID --workers 8 --budget 18   # ~$14
 bash scripts/build_all.sh
 ```
 
