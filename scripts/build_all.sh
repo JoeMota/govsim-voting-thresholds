@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 python3 code/analysis.py results/runs/gpt-oss-120b --out results/runs/gpt-oss-120b/summary.csv
 python3 code/paired.py results/runs/gpt-oss-120b/per_run.csv > results/runs/gpt-oss-120b/paired_tests.csv
 python3 code/stats.py
+python3 code/models.py
+python3 code/quality.py
 python3 code/figures.py
 python3 code/figures.py --poster
 python3 code/tables.py

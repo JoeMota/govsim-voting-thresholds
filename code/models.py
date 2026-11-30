@@ -39,5 +39,14 @@ def main():
         if m != REF and REF in runs:
             e["vs_ref"] = {a: paired(R[a], runs[REF][a]) for a in S.ARMS}
     p = pathlib.Path("results/stats_models.json"); p.write_text(json.dumps(out, indent=1)); print("wrote", p)
+    pc = lambda v: "–" if v is None or v[0] is None else f"{100 * v[0]:.0f}% [{100 * v[1]:.0f}, {100 * v[2]:.0f}]"
+    rows = ["| Model (reasoning) | ICS none | ICS 40% | ICS majority | ICS 80% | Gov. effect (maj. vs none), McNemar | "
+            "Real laws / majority run | Real laws passed (maj.) | Exiled / run (maj.) |", "|" + " --- |" * 9]
+    for m in out["order"]:
+        e = out["models"][m]; A = e["stats"]["arms"]; mj = A["majority"]; g = e["gov_effect"]["ics_mcnemar"]
+        rows.append(f"| {e['label']} ({e['reasoning']}) | " + " | ".join(pc(A[a]["ics"]) for a in S.ARMS) +
+                    f" | {g['a_only']}/{g['b_only']}, p = {g['p']:.2g} | {mj['real_proposed_per_run']:.1f} | "
+                    f"{pc(mj['pass_rate_real'])} | {mj['exiled'][0]:.2f} |")
+    pathlib.Path("results/models/summary.md").write_text("\n".join(rows) + "\n"); print("\n".join(rows))
 
 if __name__ == "__main__": main()
