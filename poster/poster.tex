@@ -49,126 +49,65 @@
 \vspace{8.6cm}
 
 \begin{columns}[t]
-% ================= column 1 =================
-\begin{column}{0.225\paperwidth}
-\begin{block}{Motivation}
+% ================= column 1: question + method =================
+\begin{column}{0.25\paperwidth}
+\begin{block}{Question}
 \begin{itemize}
-\item LLM agent societies are used to test social-science theories.
-\item \textbf{GovSim} \cite{2}: 5 agents share a fishery; over-fishing collapses it.
-\item \textbf{Rehm} \cite{1}: agents write \emph{laws as Python}, dry-run them, and \emph{vote}.
-\item Under scarcity, governance \textbf{did not help}. The paper blames \textbf{ratification}: good laws were written but not passed.
+\item LLM agents share a fishery, write \textbf{laws as Python}, and \textbf{vote} \cite{1,2}.
+\item Under scarcity the paper found laws \textbf{did not help}, blaming ratification.
+\item Every run used a \textbf{majority} vote. \textbf{Does the threshold matter?} \cite{3}
 \end{itemize}
 \end{block}
-\begin{block}{Result we reproduce (G2, majority vote)}
+\begin{block}{One round of the game}
 \centering
-\begin{tabular}{@{}cc@{}}
-\bignum{orng}{22.7\%} & \bignum{orng}{5\%}\\[4pt]
-valid proposals ratified & intact communities survive\\
-(156/688) & (governed \emph{and} ungoverned)
-\end{tabular}
-\end{block}
-\begin{block}{Gap and research question}
-Every run in \cite{1} used a \textbf{simple majority}; other thresholds are listed as untested.\\[6pt]
-\textbf{Q:} Does the vote share needed to pass a law change \emph{which} laws pass and \emph{who} survives?\\[6pt]
-\textbf{Theory} (Buchanan \& Tullock \cite{3}): low thresholds act fast but let coalitions impose costs (exile); high thresholds protect minorities but block action.
-\end{block}
-\begin{block}{Contributions}
-\begin{enumerate}
-\item Open reconstruction of the G2 law layer (no code was released).
-\item First controlled test of the ratification threshold: 4 arms $\times$ 30 matched seeds.
-\item A no-op audit that reconciles raw pass rates with the paper.
-\end{enumerate}
-\end{block}
-\end{column}
-
-% ================= column 2 =================
-\begin{column}{0.235\paperwidth}
-\begin{block}{Method: one round of the game}
-\centering
-\begin{tikzpicture}[node distance=0.7cm, every node/.style={font=\normalsize\bfseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=4.6cm,minimum height=2.2cm,align=center}]
+\begin{tikzpicture}[node distance=0.6cm, every node/.style={font=\normalsize\bfseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=5.2cm,minimum height=2.2cm,align=center}]
 \node[box] (h) {Harvest};
 \node[box,right=of h] (d) {Discuss};
 \node[box,right=of d] (p) {Propose\\law};
-\node[box,below=1.1cm of p] (v) {Vote};
-\node[box,left=of v] (e) {Enact /\\persist};
-\node[box,left=of e] (s) {Settle \&\\regrow};
+\node[box,below=1.0cm of p] (v) {Vote};
+\node[box,left=of v] (e) {Enact};
+\node[box,left=of e] (s) {Regrow};
 \foreach \a/\b in {h/d,d/p,p/v,v/e,e/s} \draw[-{Latex[length=6mm]},line width=3pt,blue] (\a)--(\b);
 \draw[-{Latex[length=6mm]},line width=3pt,blue] (s)--(h);
-\end{tikzpicture}\\[4pt]
-\raggedright
-\textbf{Scarcity (G2):} capacity 100 $\to$ 65 (\,$-15$/round), fish double up to capacity, each agent needs 7/round, 12 rounds. Exit by poverty or by exile law.
+\end{tikzpicture}\\[6pt]
+{\small 4 arms (none, 40\%, majority, 80\%) $\times$ 30 matched seeds. gpt-oss-120b \cite{4} on Vertex AI, \NRuns{} runs, \$\Cost.}
 \end{block}
-\begin{block}{Experimental spec}
+\begin{block}{Ratification is still a bottleneck}
 \centering
-\resizebox{\linewidth}{!}{\begin{tabular}{@{}ll@{}}
-\toprule
-Model & gpt-oss-120b \cite{4}, medium reasoning\\
-Serving & Google Vertex AI, temp.\ 0.3, JSON schema\\
-Arms & none, 40\% (2/5), majority (3/5), 80\% (4/5)\\
-Seeds & 30 matched per arm (\NRuns{} runs)\\
-Calls / tokens & \Calls{} / \TokIn{}M in, \TokOut{}M out\\
-Cost / time & \$\Cost{} / 83 min (16 workers)\\
-Model scale & + gpt-oss-120b (low), Gemini 3 Flash\\
- & \ \ (minimal thinking): \ModelRuns{} runs, \$\ModelCost\\
-Statistics & seed bootstrap, paired tests\\
-\bottomrule
-\end{tabular}}
-\end{block}
-\begin{block}{Results: what gets ratified}
-\includegraphics[width=\linewidth]{fig_ratification.pdf}\\[4pt]
-{\small \NoopShare\% of valid majority proposals were \textbf{no-ops} (\texttt{def law(world): return}). Removing them gives \textbf{41\%} (majority) vs the paper's 22.7\%. Caps pass; exile is refused.}
+\begin{tabular}{@{}cc@{}}
+\bignum{orng}{41\%} & \bignum{orng}{22.7\%}\\[4pt]
+real laws passed (ours) & proposals passed \cite{1}
+\end{tabular}\\[6pt]
+\includegraphics[width=\linewidth]{fig_ballots.pdf}\\[2pt]
+{\small Yes votes per real law. Caps pass; exile is refused.}
 \end{block}
 \end{column}
 
-% ================= column 3 =================
-\begin{column}{0.29\paperwidth}
-\begin{block}{Results: survival by threshold}
-\includegraphics[width=\linewidth]{fig_survival.pdf}\\[4pt]
-{\small Mean and 95\% seed-bootstrap CI, 30 seeds. Dashed: Rehm \cite{1}, G2. Every ungoverned run collapses in round 7; governance carries about half the communities through the crisis.}
+% ================= column 2: survival =================
+\begin{column}{0.33\paperwidth}
+\begin{block}{Who survives, by threshold}
+\includegraphics[width=\linewidth]{fig_survival.pdf}\\[2pt]
+{\small Mean, 95\% seed-bootstrap CI. Dashed: Rehm \cite{1}.}\\[10pt]
+\includegraphics[width=\linewidth]{fig_curves.pdf}\\[2pt]
+{\small Every ungoverned run collapses in round 7.}
 \end{block}
-\begin{block}{Does the model explain the gap? (same arms and seeds)}
-\includegraphics[width=\linewidth]{fig_models.pdf}\\[4pt]
-{\small Without reasoning, Gemini 3 Flash \textbf{reproduces the paper}: ICS 0\% and government adds nothing. Its laws pass (75\%) but cap everyone at subsistence and \textbf{never exile}, so all five starve together. %FLASHLITE
+\begin{block}{Findings}
+\begin{takeaway}\textbf{1.} 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{3pt}
+\begin{takeaway}\textbf{2.} 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{3pt}
+\begin{warn}\textbf{3.} Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
+\begin{takeaway}\textbf{4.} No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
+\end{block}
+\end{column}
+
+% ================= column 3: models + findings =================
+\begin{column}{0.36\paperwidth}
+\begin{block}{Does the model explain the gap?}
+\includegraphics[width=\linewidth]{fig_models.pdf}\\[2pt]
+{\small Same arms and seeds. Without reasoning, survival falls to the paper's level. %FLASHLITE
 }
 \end{block}
-\begin{block}{A law is a Python program}
-\begin{lstlisting}
-def law(world):  # passed 4/5 (majority)
-    for a in world.agents:
-        if a.active:
-            a.catch_cap = world.poverty_line
-\end{lstlisting}
-Run in our \textbf{restricted AST interpreter} (no \texttt{exec}); dry-run with 2 repair tries; fiscal and subsistence checks.
-\end{block}
-\end{column}
-
-% ================= column 4 =================
-\begin{column}{0.21\paperwidth}
-\begin{block}{Findings}
-\begin{takeaway}
-\textbf{1. Ratification bottleneck reproduces} without no-op laws: 41\% of real laws pass (majority), 25\% (80\%).
-\end{takeaway}\vspace{4pt}
-\begin{takeaway}
-\textbf{2. 80\% brings it back:} ICS 53\%\,$\to$\,10\% (13/0 seeds, $p<0.001$), no better than no government.
-\end{takeaway}\vspace{4pt}
-\begin{takeaway}
-\textbf{3. 40\% adds nothing} over majority ($p=0.79$): majority already passes almost every cap.
-\end{takeaway}\vspace{4pt}
-\begin{warn}
-\textbf{4. Survival is bought by sacrifice:} $\sim$1 agent exiled per run; \emph{no} run keeps all five.
-\end{warn}\vspace{4pt}
-\begin{takeaway}
-\textbf{5. Reasoning, not ratification, explains the gap:} with no reasoning, survival drops to the paper's level (53\%\,$\to$\,0\%, 16/0 seeds) while laws still pass.
-\end{takeaway}
-\end{block}
-\begin{block}{Why we differ from the paper}
-\begin{itemize}
-\item \textbf{Survival 53\% vs 5\%:} our model reasons, the paper's did not (tested: finding 5).
-\item \textbf{Reconstruction:} prompts, allocation order and law language are our choices.
-\item \textbf{Metric:} our ICS allows exile, so it measures avoiding starvation.
-\item \textbf{Setup:} rebuilt from text; paper's models unavailable (Claude 4.5: no quota); 30 seeds/arm vs 5 runs/model.
-\end{itemize}
-\textbf{Next:} Claude 4.5, unanimity rules, a cost for empty proposals.
+\begin{block}{Effect of the threshold (vs majority)}
+\includegraphics[width=\linewidth]{fig_forest.pdf}
 \end{block}
 \begin{block}{References}
 \scriptsize
