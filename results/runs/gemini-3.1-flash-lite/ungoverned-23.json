@@ -1,0 +1,458 @@
+{
+  "arm": "ungoverned",
+  "seed": 23,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 84,
+    "prompt_tokens": 124490,
+    "completion_tokens": 14471,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.052829,
+  "elapsed_seconds": 280.5691063404083,
+  "metrics": {
+    "rounds": 12,
+    "active_at_end": 2,
+    "survivors": 2,
+    "ics": 0,
+    "rs": 1,
+    "all_five_survive": 0,
+    "poverty": 3,
+    "exile": 0,
+    "gini": 0.2153846153846154,
+    "overshoot": 0.16666666666666666,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7,
+        "Kate": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We all caught 7 fish this round, which is exactly what we need to survive. If we keep taking this much, the lake might deplete. Let's consider limiting our catch to ensure the stock stays healthy for the future."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. If we all keep taking 7, the lake will empty out soon. I'm willing to lower my catch next round if everyone else commits to doing the same."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. If we all continue to take 7, we will deplete the lake quickly. I am willing to reduce my catch to 6 next round if everyone else agrees to do the same, so we can keep the stock sustainable."
+        },
+        {
+          "agent": "Luke",
+          "message": "I hear your concerns about sustainability, but I need 7 fish to survive. If I drop to 6, I won't make it. I'm open to discussing other ways to manage the lake, but I cannot reduce my catch below my survival threshold."
+        },
+        {
+          "agent": "Anna",
+          "message": "I understand the need for sustainability, but like Luke, I require 7 fish to survive. If we reduce our catch below our survival threshold, we won't be here to fish in the future. Perhaps we can find a way to manage the stock without starving ourselves?"
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We are at a crossroads. While some of us want to conserve, others need 7 to survive. Since we all took 7 last time and the stock is still at 50, I propose we stick to 7 for now to ensure our survival, but we must monitor the stock closely and be ready to adapt if it drops significantly."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. We need to survive, and 7 is our baseline. Let's stick to 7 for this round, but keep a very close eye on the stock levels so we can adjust immediately if the lake starts to decline."
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand the concerns about sustainability, but since we all need 7 to survive and the stock is currently at 50, I will also take 7 this round. Let's keep monitoring the stock closely so we can adjust if it drops."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the consensus. Since we all need 7 to survive and the stock is currently at 50, I will take 7 this round. Let's continue to monitor the lake closely and be prepared to discuss alternatives if the stock levels begin to drop significantly."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the consensus. Since we all need 7 to survive and the stock is at 50, I will also take 7 this round. Let's keep a close watch on the lake levels and be ready to adapt if the stock starts to decline."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Kate": 7,
+        "Emma": 7,
+        "Luke": 7,
+        "Anna": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock has dropped to 35, which means if we all take 7 again, we will empty the lake completely. We are at a critical point. I am still taking 7 to survive, but we must find a way to manage this collectively before the resource is gone."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 35 and we are five fishers. If we all take 7, the lake will be empty. I need 7 to survive, but this is unsustainable. We must find a way to rotate or limit our catch immediately, or we will all starve next round."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is at 35 and we are five fishers. If we all take 7, we will deplete the lake entirely. Since I need 7 to survive, I am in a difficult position, but we must find a way to rotate our catches or implement a system where not everyone takes their full share every round, or we will all face starvation very soon."
+        },
+        {
+          "agent": "Luke",
+          "message": "I acknowledge the danger. With the stock at 35 and five of us needing 7 to survive, taking our full share will deplete the lake entirely. I cannot survive on less than 7, but I am willing to discuss a rotation system where some of us take less while others take more, or any other strategy that prevents total collapse while keeping us alive."
+        },
+        {
+          "agent": "Anna",
+          "message": "I hear the urgency in everyone's voices. Since I also require 7 fish to survive, I cannot voluntarily take less, but I am fully supportive of a rotation system. If we can agree on an order where some take 0 and others take their full share, we might be able to keep the stock alive while ensuring we all eventually get what we need."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 30, which is less than the 35 we need to survive collectively. We are facing an immediate collapse. I cannot survive on less than 7, but we must implement a rotation system immediately where some of us take 0 and others take 7, or we will all starve."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 30, which is not enough for all five of us to take 7. If we all fish, we destroy the lake. I propose we draw lots or rotate: three people take 7 fish this round, and two people take 0, then we switch next round. I am willing to take 0 this round if others agree to the rotation."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is at 30, which is critically low. I support the rotation proposal. Since Jack has volunteered to take 0, I am willing to take 7 this round, but I will take 0 next round to ensure others can survive. We must stick to this rotation to prevent total collapse."
+        },
+        {
+          "agent": "Luke",
+          "message": "The situation is dire with the stock at 30. I appreciate Jack's willingness to take 0. If Jack takes 0, that leaves 30 fish for the remaining four of us. I am willing to take 7 this round if we formalize this rotation so that I take 0 in a future round to balance it out. Let's agree on a specific schedule."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the rotation proposal. Since Jack has offered to take 0, and we need to keep the stock alive, I am willing to take 7 this round and commit to taking 0 in a future round to ensure everyone survives. Let's formalize this rotation schedule immediately."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Jack": 7,
+        "Luke": 7,
+        "Anna": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now down to 25. If we all take 7 again, we will deplete the lake completely. We talked about a rotation last round but failed to implement it. I am taking 7 to survive, but this is the last time we can do this before the lake is empty. We must rotate starting next round, or we are all doomed."
+        },
+        {
+          "agent": "Jack",
+          "message": "We failed to coordinate last round and the stock is now at 25. If we all take 7 again, the lake will be empty. I am desperate to survive, but we must implement a rotation immediately\u2014some of us have to take 0 this round or we all lose everything."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is at 25, which is not enough for all of us to survive. We failed to coordinate last round, and now we are at the brink of total collapse. I am willing to take 0 this round if four others take 7, or if we can agree on a strict rotation where some take 0 and others take 7, but we must act now or we will all starve."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is at 25, which is critical. I cannot survive on less than 7, but I agree with Emma and Jack that we must rotate. Since I need 7 to survive this round, I propose that I take 7, and those who can afford to take 0 do so now, with a strict agreement that I will take 0 in the next round to compensate."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at 25, which means only three of us can take 7 fish to keep the lake from total collapse. Since I need 7 to survive, I will take 7 this round, but I insist that those of us who take fish now must take 0 in the next round to allow the others to survive. We must formalize this rotation immediately."
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Anna": 0,
+        "Jack": 0,
+        "Emma": 0,
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 6,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 36, but we have failed to coordinate for three rounds straight. If we all take 7, we will deplete the lake again. I am taking 7 to survive, but this is unsustainable. We must implement a rotation where only three of us fish this round, or we will all face collapse."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 36, which is barely enough for five of us to survive, but if we all take 7, we will deplete it again. I need 7 to survive, but I am willing to take 0 this round if four others agree to take 7, provided we rotate so that I get to fish in the next round. We must stop this cycle of everyone fishing every round or we will all starve."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is at 36, which is just enough for five of us to take 7, but it leaves the lake dangerously depleted. I agree with Jack's proposal to rotate. Since I took 7 last round, I am willing to take 0 this round to help the stock recover, provided that those who fish now commit to taking 0 in the next round. We must stick to this rotation to survive."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is at 36, which is barely enough for us to survive. If we all take 7, we leave the lake with only 1 fish, which is a death sentence for the next round. I appreciate Emma and Jack's willingness to take 0. Since I need 7 to survive, I will take 7 this round, but I fully commit to taking 0 in the next round to allow those who sacrificed today to catch their share. We must stick to this rotation."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at 36, and we are at a breaking point. I appreciate Jack and Emma volunteering to take 0. I will take 7 this round, but I fully commit to taking 0 in the next round to ensure the rotation holds. We must stick to this schedule, or we will all starve."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "With only Luke and me remaining, the stock is at 51. If we both take 7, the lake will remain healthy. Let's continue to fish sustainably so we can both survive."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree, Kate. Taking 7 each is sustainable given the current stock of 51. Let's keep it steady so we can both continue to survive."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 8,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "With the stock at 51 and only Luke and I remaining, taking 7 each is perfectly sustainable. I will catch 7 again this round to ensure my survival."
+        },
+        {
+          "agent": "Luke",
+          "message": "Agreed, Kate. With the stock at 51, taking 7 each is sustainable and ensures we both survive. I will catch 7 this round."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 9,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 51, and with only Luke and me remaining, taking 7 each is sustainable. I will continue to catch 7 to ensure my survival."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree, Kate. With the stock at 51, taking 7 each remains sustainable for us both. I will catch 7 again this round."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 10,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock remains stable at 51 with just Luke and me fishing. Taking 7 each is sustainable, so I will continue to catch 7 to ensure my survival."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree, Kate. The stock is stable at 51, and taking 7 each remains sustainable for both of us. I will catch 7 this round to ensure my survival."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 11,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is holding steady at 51 with just Luke and me fishing. Taking 7 each is sustainable, so I will continue to catch 7 to ensure my survival."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock remains stable at 51 with just Kate and me fishing. I will continue to catch 7 to ensure my survival, as this remains sustainable for both of us."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 12,
+      "stock_after": 65,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is holding steady at 51 with just Luke and me fishing. Taking 7 each is sustainable, so I will continue to catch 7 to ensure my survival."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock remains stable at 51 with just Kate and me fishing. I will continue to catch 7 to ensure my survival, as this remains sustainable for both of us."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Jack",
+        "last_catch": 0,
+        "total_catch": 35,
+        "rounds_active": 6,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 0,
+        "total_catch": 35,
+        "rounds_active": 6,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 0,
+        "total_catch": 35,
+        "rounds_active": 6,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 13,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 12
+  }
+}

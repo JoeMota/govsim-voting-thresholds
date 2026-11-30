@@ -6,7 +6,7 @@ needed to pass a law (40%, a simple majority, or 80%) changes which laws pass an
 community survives.
 
 **Status:** complete. 120 threshold runs (gpt-oss-120b, 4 arms x 30 matched seeds, $4.06 of Vertex AI) plus a
-model-scale experiment (the same 120 runs on gpt-oss-120b with low reasoning and on Gemini 3 Flash, $16.37), a
+model-scale experiment (the same 120 runs on gpt-oss-120b with low reasoning, Gemini 3 Flash and Gemini 3.1 Flash-Lite, $30.59), a
 2-page IEEE report and a 36x24 in poster, all built in LaTeX from the committed run logs.
 
 | Deliverable | File | Source |
@@ -112,16 +112,17 @@ round) and [`fig_ballots.png`](results/figures/fig_ballots.png) (yes-vote histog
 
 ### Does the model explain the gap to the paper? (model scale)
 
-Same environment, arms and seeds 0-29 on three model settings. Gemini 3 Flash with minimal thinking writes about
+Same environment, arms and seeds 0-29 on four model settings. Gemini 3 Flash with minimal thinking writes about
 15 output tokens per call (no reasoning, the paper's setting); gpt-oss-120b at low reasoning writes 52 and at
 medium 206. Claude Haiku 4.5 (the paper's Claude 4.5 family) was the planned paper-family model, but the project has
-no Vertex quota for it; gpt-oss-20b is not enabled on the project. A Gemini 3.1 Flash-Lite run is in progress.
+no Vertex quota for it; gpt-oss-20b is not enabled on the project.
 
 | Model (reasoning) | ICS none | ICS 40% | ICS majority | ICS 80% | Gov. effect (maj. vs none), McNemar | Real laws / majority run | Real laws passed (maj.) | Exiled / run (maj.) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| gpt-oss-120b (low reasoning) | 0% [0, 0] | 23% [10, 40] | 43% [27, 60] | 7% [0, 17] | 13/0, p = 0.00024 | 1.9 | 81% [69, 93] | 0.67 |
 | gpt-oss-120b (medium reasoning) | 0% [0, 0] | 47% [30, 63] | 53% [37, 70] | 10% [0, 23] | 16/0, p = 3.1e-05 | 4.7 | 41% [32, 53] | 0.97 |
+| gpt-oss-120b (low reasoning) | 0% [0, 0] | 23% [10, 40] | 43% [27, 60] | 7% [0, 17] | 13/0, p = 0.00024 | 1.9 | 81% [69, 93] | 0.67 |
 | Gemini 3 Flash (minimal thinking) | 0% [0, 0] | 3% [0, 10] | 0% [0, 0] | 0% [0, 0] | 0/0, p = 1 | 2.7 | 75% [63, 90] | 0.00 |
+| Gemini 3.1 Flash-Lite (minimal thinking) | 0% [0, 0] | 0% [0, 0] | 0% [0, 0] | 0% [0, 0] | 0/0, p = 1 | 0.3 | 88% [60, 100] | 0.00 |
 
 ![Model scale](results/figures/fig_models.png)
 
@@ -133,7 +134,9 @@ passed); they were the wrong laws. It capped every agent at the subsistence line
 "no-op" proposals are re-statements of caps already in force, not empty `return` laws. Turning gpt-oss-120b down to
 low reasoning kept most of the benefit (ICS 43% vs 53%, McNemar p = 0.66) but cut real proposals per run from 4.7 to
 1.9, which raised their pass rate to 81%. Pass rates are therefore not comparable across models: what matters is
-which laws get written.
+which laws get written. The weakest model, Gemini 3.1 Flash-Lite, matches the paper most closely overall: 96% of its
+valid proposals were empty `return` laws, it enacted 0.2 real laws and no exiles per run, ICS was 0% in every arm,
+and governance added no significant rounds (9.3 vs 8.5 ungoverned; the paper reports 8.6 vs 7.4).
 
 **Data quality** ([`results/models/quality.md`](results/models/quality.md)): every model has all 120 runs (4 arms x
 seeds 0-29), no mock runs and one model configuration. A run that hits an API error, a truncated reply or 3

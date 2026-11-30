@@ -153,7 +153,7 @@ def fig_models(out):
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.05 * H), gridspec_kw={"width_ratios": [1.3, 1, 1]})
     w = 0.8 / n
     panels = [(axes[0], ARMS, "ics", "Intact-community survival (" + pct(0) + ")", (0, 100)),
-              (axes[1], ARMS[1:], "pass_rate_real", "Real laws passed (" + pct(0) + ")", (0, 100)),
+              (axes[1], ARMS[1:], "real_passed_per_run", "Real laws enacted per run", None),
               (axes[2], ARMS[1:], "exiled", "Agents exiled per run", None)]
     for ax, arms, key, ylab, ylim in panels:
         for j, m in enumerate(order):
@@ -161,7 +161,7 @@ def fig_models(out):
             for i, a in enumerate(arms):
                 v = A[a][key]; x = i + (j - (n - 1) / 2) * w
                 if v[0] is None: continue
-                k = 1 if key == "exiled" else 100
+                k = 100 if key == "ics" else 1
                 bar(ax, x, k * v[0], MCOL[m], MHATCH[m], w=w * 0.92)
                 ax.errorbar(x, k * v[0], yerr=[[k * (v[0] - v[1])], [k * (v[2] - v[0])]], fmt="none",
                             ecolor="black", elinewidth=0.6, capsize=1.2)
@@ -169,11 +169,10 @@ def fig_models(out):
         ax.set_ylabel(ylab)
         if ylim: ax.set_ylim(*ylim)
     ref(axes[0], [1.6, 2.4], 5, 1.4); ref(axes[0], [-0.4, 0.4], 5, 1.4)
-    ref(axes[1], [-0.5, 2.5], 22.7, 1.2)
-    axes[0].set_title("Survival"); axes[1].set_title("Laws that pass"); axes[2].set_title("Exiles")
+    axes[0].set_title("Survival"); axes[1].set_title("Laws enacted"); axes[2].set_title("Exiles")
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=MCOL[m], hatch=MHATCH[m], edgecolor="black", lw=0.6, label=L(mname(sm["models"][m]))) for m in order]
-    fig.legend(handles=handles + [paper_handle()], loc="lower center", ncol=n + 1, frameon=False,
-               bbox_to_anchor=(0.5, -0.08 if H == 1.0 else -0.05), handlelength=1.2, columnspacing=1.0)
+    fig.legend(handles=handles + [paper_handle()], loc="lower center", ncol=3 if n >= 4 else n + 1, frameon=False,
+               bbox_to_anchor=(0.5, (-0.08 if H == 1.0 else -0.05) - (0.07 if n >= 4 else 0)), handlelength=1.2, columnspacing=1.0)
     fig.tight_layout(w_pad=1.2); save(fig, out, "fig_models")
 
 def main():

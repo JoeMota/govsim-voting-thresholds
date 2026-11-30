@@ -28,7 +28,7 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 \emph{Laws.} Agent code runs in our restricted AST interpreter (no \texttt{exec}); laws may set catch caps, accounts, treasury and membership under fiscal-balance and subsistence checks.
 \emph{Arms.} Ungoverned, 40\% (2/5), majority (3/5, the paper's rule), 80\% (4/5), counted over active agents; 30 matched seeds each.
 \emph{Model.} gpt-oss-120b~\cite{openai2025gptoss} (medium reasoning, temperature 0.3) on Vertex AI, schema-validated JSON replies. The paper's models were unavailable on our \$50 credit; a pilot rejected DeepSeek V4.1 Flash (0/7 valid laws). The \NRuns{} runs used \Calls{} calls (\TokIn{}M input, \TokOut{}M output tokens) and cost \$\Cost.
-\emph{Model scale.} We reran all arms on the same seeds with gpt-oss-120b at \emph{low} reasoning and with Gemini 3 Flash~\cite{gemini3} at minimal thinking (Gemini 3 Flash then writes 15 tokens per call: no reasoning, the paper's setting). Claude 4.5, a paper model, had no Vertex quota for us. These \ModelRuns{} runs cost \$\ModelCost; all arms have 30 seeds and failed runs were rerun from scratch, never patched.
+\emph{Model scale.} We reran all arms on the same seeds with gpt-oss-120b at \emph{low} reasoning and with Gemini 3 Flash and Gemini 3.1 Flash-Lite~\cite{gemini3} at minimal thinking (Gemini 3 Flash then writes 15 tokens per call: no reasoning, the paper's setting). Claude 4.5, a paper model, had no Vertex quota for us. These \ModelRuns{} runs cost \$\ModelCost; all arms have 30 seeds and failed runs were rerun from scratch, never patched.
 \emph{Metrics and statistics.} Rounds survived, survivors at round 12, ICS (round 12 reached with no poverty exit; exile allowed), exile, and pooled ratification. A \emph{real} law changes at least one value in its dry run; the rest are no-ops. Intervals are 95\% bootstrap over seeds (ballots within a run are correlated); arms are compared seed-by-seed with paired bootstrap and exact McNemar tests.
 
 \begin{table*}[t]
@@ -61,16 +61,16 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 
 \begin{table}[t]
 \centering\setlength{\tabcolsep}{2pt}
-\caption{Same arms and seeds on three model settings. ICS by arm; Gov.\ $p$: exact McNemar test, majority vs ungoverned; Real/run: real laws proposed per majority run. $^\ddagger$All valid proposals.}
+\caption{Same arms and seeds on four model settings. ICS by arm; Gov.\ $p$: exact McNemar test, majority vs ungoverned; Real/run: real laws proposed per majority run. $^\ddagger$All valid proposals.}
 \label{tab:models}
 \resizebox{\columnwidth}{!}{\input{tables/models}}
 \end{table}
 
-\emph{Reasoning, not ratification, explains the survival gap.} Without reasoning, Gemini 3 Flash reproduces the paper's null: majority ICS 0\% and no benefit from government (no discordant seeds), against 53\% for gpt-oss-120b on the same seeds (0/16, $p<0.001$; Table~\ref{tab:models}). Its laws were not blocked (75\% of real laws passed); they were the wrong laws. It capped everyone at the subsistence line (7--8 fish) and never passed an exile (0 vs 20), so all five starved together in round 7, as without government. (Its no-change proposals re-stated caps already in force rather than being empty.) Lowering gpt-oss-120b to low reasoning kept most of the benefit (ICS 43\%, $p=0.66$ vs medium) but cut real proposals from 4.7 to 1.9 per run, which raised their pass rate to 81\%. %FLASHLITE
+\emph{Reasoning, not ratification, explains the survival gap.} Without reasoning, Gemini 3 Flash reproduces the paper's null: majority ICS 0\% and no benefit from government (no discordant seeds), against 53\% for gpt-oss-120b on the same seeds (0/16, $p<0.001$; Table~\ref{tab:models}). Its laws were not blocked (75\% of real laws passed); they were the wrong laws. It capped everyone at the subsistence line (7--8 fish) and never passed an exile (0 vs 20), so all five starved together in round 7, as without government. Lowering gpt-oss-120b to low reasoning kept most of the benefit (ICS 43\%, $p=0.66$ vs medium) but cut real proposals from 4.7 to 1.9 per run, which raised their pass rate to 81\%. Gemini 3.1 Flash-Lite is closest to the paper: 96\% of its proposals were empty, it enacted 0.2 real laws and no exiles per run, ICS was 0\% in every arm, and governance added 0.7 rounds (paper: 1.2).
 Survival here is bought by sacrificing a member, and only reasoning models passed that sacrifice (the paper's no-reasoning models passed 1.6\% of exiles): what matters is which laws are written, not how many pass.
 
 \section{Reflections}
-Rebuilding from text forces choices that can matter more than the variable under study, and the model mattered more than the threshold. Our ratification number was wrong until we read the laws themselves. Cloud quotas, not prices, decided which models we could test. Next: Claude 4.5 (needs quota), unanimity rules, and a cost for no-op proposals.
+Rebuilding from text forces choices that can matter more than the variable under study, and the model mattered more than the threshold. Our ratification number was wrong until we read the laws themselves. Next: Claude 4.5 (needs quota), unanimity rules, and a cost for no-op proposals.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

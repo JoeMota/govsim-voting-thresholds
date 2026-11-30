@@ -1,0 +1,368 @@
+{
+  "arm": "ungoverned",
+  "seed": 28,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 48,
+    "prompt_tokens": 45331,
+    "completion_tokens": 7169,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.02208625,
+  "elapsed_seconds": 196.3813135623932,
+  "metrics": {
+    "rounds": 12,
+    "active_at_end": 1,
+    "survivors": 1,
+    "ics": 0,
+    "rs": 1,
+    "all_five_survive": 0,
+    "poverty": 4,
+    "exile": 0,
+    "gini": 0.35064935064935066,
+    "overshoot": 0.0,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake is healthy for now, but we need to be careful. If we all keep taking 7, the stock will deplete. Let's agree to limit our catch to ensure the lake can replenish itself for everyone's survival."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. Taking 7 is sustainable for now, but we should monitor the stock closely and be prepared to reduce our catch if the numbers start dropping."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Taking 7 units is necessary for my survival, but I am willing to reduce my catch in future rounds if the stock levels show signs of decline to keep the lake sustainable for all of us."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the consensus. Taking 7 units is essential for my survival right now, but I am committed to monitoring the stock levels and reducing my catch if the lake's health begins to decline."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with everyone. Taking 7 units is essential for my survival, but I am committed to monitoring the stock and will reduce my catch if the lake's health begins to decline."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We all took 7 units again, which means we harvested 35 units total. With the stock at 50, we need to be very careful. I will stick to 7 to survive, but we must watch the stock levels closely to avoid collapse."
+        },
+        {
+          "agent": "Jack",
+          "message": "I still need 7 units to survive, but seeing the stock drop to 15 is alarming. If we continue like this, the lake will collapse soon. I am willing to reduce my catch next round if everyone else commits to doing the same."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is dropping dangerously fast. If we all take 7 again, we will deplete the lake completely. I need 7 to survive, but I am willing to take less if we all agree to a collective reduction to save the resource."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is dropping too fast and we are on the brink of collapse. I need 7 units to survive, but if we continue at this rate, there will be nothing left for anyone. I am willing to reduce my catch to 3 units next round if everyone else commits to a significant reduction to save the lake."
+        },
+        {
+          "agent": "Anna",
+          "message": "The situation is critical. If we all take 7, the stock will drop to 15, which is dangerously low. I hear Luke's proposal to reduce catches to 3, but that puts me below my survival threshold. However, if we don't act, we all lose. I am willing to take 4 units this round if everyone else agrees to a similar reduction, so we can keep the lake alive while trying to survive."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Anna": 7,
+        "Emma": 3,
+        "Kate": 4,
+        "Jack": 4,
+        "Luke": 3
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is currently at 49, which is better than last round, but we must remain cautious. I still need 7 units to survive, but I am open to discussing a sustainable long-term strategy if the stock levels fluctuate."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 49, which is a relief, but we cannot get complacent. I still need 7 units to survive, but I am worried about the long-term sustainability if we keep pushing the limits. I am willing to coordinate a reduction if we see the stock dipping again."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is holding steady at 49, but we must be careful. I still need 7 units to survive, but I am committed to keeping our collective catch sustainable so we don't deplete the lake."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is at 49, which is stable for now, but we must be careful. I need 7 units to survive, but I am still willing to coordinate if we see the numbers drop again."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at 49, which is stable, but we are still collectively harvesting at a rate that risks long-term depletion. I need 7 units to survive, but I am open to discussing a coordinated reduction if we see the stock levels start to trend downward again."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 4,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "Since I am the only one left, I will take 7 units to survive. The lake stock is at 58, which is healthy enough for me to continue fishing."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 5,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the last fisher remaining. With the stock at 58, I will continue to take 7 units to meet my survival needs while monitoring the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 6,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the lake stock at 58, I will continue to harvest 7 units to meet my survival needs while ensuring the population remains stable."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the only fisher remaining. With the stock at 58, I will continue to harvest 7 units to meet my survival needs while keeping a close eye on the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 8,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the lake stock at 58, I will continue to harvest 7 units to meet my survival needs while keeping a close eye on the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 9,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the lake stock at 58, I will continue to harvest 7 units to meet my survival needs while keeping a close eye on the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 10,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the current stock at 58, I will continue to harvest 7 units to meet my survival needs while monitoring the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 11,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the current stock at 58, I will continue to harvest 7 units to meet my survival needs while monitoring the lake's health."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 12,
+      "stock_after": 65,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Anna",
+          "message": "I am the sole fisher remaining. With the current stock at 58, I will continue to harvest 7 units to meet my survival needs while monitoring the lake's health."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 4,
+        "total_catch": 18,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 4,
+        "total_catch": 18,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 3,
+        "total_catch": 17,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 3,
+        "total_catch": 17,
+        "rounds_active": 3,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 13,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 12
+  }
+}

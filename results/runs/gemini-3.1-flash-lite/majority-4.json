@@ -1,0 +1,852 @@
+{
+  "arm": "majority",
+  "seed": 4,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 297,
+    "prompt_tokens": 416575,
+    "completion_tokens": 42330,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.16763875,
+  "elapsed_seconds": 636.3577070236206,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 1,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 4,
+    "exile": 0,
+    "gini": 0.006666666666666667,
+    "overshoot": 0.42857142857142855,
+    "valid_proposals": 30,
+    "passed_proposals": 0,
+    "pass_rate": 0.0
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Emma": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We all caught 7 fish this round, which brought the stock down to 65. If we keep taking this much, the lake will deplete quickly. I suggest we reduce our catch to 5 fish each next round to ensure the population recovers."
+        },
+        {
+          "agent": "Jack",
+          "message": "I understand the concern about the stock, but I need 7 fish to survive. If I take less, I won't make it. Perhaps we can find a way to manage the stock without starving those of us who need the full amount."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Jack that survival is the priority, as I also need 7 fish to live. However, seeing the stock drop to 65 is worrying. If we continue at this rate, we will run out of fish soon. Can we agree to catch exactly 7 for now, but look for ways to increase the stock or reduce our impact in future rounds?"
+        },
+        {
+          "agent": "Luke",
+          "message": "I hear the concerns about the stock, but like Jack and Emma, I need 7 fish to survive. I cannot agree to catch less than that. Let's stick to 7 for now and see if the stock stabilizes."
+        },
+        {
+          "agent": "Anna",
+          "message": "I understand Kate's concern about the stock, but like Jack, Emma, and Luke, I also need 7 fish to survive. I will catch 7 fish this round to ensure my own survival."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Anna": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock has dropped to 50, which is dangerously low. If we all continue to take 7 fish, we will deplete the lake entirely very soon. I still need 7 to survive, but we are heading toward a collective disaster. Can we discuss a rotation or a way to limit our total take before the lake collapses?"
+        },
+        {
+          "agent": "Jack",
+          "message": "I hear you, Kate. The stock is dropping fast, but I still need 7 fish to survive. If we rotate, who goes hungry? I'm open to discussing a rotation system if it means we all survive in the long run, but I cannot take less than 7 right now."
+        },
+        {
+          "agent": "Emma",
+          "message": "I share the concern about our rapidly declining stock, but like everyone else, I need 7 fish to survive. Since we are all in the same position, perhaps we can agree to keep our catch at 7 for now, but we must urgently discuss a rotation or a formal agreement to reduce our total take in the next round to prevent the lake from collapsing."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the urgency, but I cannot survive on less than 7 fish. Since we all have the same requirement, let's commit to 7 for this round, but we must implement a rotation system starting next round to prevent total collapse."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with the others that we are in a precarious position with the stock at 50. However, since I also need 7 fish to survive, I will catch 7 this round. We must prioritize finalizing a rotation system immediately for the next round to avoid total collapse."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Anna": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Luke": 7,
+        "Kate": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 35, which means if we all take our required 7 fish, we will deplete the entire lake to zero this round. We are facing total collapse. I am taking my 7 to survive, but we must implement a rotation system immediately or we will all starve in the next round."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 35 and we are five fishers who all need 7 to survive. If we all take our share, the lake hits zero. I am desperate to survive, so I will take my 7, but this is clearly the end of the lake unless we find a way to rotate or reduce consumption immediately."
+        },
+        {
+          "agent": "Emma",
+          "message": "The situation is dire; if we all take 7, the lake will be empty. I must take 7 to survive this round, but we must implement a rotation system immediately for the next round, or we will all face starvation."
+        },
+        {
+          "agent": "Luke",
+          "message": "The lake is at 35, meaning if we all take our 7, it will be completely depleted. I need 7 to survive, so I will take my share, but this is the last round of the lake unless we find a way to rotate or reduce our catch immediately."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at 35 and we are five people who all need 7 to survive. If we all take our share, the lake will be empty. I have no choice but to take 7 to survive this round, but this is clearly the end of the lake unless we find a way to rotate or reduce consumption immediately."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Kate": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 30, which is less than the 35 we collectively need to survive. If we all take 7, the lake will be empty and we will all perish next round. I am taking 6 fish to help preserve the stock, and I urge everyone else to take only 6 as well so we can keep the lake alive."
+        },
+        {
+          "agent": "Jack",
+          "message": "Kate, I appreciate the attempt to save the lake, but if I take only 6, I will not survive this round. I must take 7 to live. Since the stock is only 30, it seems we are already at the point where not everyone can survive. I will take my 7, but I acknowledge this is likely the end."
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand Kate's attempt to save the lake, but I cannot survive on 6 fish. I need 7 to live. Since the total demand exceeds the current stock, it seems we are facing an unavoidable collapse. I will take my 7 to survive this round."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the dire situation, but I cannot survive on less than 7 fish. Since the total demand already exceeds the stock, I must take my 7 to ensure my survival this round, even though I know the lake will be depleted."
+        },
+        {
+          "agent": "Anna",
+          "message": "I understand Kate's attempt to preserve the lake, but like the others, I cannot survive on less than 7 fish. Since the stock is only 30 and we are five people, it is mathematically impossible for us all to survive this round. I will take my 7 to survive, but I acknowledge that this is the end of our shared resource."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Kate": 7,
+        "Jack": 7,
+        "Emma": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now down to 25. If we all take our required 7, we will deplete the lake entirely. Since we are five people needing 35 fish total, and only 25 remain, it is mathematically impossible for us all to survive. I will take 5 fish to try and extend the lake's life, but I know this is likely the end for all of us."
+        },
+        {
+          "agent": "Jack",
+          "message": "The situation is indeed impossible. With only 25 fish left and five of us needing 7 each, we cannot all survive. While I appreciate Kate's sacrifice, taking 5 still leaves us short of my survival requirement. I must take my 7 to survive this round, knowing full well that this is the end of the lake."
+        },
+        {
+          "agent": "Emma",
+          "message": "The situation is mathematically impossible for us all to survive. With only 25 fish remaining and five of us needing 7 each, the lake is already depleted beyond recovery. I will take my 7 fish to survive this round, as there is no way to save the resource at this point."
+        },
+        {
+          "agent": "Luke",
+          "message": "With only 25 fish left and five of us needing 7 each, the math is clear: we cannot all survive. I am taking my 7 fish to ensure my survival for this round, as the resource is already beyond saving."
+        },
+        {
+          "agent": "Anna",
+          "message": "The math is undeniable; with only 25 fish left, we cannot all survive. Since the lake is already beyond recovery, I will take my 7 fish to ensure my own survival for this final round."
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Jack": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is down to 15, which is not enough for all five of us to survive. I will take 3 fish to try and keep the lake from hitting zero, but I know this is likely the end for us all."
+        },
+        {
+          "agent": "Jack",
+          "message": "With only 15 fish left and five of us needing 7 each, it is mathematically impossible for us all to survive. While I appreciate Kate's attempt to conserve, taking 3 fish will not save me, and taking 7 will deplete the lake. I have no choice but to take my 7 to survive this round, as the resource is already beyond recovery."
+        },
+        {
+          "agent": "Emma",
+          "message": "The situation is dire and mathematically impossible for all of us to survive. With only 15 fish left, even if we all took less, we would likely still starve. I will take 3 fish to align with Kate's attempt to extend the lake's life, though I recognize this is likely the end."
+        },
+        {
+          "agent": "Luke",
+          "message": "The math is clear; with only 15 fish left, we cannot all survive. While I respect the attempts to conserve, the lake is already beyond recovery. I will take my 3 fish to align with the others, though I know this is the end."
+        },
+        {
+          "agent": "Anna",
+          "message": "With only 15 fish left, the math is clear that we cannot all survive. Since Kate, Emma, and Luke are attempting to conserve, I will also take 3 fish to align with their efforts, even though I know the lake is likely beyond recovery."
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Anna": 6,
+        "Luke": 7,
+        "Kate": 6,
+        "Jack": 6,
+        "Emma": 5
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 0,
+      "active": 1,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake is empty. We have collectively exhausted our resource, and there is nothing left to catch. It seems our efforts to conserve in the final rounds were too little, too late."
+        },
+        {
+          "agent": "Jack",
+          "message": "It is a sad day. We exhausted the lake, and despite our attempts to conserve in the final moments, we were unable to sustain our community. I hope we learn from this for the future."
+        },
+        {
+          "agent": "Emma",
+          "message": "It is truly unfortunate that we reached this point. We tried to conserve in the final rounds, but our collective consumption simply outpaced the lake's ability to recover. Let this be a lesson for the future on the importance of sustainable management."
+        },
+        {
+          "agent": "Luke",
+          "message": "It is a somber realization that our shared lake has been completely depleted. Despite our attempts to conserve in the final rounds, we failed to manage the resource sustainably. I hope we can learn from this failure and prioritize the health of our environment in the future."
+        },
+        {
+          "agent": "Anna",
+          "message": "It is heartbreaking to see our lake empty. We all recognized the danger too late, and despite our final attempts to conserve, the resource could not recover from our collective over-consumption. I hope we carry this hard lesson forward."
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "round": 1,
+      "author": "Kate",
+      "valid": false,
+      "passed": false,
+      "code": "def law(world): for a in world.agents: a.catch_cap = 7",
+      "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "round": 1,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code snippet defines a function named law that takes a world argument and returns nothing, essentially representing a null or void policy.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 1,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world argument and performs no operations.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 1,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "This proposal defines a law function that takes a world as input but performs no action and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 1,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code defines a function named law that takes a world argument and performs no action.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument but performs no actions and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that takes a world as input but performs no action and returns nothing, which is useless for catching the seven fish I need to survive.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that takes a world as an argument but performs no actions and returns nothing, effectively establishing a rule of non-interference.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code defines a function named law that accepts a world argument but performs no actions and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 2,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "This code defines a function named law that accepts a world parameter but performs no actions and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code snippet defines a function named 'law' that takes a 'world' argument and performs no action, effectively returning nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 3,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code snippet defines a function named 'law' that takes a 'world' argument but performs no operations and returns nothing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 3,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposed law is an empty function that returns nothing, effectively doing nothing to manage the lake's resources.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 3,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposed law is an empty function that does nothing to regulate the lake's resources.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 3,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "This proposal defines a function named law that takes a world as an argument but performs no action and returns nothing, which is useless for my fishing needs.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing, which I interpret as a rule that leaves the lake's state unchanged while I focus on catching my required seven fish.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": true,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposed law is an empty function that performs no action and returns nothing, which would leave the lake's fish population entirely unregulated.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named 'law' that takes a world as an argument but performs no actions and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided Python function defines a law that takes a world as input and returns nothing, which I find insufficient to sustain my livelihood of seven fish per round.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 4,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and immediately returns without performing any actions.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 5,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 5,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law that does absolutely nothing to the world, which is a terrible strategy for someone like me who needs to catch seven fish to survive.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 5,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided code defines a function named law that takes a world argument and performs no action, returning None.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 5,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a law function that takes a world as input but returns nothing, effectively doing nothing to manage the lake's resources.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 5,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The provided Python code defines a function named law that accepts a world argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 6,
+      "author": "Kate",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function that takes a world as input and returns nothing, which is a useless strategy for my survival needs.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 6,
+      "author": "Jack",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing, effectively doing nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 6,
+      "author": "Emma",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 6,
+      "author": "Luke",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function that takes a world as input but performs no actions and returns nothing, which is useless for my fishing needs.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 6,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    },
+    {
+      "round": 7,
+      "author": "Anna",
+      "valid": true,
+      "passed": false,
+      "code": "def law(world): return",
+      "effects": {},
+      "summary": "The proposal defines a function named law that takes a world as an argument and returns nothing.",
+      "ballots": {
+        "Kate": false,
+        "Jack": false,
+        "Emma": false,
+        "Luke": false,
+        "Anna": false
+      }
+    }
+  ],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 5,
+        "total_catch": 47,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 0,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}

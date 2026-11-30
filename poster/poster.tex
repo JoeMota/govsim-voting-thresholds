@@ -76,22 +76,14 @@
 \end{block}\vfill
 \begin{block}{Ratification is still a bottleneck}
 \centering
-\begin{tabular}{@{}cc@{}}
-\bignum{orng}{41\%} & \bignum{orng}{22.7\%}\\[4pt]
-real laws passed (ours) & proposals passed \cite{1}
-\end{tabular}\\[6pt]
 \includegraphics[width=\linewidth]{fig_ballots.pdf}\\[2pt]
-{\small Yes votes per real law. Caps pass; exile is refused.}
+{\small Yes votes per real law. 41\% of real laws pass (paper: 22.7\%).}
 \end{block}\vfill
-
-\vfill
-\begin{block}{References}
-\scriptsize
-[1] G.\,B. Rehm. Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.\par
-[2] G. Piatti et al. Cooperate or Collapse. NeurIPS 2024.\par
-[3] J.\,M. Buchanan, G. Tullock. The Calculus of Consent. 1962.\par
-[4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.\par
-[5] Google DeepMind. Gemini 3 Flash Model Card. 2025.
+\begin{block}{Findings}
+\begin{takeaway}1. 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{2pt}
+\begin{takeaway}2. 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{2pt}
+\begin{warn}3. Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
+\begin{takeaway}4. No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
 \end{block}
 \end{minipage}\end{column}
 
@@ -112,20 +104,20 @@ real laws passed (ours) & proposals passed \cite{1}
 \begin{column}{0.36\paperwidth}\begin{minipage}[t][49.5cm]{\linewidth}
 \begin{block}{Does the model explain the gap?}
 \includegraphics[width=\linewidth]{fig_models.pdf}\\[2pt]
-{\small Same arms and seeds. Without reasoning, survival falls to the paper's level. %FLASHLITE
-}
+{\small Same arms and seeds. Without reasoning, survival falls to the paper's level. Flash-Lite writes almost no real laws (96\% of its proposals are empty).}
 \end{block}\vfill
 \begin{block}{Which laws pass}
 \includegraphics[width=\linewidth]{fig_ratification.pdf}\\[2pt]
 {\small Most valid proposals are no-ops; real laws pass far less often. Caps pass, exile is refused.}
 \end{block}\vfill
-\begin{block}{Findings}
-\begin{takeaway}1. 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{2pt}
-\begin{takeaway}2. 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{2pt}
-\begin{warn}3. Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
-\begin{takeaway}4. No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
-\end{block}\vfill
-
+\begin{block}{References}
+\scriptsize
+[1] G.\,B. Rehm. Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.\par
+[2] G. Piatti et al. Cooperate or Collapse. NeurIPS 2024.\par
+[3] J.\,M. Buchanan, G. Tullock. The Calculus of Consent. 1962.\par
+[4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.\par
+[5] Google DeepMind. Gemini 3 Flash and 3.1 Flash-Lite Model Cards. 2025.
+\end{block}
 \end{minipage}\end{column}
 \end{columns}
 \end{frame}

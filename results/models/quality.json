@@ -1,24 +1,4 @@
 {
- "gpt-oss-120b-low": {
-  "runs": 120,
-  "complete": true,
-  "mock": 0,
-  "configs": 1,
-  "dropped": [],
-  "calls": 23677,
-  "format_retries": 2,
-  "out_per_call": 52.48891329137982,
-  "in_per_call": 990.5917557122947,
-  "failed_attempts": {
-   "rate limit (429)": 2
-  },
-  "valid": 1906,
-  "noop": {
-   "empty": 1223,
-   "redundant": 520
-  },
-  "cost": 2.55828249
- },
  "gpt-oss-120b": {
   "runs": 120,
   "complete": true,
@@ -40,6 +20,26 @@
   },
   "cost": 4.0649004
  },
+ "gpt-oss-120b-low": {
+  "runs": 120,
+  "complete": true,
+  "mock": 0,
+  "configs": 1,
+  "dropped": [],
+  "calls": 23677,
+  "format_retries": 2,
+  "out_per_call": 52.48891329137982,
+  "in_per_call": 990.5917557122947,
+  "failed_attempts": {
+   "rate limit (429)": 2
+  },
+  "valid": 1906,
+  "noop": {
+   "empty": 1223,
+   "redundant": 520
+  },
+  "cost": 2.55828249
+ },
  "gemini-3-flash": {
   "runs": 120,
   "complete": true,
@@ -56,5 +56,26 @@
    "redundant": 2101
   },
   "cost": 13.807578
+ },
+ "gemini-3.1-flash-lite": {
+  "runs": 120,
+  "complete": true,
+  "mock": 0,
+  "configs": 1,
+  "dropped": [],
+  "calls": 24606,
+  "format_retries": 0,
+  "out_per_call": 150.61598797041373,
+  "in_per_call": 1408.077013736487,
+  "failed_attempts": {
+   "truncated reply": 2,
+   "rate limit (429)": 9
+  },
+  "valid": 1642,
+  "noop": {
+   "empty": 1574,
+   "redundant": 46
+  },
+  "cost": 14.22087125
  }
 }

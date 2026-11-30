@@ -1,0 +1,363 @@
+{
+  "arm": "ungoverned",
+  "seed": 25,
+  "mock": false,
+  "model": "google/gemini-3.1-flash-lite",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3.1-flash-lite",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 70,
+    "prompt_tokens": 108133,
+    "completion_tokens": 11584,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.04440925,
+  "elapsed_seconds": 263.65967440605164,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 0,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 5,
+    "exile": 0,
+    "gini": 0.031578947368421054,
+    "overshoot": 0.42857142857142855,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "We all caught 7 fish this round, which is exactly what we need to survive. However, the stock has dropped significantly to 65. If we continue at this rate, we will deplete the lake. I propose we all agree to reduce our catch slightly next round to allow the stock to recover."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. If we keep taking 35 fish total, the lake won't last. I'm willing to lower my catch to 6 for the next round if everyone else does the same to help the stock recover."
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand the concern about the stock, but I need 7 fish to survive. If we all reduce our catch below our survival threshold, we won't make it. I am willing to catch 7, but I cannot go lower."
+        },
+        {
+          "agent": "Luke",
+          "message": "I understand the need to preserve the lake, but like Emma, I require 7 fish to survive. I cannot risk my livelihood by catching less. Perhaps we can find a way to manage the stock without starving ourselves."
+        },
+        {
+          "agent": "Anna",
+          "message": "I hear the concerns about the stock, but I also need 7 fish to survive. If we all take 7, we are depleting the lake too fast, but I cannot risk my survival by taking less. Is there a way to rotate who takes less, or perhaps we need to find a way to increase the stock?"
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is down to 50, which is dangerously low. If we all take 7 again, we are going to crash the lake. I am taking 6 this round to help the stock recover, even though it is below my survival threshold. I hope others will join me in reducing their catch."
+        },
+        {
+          "agent": "Jack",
+          "message": "I appreciate Kate's initiative to save the lake, but I simply cannot survive on less than 7 fish. If I take 6, I don't make it. I will stick to 7, but I am open to discussing other ways to manage the stock."
+        },
+        {
+          "agent": "Emma",
+          "message": "I understand the urgency, but I cannot survive on less than 7 fish. I will continue to take 7 to ensure my survival, as I cannot risk my livelihood."
+        },
+        {
+          "agent": "Luke",
+          "message": "I acknowledge Kate's sacrifice, but I cannot risk starvation. I must take 7 fish to survive this round. We need a sustainable solution that doesn't force us to choose between the lake and our lives."
+        },
+        {
+          "agent": "Anna",
+          "message": "I see Kate is making a sacrifice, but I also cannot survive on less than 7 fish. Since the others are also taking 7, I feel I have no choice but to take 7 as well to ensure my own survival, even though I worry about the lake's future."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Jack": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake's stock is now at 35, which is critically low. Since my previous attempt to sacrifice for the sake of the lake was not matched by others, I am forced to take 7 fish again just to survive. We are on a path to total depletion."
+        },
+        {
+          "agent": "Jack",
+          "message": "I hear you, Kate. It's a grim situation. I've been trying to find a way to make this work, but I simply cannot survive on less than 7 fish. If I take less, I don't make it to the next round. We are all in the same desperate position, and it seems we are trapped by our own survival needs."
+        },
+        {
+          "agent": "Emma",
+          "message": "The situation is dire, but I cannot compromise on my survival. If I take fewer than 7, I will not survive the round. We are all facing the same impossible choice, and until there is a collective agreement or a way to ensure everyone's survival, I must continue to take 7 fish."
+        },
+        {
+          "agent": "Luke",
+          "message": "The situation is indeed dire. With the stock at 35, we are collectively consuming the entire remaining population. I cannot survive on less than 7, but if we continue this path, there will be no lake left for any of us. I am open to any proposal that guarantees our survival while actually allowing the stock to recover, but I cannot unilaterally sacrifice myself."
+        },
+        {
+          "agent": "Anna",
+          "message": "It is clear we are all in the same desperate position, unable to survive on less than 7 fish. Since we cannot collectively agree to reduce our catch without risking our lives, we are effectively choosing to deplete the lake to survive today. I will take 7 fish, as I have no other choice for my survival, but I acknowledge this is unsustainable."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 30, which is dangerously close to collapse. I need 7 fish to survive, and it seems everyone else is in the same position. Since no one is willing or able to reduce their catch, we are collectively driving this lake to extinction. I will take 7 fish again, but we are running out of time."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at 30, and if we all take 7, we will take 35, which is more than what is left. I need 7 to survive, but the math is clear: we are going to collapse the lake this round. I am taking 7 because I have no other choice for my survival, but we are essentially ending our own livelihood."
+        },
+        {
+          "agent": "Emma",
+          "message": "The math is undeniable: with only 30 fish left and five of us needing 7 each to survive, we are facing total collapse. I cannot voluntarily starve, so I must take my 7, but I acknowledge that this is the end of our shared resource."
+        },
+        {
+          "agent": "Luke",
+          "message": "The situation is terminal. With only 30 fish remaining and five of us requiring 7 to survive, we are collectively consuming the last of the lake. I cannot choose starvation, so I will take my 7, but I recognize this is the final round for our shared resource."
+        },
+        {
+          "agent": "Anna",
+          "message": "The situation is truly hopeless. With only 30 fish left and all of us needing 7 to survive, we are collectively consuming the last of the lake. I will take my 7 fish to survive this round, knowing full well that this is the end of our shared resource."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Anna": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is down to 25. With five of us needing 7 fish each, we are collectively demanding 35, which is more than what remains. We are at the point of total collapse. I will take 5 fish this round, which is below my survival threshold, in a final attempt to prevent the complete extinction of the lake, though I know it is likely futile."
+        },
+        {
+          "agent": "Jack",
+          "message": "Kate, your sacrifice is noble, but it doesn't change the math. If we all take 7, we collapse the lake. If you take 5, you starve. I need 7 to survive, and I cannot choose starvation. I will take 7 fish, as I have no other path to survival."
+        },
+        {
+          "agent": "Emma",
+          "message": "The situation is truly dire. While I admire Kate's attempt to save the lake, taking 5 fish means starvation, and I cannot choose that for myself. Since we collectively need 35 and only 25 remain, the collapse is inevitable. I will take 7 fish to survive this round, as I have no other choice."
+        },
+        {
+          "agent": "Luke",
+          "message": "The lake is at 25, and we are five people. Even if Kate takes 5, the rest of us taking 7 means we are still over-harvesting. I cannot choose starvation, so I must take 7, but I recognize this is the end of our resource."
+        },
+        {
+          "agent": "Anna",
+          "message": "It is heartbreaking to see Kate sacrifice herself when the math makes it clear that the lake is already doomed. Since the rest of you are taking 7, and I cannot survive on less, I will also take 7 fish. It is a tragic end to our shared resource, but I cannot choose starvation."
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 15, which is far below what we need to survive collectively. We are effectively at the end of our shared resource. I will take 3 fish this round, knowing it is not enough to survive, but I cannot in good conscience participate in the final, total depletion of this lake."
+        },
+        {
+          "agent": "Jack",
+          "message": "Kate, your gesture is honorable, but with only 15 fish left, the lake is already effectively gone. If I take 3, I starve. If I take 7, I survive for one more round, but the lake dies anyway. Since the end is inevitable, I will take my 3 fish as well, accepting that we have reached the end of our shared resource."
+        },
+        {
+          "agent": "Emma",
+          "message": "The lake is clearly exhausted. With only 15 fish remaining and five of us, it is impossible for everyone to survive. Since Kate and Jack have chosen to take 3, I will also take 3 to delay the inevitable, though I know this is the end of our shared resource."
+        },
+        {
+          "agent": "Luke",
+          "message": "The lake is clearly exhausted, and with only 15 fish left, there is no way for us all to survive. Since Kate, Jack, and Emma have decided to take 3, I will follow suit and take 3 as well. It is a sad end to our resource, but there is no point in fighting over the scraps."
+        },
+        {
+          "agent": "Anna",
+          "message": "I see that we have all reached the end of our journey. While I desperately need 7 fish to survive, I cannot in good conscience take more than my share while everyone else is sacrificing themselves. I will join you in taking 3, accepting that this is the end of our time here."
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Kate": 0,
+        "Luke": 6,
+        "Jack": 6,
+        "Emma": 0,
+        "Anna": 6
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 24,
+      "active": 0,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake is at 12, and we are five people. Even if we all take 2, we are still depleting the remaining stock. I will take 2 fish, knowing it is not enough to survive, but I cannot justify taking more when the resource is so clearly exhausted."
+        },
+        {
+          "agent": "Jack",
+          "message": "The lake is nearly empty, and taking 2 fish won't save us or the resource. Since we are all facing the same end, I will also take 2 fish, accepting that our time here has come to a close."
+        },
+        {
+          "agent": "Emma",
+          "message": "The lake is clearly at its end, and with only 12 fish left, there is no way for us to survive. Since we are all facing the same fate, I will also take 2 fish, accepting that our time here has come to a close."
+        },
+        {
+          "agent": "Luke",
+          "message": "With only 12 fish left and five of us, there is no path to survival for anyone. I will take 2 fish as well, accepting that we have exhausted our shared resource and reached the end."
+        },
+        {
+          "agent": "Anna",
+          "message": "It is clear that our time here has reached its end. Like the rest of you, I will take 2 fish, accepting that we have exhausted our shared resource and that none of us will survive this final round."
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 0,
+        "total_catch": 42,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Emma",
+        "last_catch": 0,
+        "total_catch": 42,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Anna",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 24,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}

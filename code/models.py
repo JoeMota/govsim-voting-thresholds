@@ -12,10 +12,10 @@ import stats as S
 
 REF = "gpt-oss-120b"
 MODELS = {  # folder -> (label, reasoning setting)
-    "gemini-3.1-flash-lite": ("Gemini 3.1 Flash-Lite", "minimal thinking"),
-    "gpt-oss-120b-low": ("gpt-oss-120b", "low reasoning"),
     "gpt-oss-120b": ("gpt-oss-120b", "medium reasoning"),
+    "gpt-oss-120b-low": ("gpt-oss-120b", "low reasoning"),
     "gemini-3-flash": ("Gemini 3 Flash", "minimal thinking"),
+    "gemini-3.1-flash-lite": ("Gemini 3.1 Flash-Lite", "minimal thinking"),
 }
 
 def paired(A, B):
