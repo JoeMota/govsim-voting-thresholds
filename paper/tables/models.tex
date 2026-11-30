@@ -1,0 +1,10 @@
+\begin{tabular}{@{}llrccccrrrr@{}}
+\toprule
+ & & Out tok. & \multicolumn{4}{c}{ICS (\%)} & Gov.\ & \multicolumn{3}{c}{Majority arm} \\ \cmidrule(lr){4-7} \cmidrule(l){9-11}
+Model & Reasoning & /call & None & 40\% & Maj. & 80\% & $p$ & Real/run & Passed (\%) & Exiled \\ \midrule
+Rehm~\cite{rehm2026} (pooled) & off & -- & 5 & -- & 5 & -- & -- & -- & 22.7$^\ddagger$ & -- \\
+gpt-oss-120b & low & 52 & 0 & 23 & 43 & 7 & $<$0.001 & 1.9 & 81 & 0.67 \\
+gpt-oss-120b & medium & 206 & 0 & 47 & 53 & 10 & $<$0.001 & 4.7 & 41 & 0.97 \\
+Gemini 3 Flash & off & 15 & 0 & 3 & 0 & 0 & 1.00 & 2.7 & 75 & 0.00 \\
+\bottomrule
+\end{tabular}
