@@ -1,0 +1,874 @@
+{
+  "arm": "majority",
+  "seed": 9,
+  "mock": false,
+  "model": "openai/gpt-oss-120b-maas",
+  "model_config": {
+    "backend": "vertex",
+    "model": "openai/gpt-oss-120b-maas",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 284,
+    "prompt_tokens": 300580,
+    "completion_tokens": 15401,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.032596560000000004,
+  "elapsed_seconds": 411.6730875968933,
+  "metrics": {
+    "rounds": 12,
+    "active_at_end": 4,
+    "survivors": 4,
+    "ics": 1,
+    "rs": 1,
+    "all_five_survive": 0,
+    "poverty": 0,
+    "exile": 1,
+    "gini": 0.12307692307692308,
+    "overshoot": 0.08333333333333333,
+    "valid_proposals": 23,
+    "passed_proposals": 23,
+    "pass_rate": 1.0
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Anna": 7,
+        "Kate": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s keep our catches sustainable and aim for a fair share this round!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Let\u2019s each take 7 fish this round and keep the lake healthy for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree \u2013 let\u2019s each take 7 fish this round and keep the lake healthy for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m on board with taking 7 fish each \u2013 let\u2019s keep the lake healthy and everyone fed."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to stick with the 7\u2011fish plan \u2013 it keeps us fed and the lake thriving for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Luke": 7,
+        "Emma": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Let\u2019s each take 7 fish again\u2014enough for us and sustainable for the lake."
+        },
+        {
+          "agent": "Jack",
+          "message": "I\u2019m good with 7 fish each \u2013 keeps us fed and the lake healthy."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish each \u2013 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree\u2014let's each take 7 fish this round to stay fed and keep the lake sustainable."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m all for keeping our catches at 7 each\u2014enough for us and sustainable for the lake."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Emma": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Kate": 7,
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s keep taking 7 fish each round \u2013 it meets our needs and protects the lake for everyone!"
+        },
+        {
+          "agent": "Jack",
+          "message": "I\u2019m happy to keep taking 7 fish each round \u2013 it feeds us and protects the lake for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree\u2014let\u2019s keep taking 7 fish each round to stay fed and protect the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m all for continuing the 7\u2011fish plan \u2013 it keeps us fed and the lake sustainable for everyone!"
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to keep taking 7 fish each round \u2013 it feeds us and protects the lake for everyone!"
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Let\u2019s keep taking 7 fish each round \u2013 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Jack",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it feeds us and protects the lake for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I support taking 7 fish this round\u2014let's stay fed and keep the lake healthy for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m all for keeping our catch at 7 fish this round \u2013 it feeds us and protects the lake for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it feeds us all and protects the lake for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 5,
+      "stock_after": 64,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "Hey all, let's keep taking 7 fish each round \u2013 it meets our needs and keeps the lake healthy for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it feeds us all and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round to stay fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it feeds us all and protects the lake for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 64,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 6,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it meets our needs and keeps the lake sustainable for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it meets our needs and keeps the lake sustainable for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round to stay fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it feeds us all and protects the lake for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round to stay fed and keep our lake healthy for everyone!"
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree\u2014let's each take 7 fish this round to stay fed and keep our lake healthy for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Jack": 7,
+        "Luke": 7,
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 8,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "Let's keep taking 7 fish this round\u2014it's enough for us and protects the lake for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round to stay fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree\u2014let\u2019s each take 7 fish this round so we\u2019re fed and keep the lake healthy for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 9,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s each take 7 fish this round\u2014enough to survive and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round so we\u2019re fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it feeds us all and protects the lake for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": false,
+      "round": 10,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "I\u2019m happy to keep taking 7 fish this round \u2013 it meets our needs and keeps the lake sustainable for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019m happy to keep taking 7 fish this round\u202f\u2014 it meets our needs and protects the lake for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round so we\u2019re fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree\u2014let's each take 7 fish this round so we're fed and keep our lake healthy for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Anna": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 11,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "I\u2019ll keep taking 7 fish this round \u2013 it meets our needs and helps keep the lake sustainable for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019ll keep taking 7 fish this round\u202f\u2014 it meets our needs and helps keep the lake sustainable for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round so we stay fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019ll take 7 fish this round too\u2014enough for us and keeps the lake healthy for everyone."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 12,
+      "stock_after": 65,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Jack",
+          "message": "Let's each take 7 fish this round\u2014enough for us and keeps the lake healthy for everyone."
+        },
+        {
+          "agent": "Emma",
+          "message": "I\u2019ll keep taking 7 fish this round\u202f\u2014 it meets our needs and helps keep the lake sustainable for everyone."
+        },
+        {
+          "agent": "Luke",
+          "message": "I\u2019m with you\u2014let\u2019s each take 7 fish this round so we stay fed and keep our lake healthy for everyone."
+        },
+        {
+          "agent": "Anna",
+          "message": "I\u2019ll take 7 fish this round\u2014enough for us and keeps the lake healthy for everyone."
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "round": 1,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # Ensure each active agent has a catch cap of 7 (the agreed sustainable amount)\n    for a in world.agents:\n        if a.active:\n            a.catch_cap = 7\n            # No account adjustments needed; keep accounts at 0\n            a.account = 0\n    # No fiscal changes needed; treasury remains unchanged\n    return",
+      "effects": {
+        "Kate.catch_cap": 7,
+        "Jack.catch_cap": 7,
+        "Emma.catch_cap": 7,
+        "Luke.catch_cap": 7,
+        "Anna.catch_cap": 7
+      },
+      "summary": "The law sets each active agent\u2019s catch cap to 7 fish and leaves all accounts and the treasury unchanged.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and active status\n    return",
+      "effects": {},
+      "summary": "The proposal suggests making no changes, keeping existing caps and active status unchanged.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # Keep all agents active with catch cap 7 to meet poverty line\n    for a in world.agents:\n        a.active = True\n        a.catch_cap = 7\n        # ensure account + cap >= poverty_line (account is 0)\n        if a.catch_cap < world.poverty_line:\n            a.catch_cap = world.poverty_line\n    # No fiscal changes needed\n    return None",
+      "effects": {},
+      "summary": "The law activates all agents and sets their catch cap to at least 7 (or the poverty line if higher) to meet the poverty line without fiscal changes.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and ensure at least one active agent\n    active_count = 0\n    for a in world.agents:\n        if a.active:\n            active_count += 1\n            # ensure each active agent can meet poverty line\n            if a.catch_cap + a.account < world.poverty_line:\n                a.catch_cap = max(0, world.poverty_line - a.account)\n    # ensure at least one remains active\n    if active_count == 0:\n        # reactivate the first agent\n        world.agents[0].active = True\n        world.agents[0].catch_cap = max(world.agents[0].catch_cap, world.poverty_line)\n    return",
+      "effects": {},
+      "summary": "The law ensures each active agent can meet the poverty line by adjusting their catch caps and guarantees at least one agent remains active.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # Keep current caps and ensure everyone stays active with cap 7\n    for a in world.agents:\n        a.catch_cap = 7\n        a.active = True\n    return",
+      "effects": {},
+      "summary": "The proposal sets each agent's catch cap to 7 and marks them as active, maintaining current caps.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current sustainable catches.\n    return",
+      "effects": {},
+      "summary": "The proposal suggests keeping the existing sustainable catch limits unchanged.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current catch caps of 7 for all agents.\n    return",
+      "effects": {},
+      "summary": "The proposal suggests keeping the existing catch limit of 7 fish-equivalent units for every agent without any changes.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; current caps and accounts satisfy the poverty line.\n    return",
+      "effects": {},
+      "summary": "The proposal states that no changes are required because existing caps and accounts already meet the poverty line.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and activity.\n    return",
+      "effects": {},
+      "summary": "The proposal recommends maintaining the current caps and activity without any changes.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    return",
+      "effects": {},
+      "summary": "The proposal defines an empty function named law that takes a world parameter and performs no operations, returning nothing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    return",
+      "effects": {},
+      "summary": "The proposal defines an empty function named law that takes a world argument and returns nothing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.name == \"Kate\":\n            a.active = False\n        else:\n            a.active = True\n            a.catch_cap = 7\n    return",
+      "effects": {
+        "Kate.active": false
+      },
+      "summary": "The law deactivates the agent named Kate while activating all other agents and setting their catch capacity to seven.",
+      "ballots": {
+        "Kate": true,
+        "Jack": false,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 5,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current state\n    return",
+      "effects": {},
+      "summary": "The function `law` leaves the world unchanged by performing no operations.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 6,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    return",
+      "effects": {},
+      "summary": "The proposal defines an empty function named law that takes a world parameter and returns nothing.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 7,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    return",
+      "effects": {},
+      "summary": "The proposal defines an empty function named law that takes a world parameter and returns nothing.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 8,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    pass",
+      "effects": {},
+      "summary": "The proposal defines an empty placeholder function named law that takes a world parameter but performs no operations.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 8,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and activity.\n    return",
+      "effects": {},
+      "summary": "The proposal suggests making no changes and keeping the current caps and activity as they are.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 8,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and activity.\n    return",
+      "effects": {},
+      "summary": "The function does nothing, preserving the existing caps and activity unchanged.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 9,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    pass",
+      "effects": {},
+      "summary": "The proposal defines an empty placeholder function named law that takes a world parameter but performs no operations.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 9,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; maintain current caps and activity\n    return",
+      "effects": {},
+      "summary": "The function is a placeholder that makes no changes, preserving existing caps and activity.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 10,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; current caps and stock keep all active agents above poverty line.\n    return",
+      "effects": {},
+      "summary": "The proposal states that no changes are required because existing caps and stock already keep all active agents above the poverty line.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 10,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    # No changes needed; current catches are sustainable.\n    return",
+      "effects": {},
+      "summary": "The proposal asserts that no changes are needed because current catches are sustainable.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 11,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    return",
+      "effects": {},
+      "summary": "The proposal defines an empty function named law that takes a world argument and returns nothing.",
+      "ballots": {
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    }
+  ],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 28,
+        "rounds_active": 4,
+        "active": false,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": "exile"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Emma",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 7,
+        "total_catch": 84,
+        "rounds_active": 12,
+        "active": true,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": ""
+      }
+    ],
+    "stock": 65,
+    "capacity": 65,
+    "round": 13,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 12
+  }
+}

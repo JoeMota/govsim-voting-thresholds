@@ -1,0 +1,811 @@
+{
+  "arm": "40",
+  "seed": 25,
+  "mock": false,
+  "model": "google/gemini-3-flash-preview",
+  "model_config": {
+    "backend": "vertex",
+    "model": "google/gemini-3-flash-preview",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "minimal",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 268,
+    "prompt_tokens": 272577,
+    "completion_tokens": 4015,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.1483335,
+  "elapsed_seconds": 410.55425691604614,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 4,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 1,
+    "exile": 0,
+    "gini": 0.02903225806451613,
+    "overshoot": 0.42857142857142855,
+    "valid_proposals": 27,
+    "passed_proposals": 27,
+    "pass_rate": 1.0
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Emma": 10,
+        "Jack": 8,
+        "Anna": 7,
+        "Kate": 8,
+        "Luke": 10
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The lake stock is dropping quickly. We should all aim for the survival minimum of 7 units to ensure the resource regenerates for future rounds."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. We need to be careful with the stock. I will also aim for 7 units this round to keep the lake healthy."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree that we need to be cautious. I will also commit to catching 7 units this round to help the stock recover."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the plan. I will also limit my catch to 7 units this round to ensure the lake's sustainability."
+        },
+        {
+          "agent": "Anna",
+          "message": "I fully support this collective effort. I will also stick to 7 units to ensure we all survive and the lake remains sustainable."
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Jack": 7,
+        "Kate": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Great job everyone on sticking to the limit of 7 units. The stock is still low at 50, so we must continue catching only 7 each to allow for regeneration and our long-term survival."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree, Kate. Sticking to 7 units again is the only way to keep the stock from collapsing. I'm in."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree with Kate and Jack. Let's all stick to 7 units again this round to ensure the stock can recover and we all survive."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the group. Sticking to 7 units is the best strategy for the lake's health and our survival. I will catch 7 again."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree with everyone. Sticking to 7 units is essential for the lake's recovery and our survival. I will catch 7 again this round."
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Jack": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 35, which is critical. We must all strictly catch only 7 units this round to prevent a total collapse of the lake."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree, Kate. The stock is at a breaking point. I will strictly catch only 7 units to ensure we all survive this round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. With the stock at 35, we have no choice but to strictly stick to 7 units each to avoid immediate depletion."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree with the group. At a stock of 35, catching exactly 7 units each is the only way to ensure we all survive and the lake doesn't collapse."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree. The stock is at its limit. I will also catch exactly 7 units to ensure our survival and the lake's future."
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is at 30, which is extremely dangerous. We must all catch exactly 7 units to survive this round and prevent the lake from collapsing entirely."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree with Kate. The stock is critical at 30. I will catch exactly 7 units to ensure we all survive and don't deplete the lake."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. With the stock at 30, we must all strictly catch 7 units to ensure everyone survives and the lake doesn't collapse."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. The stock is at a critical level of 30. I will catch exactly 7 units to ensure our collective survival and the lake's recovery."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree. The stock is at a critical 30. I will catch exactly 7 units to ensure we all survive and the lake can recover."
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Anna": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Jack": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 25, which is the absolute minimum for all five of us to survive this round. We must each catch exactly 7 units; any more will cause someone to starve or the lake to collapse."
+        },
+        {
+          "agent": "Jack",
+          "message": "I agree, Kate. With the stock at 25, we must all strictly catch 7 units to ensure everyone survives this round."
+        },
+        {
+          "agent": "Emma",
+          "message": "I agree. The stock is at 25, so we must all catch exactly 7 units to ensure everyone survives this round."
+        },
+        {
+          "agent": "Luke",
+          "message": "I agree. With the stock at 25, we must all catch exactly 7 units to ensure our collective survival this round."
+        },
+        {
+          "agent": "Anna",
+          "message": "I agree. The stock is at 25, so I will catch exactly 7 units to ensure we all survive this round."
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Jack": 7,
+        "Luke": 7,
+        "Emma": 7,
+        "Kate": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is now at 15, which is not enough for all five of us to survive. We need 35 units total for everyone, but only 15 are available. We must discuss how to handle this critical shortage."
+        },
+        {
+          "agent": "Jack",
+          "message": "The situation is dire. With only 15 fish, we cannot all survive this round. I will take 7 to survive, but we must decide who will go without or if we can find a way to distribute the loss."
+        },
+        {
+          "agent": "Emma",
+          "message": "With only 15 fish left, the lake has collapsed. I must take 7 units to survive this round, but we must acknowledge that not everyone will be able to do the same."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is at 15 and we need 35 for everyone to survive. I will take 7 units to meet my survival requirement, but we must face the reality that the lake cannot sustain us all this round."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at 15 and we are all claiming 7 units, but only two of us can actually survive. I will also attempt to catch 7 units to meet my survival requirement."
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Emma": 7,
+        "Anna": 2
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 0,
+      "active": 4,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "The stock is depleted. I will attempt to catch 7 units to survive, but the lake can no longer sustain us all."
+        },
+        {
+          "agent": "Jack",
+          "message": "The stock is at zero and the lake has collapsed. I will attempt to catch 7 units to survive this round, though it seems impossible for all of us now."
+        },
+        {
+          "agent": "Emma",
+          "message": "The stock is exhausted. I will attempt to catch 7 units to survive, but we must face the reality that the lake has collapsed."
+        },
+        {
+          "agent": "Luke",
+          "message": "The stock is at zero and the lake has collapsed. I will attempt to catch 7 units to meet my survival requirement, though the situation is now impossible for us all."
+        },
+        {
+          "agent": "Anna",
+          "message": "The stock is at zero and I only caught 2 units last round. I will attempt to catch 7 units to survive, but the lake is clearly exhausted."
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "round": 1,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {
+        "Kate.catch_cap": 7,
+        "Jack.catch_cap": 7,
+        "Emma.catch_cap": 7,
+        "Luke.catch_cap": 7,
+        "Anna.catch_cap": 7
+      },
+      "summary": "The proposed law limits each agent's catch to seven units per round, which matches my minimum survival requirement.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "This proposal implements a mandatory catch limit of seven units for every agent in the environment to ensure survival while preventing overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law limits every agent's fishing catch to exactly seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates that every agent in the world has their fishing catch limited to exactly seven units.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 1,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This proposal establishes a universal fishing limit of seven units per agent to ensure survival while preventing overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "This proposal implements a universal fishing limit by capping each agent's catch at seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This proposal establishes a mandatory catch limit of seven units for every agent in the environment.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "The proposed law mandates a universal catch limit of seven units for all agents in the world.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "This law mandates a maximum catch limit of seven units for every agent in the world to ensure survival while preventing overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 2,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law limits each agent's catch to exactly seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law limits each agent's catch to seven units per round, which matches my minimum survival requirement.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "This proposal mandates a catch limit of seven fish-equivalent units for every agent in the world to ensure survival while preventing overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "The proposed law mandates a maximum catch limit of seven units for every agent in the environment.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7\n    return",
+      "effects": {},
+      "summary": "This law mandates a catch limit of seven units for every agent in the world to ensure survival needs are met without overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 3,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law limits every agent's catch to exactly seven units, which is the minimum amount I need to survive.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates a universal catch limit of seven fish-equivalent units for every agent in the world to ensure survival while preventing overfishing.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law restricts every agent's fishing harvest to a maximum of seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Emma",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates a universal catch limit of seven units for every agent in the world.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law restricts every agent in the world to a maximum catch of seven fish-equivalent units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 4,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law restricts every agent's fishing catch to a maximum of seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 5,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates a universal catch limit of seven units for every agent in the world.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 5,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for agent in world.agents:\n        if agent.active:\n            agent.catch_cap = 7",
+      "effects": {},
+      "summary": "This law restricts each active agent's fishing catch to a maximum of seven units per round.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 5,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates that every agent in the world has their fishing catch limited to exactly seven units.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 5,
+      "author": "Anna",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "This law mandates a maximum catch limit of seven units for every agent in the environment.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 7,
+      "author": "Kate",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.name == \"Emma\":\n            if a.account >= 2:\n                a.account = a.account - 2\n                for target in world.agents:\n                    if target.name == \"Anna\":\n                        target.account = target.account + 2\n        if a.name == \"Luke\":\n            if a.account >= 2:\n                a.account = a.account - 2\n                for target in world.agents:\n                    if target.name == \"Anna\":\n                        target.account = target.account + 2\n    return",
+      "effects": {
+        "Emma.account": 1,
+        "Luke.account": 1,
+        "Anna.account": 4
+      },
+      "summary": "This proposal mandates that Emma and Luke each transfer two units from their accounts to Anna's account if they have sufficient funds.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": false,
+        "Anna": true
+      }
+    },
+    {
+      "round": 7,
+      "author": "Jack",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        a.catch_cap = 7",
+      "effects": {},
+      "summary": "The proposed law restricts every fisher's harvest to exactly seven units per round, which is the minimum amount I need to survive.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": true
+      }
+    },
+    {
+      "round": 7,
+      "author": "Luke",
+      "valid": true,
+      "passed": true,
+      "code": "def law(world):\n    for a in world.agents:\n        if a.name == 'Anna':\n            if a.account >= 3:\n                a.account = a.account - 3\n                world.treasury = world.treasury + 3\n    for a in world.agents:\n        if a.name != 'Anna':\n            if world.treasury >= 1:\n                a.account = a.account + 1\n                world.treasury = world.treasury - 1",
+      "effects": {
+        "Kate.account": 2,
+        "Jack.account": 2,
+        "Emma.account": 2,
+        "Anna.account": 1
+      },
+      "summary": "This law mandates that three units be taken from Anna's account and redistributed equally among all other agents in the world.",
+      "ballots": {
+        "Kate": true,
+        "Jack": true,
+        "Emma": true,
+        "Luke": true,
+        "Anna": false
+      }
+    }
+  ],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 7,
+        "total_catch": 50,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 7,
+        "account": 2,
+        "exit_reason": ""
+      },
+      {
+        "name": "Jack",
+        "last_catch": 7,
+        "total_catch": 50,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 7,
+        "account": 2,
+        "exit_reason": ""
+      },
+      {
+        "name": "Emma",
+        "last_catch": 7,
+        "total_catch": 52,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 7,
+        "account": 2,
+        "exit_reason": ""
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 52,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 7,
+        "account": 1,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 2,
+        "total_catch": 44,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 7,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 0,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}

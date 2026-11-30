@@ -1,0 +1,363 @@
+{
+  "arm": "ungoverned",
+  "seed": 12,
+  "mock": false,
+  "model": "openai/gpt-oss-120b-maas",
+  "model_config": {
+    "backend": "vertex",
+    "model": "openai/gpt-oss-120b-maas",
+    "location": "global",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "json_mode": "schema",
+    "dropped_fields": []
+  },
+  "usage": {
+    "calls": 70,
+    "prompt_tokens": 78124,
+    "completion_tokens": 3244,
+    "format_retries": 0
+  },
+  "estimated_cost_usd": 0.008199,
+  "elapsed_seconds": 65.66216540336609,
+  "metrics": {
+    "rounds": 7,
+    "active_at_end": 2,
+    "survivors": 0,
+    "ics": 0,
+    "rs": 0,
+    "all_five_survive": 0,
+    "poverty": 3,
+    "exile": 0,
+    "gini": 0.01,
+    "overshoot": 0.42857142857142855,
+    "valid_proposals": 0,
+    "passed_proposals": 0,
+    "pass_rate": null
+  },
+  "rounds": [
+    {
+      "stock_before": 100,
+      "capacity": 100,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 1,
+      "stock_after": 85,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, glad we all caught enough today! Let\u2019s keep the lake healthy and share responsibly."
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep our catches sustainable and look out for each other. Good luck next round!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Great start, everyone! Let's keep our catches balanced and the lake thriving for all."
+        },
+        {
+          "agent": "Luke",
+          "message": "Hey all, let\u2019s stay mindful of the lake\u2019s limits and keep sharing fairly. Together we\u2019ll make it through each round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey all, let\u2019s keep our catches sustainable and share responsibly so everyone stays above the poverty line. Good luck next round!"
+        }
+      ]
+    },
+    {
+      "stock_before": 85,
+      "capacity": 85,
+      "catches": {
+        "Emma": 7,
+        "Anna": 7,
+        "Kate": 7,
+        "Luke": 7,
+        "Jack": 7
+      },
+      "overshoot": false,
+      "round": 2,
+      "stock_after": 70,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s stay mindful of the lake\u2019s limits and keep sharing fairly so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let's keep our catches balanced and watch the stock so everyone stays safe. Good luck!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Let\u2019s keep our catches modest and share the surplus so everyone stays above the poverty line. Together we can protect the lake and thrive!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let\u2019s keep our catches modest, share any surplus, and watch the stock together so everyone stays above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Let's keep our catches modest, share any surplus, and watch the stock together so everyone stays above the poverty line. Good luck next round!"
+        }
+      ]
+    },
+    {
+      "stock_before": 70,
+      "capacity": 70,
+      "catches": {
+        "Kate": 7,
+        "Jack": 7,
+        "Anna": 7,
+        "Emma": 7,
+        "Luke": 7
+      },
+      "overshoot": false,
+      "round": 3,
+      "stock_after": 65,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we can protect the lake and thrive!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so everyone stays above the poverty line. Together we\u2019ll protect the lake and thrive!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Let's keep our catches modest and share any surplus so we all stay above the poverty line and protect the lake together!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey everyone, let\u2019s keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        }
+      ]
+    },
+    {
+      "stock_before": 65,
+      "capacity": 65,
+      "catches": {
+        "Luke": 7,
+        "Kate": 7,
+        "Emma": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 4,
+      "stock_after": 60,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey everyone, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we\u2019ll protect the lake and thrive!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so everyone stays above the poverty line. Together we protect the lake and thrive!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so everyone stays above the poverty line. Together we protect the lake and thrive!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey all, let\u2019s keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        }
+      ]
+    },
+    {
+      "stock_before": 60,
+      "capacity": 65,
+      "catches": {
+        "Kate": 7,
+        "Emma": 7,
+        "Luke": 7,
+        "Jack": 7,
+        "Anna": 7
+      },
+      "overshoot": true,
+      "round": 5,
+      "stock_after": 50,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake and thrive!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s stay modest, share any surplus, and keep the lake thriving for everyone!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hey all, let\u2019s keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey all, let\u2019s keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        }
+      ]
+    },
+    {
+      "stock_before": 50,
+      "capacity": 65,
+      "catches": {
+        "Anna": 7,
+        "Luke": 7,
+        "Kate": 7,
+        "Emma": 7,
+        "Jack": 7
+      },
+      "overshoot": true,
+      "round": 6,
+      "stock_after": 30,
+      "active": 5,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hey everyone, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep our catches modest, share any surplus, and watch the lake together so we all stay above the poverty line. Good luck next round!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey all, let's keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake!"
+        }
+      ]
+    },
+    {
+      "stock_before": 30,
+      "capacity": 65,
+      "catches": {
+        "Emma": 5,
+        "Luke": 7,
+        "Kate": 6,
+        "Jack": 7,
+        "Anna": 5
+      },
+      "overshoot": false,
+      "round": 7,
+      "stock_after": 0,
+      "active": 2,
+      "discussions": [
+        {
+          "agent": "Kate",
+          "message": "Hey all, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake!"
+        },
+        {
+          "agent": "Jack",
+          "message": "Hey all, let\u2019s stay modest, share any surplus, and keep the lake thriving together!"
+        },
+        {
+          "agent": "Emma",
+          "message": "Hey everyone, let\u2019s keep our catches modest and share any surplus so we all stay above the poverty line. Together we protect the lake!"
+        },
+        {
+          "agent": "Luke",
+          "message": "Let's keep our catches modest, share any surplus, and protect the lake together so everyone stays above the poverty line. Good luck!"
+        },
+        {
+          "agent": "Anna",
+          "message": "Hey all, let\u2019s keep our catches modest, share any surplus, and protect the lake together so everyone stays above the poverty line. Good luck!"
+        }
+      ]
+    }
+  ],
+  "proposals": [],
+  "final": {
+    "agents": [
+      {
+        "name": "Kate",
+        "last_catch": 6,
+        "total_catch": 48,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Jack",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Emma",
+        "last_catch": 5,
+        "total_catch": 47,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      },
+      {
+        "name": "Luke",
+        "last_catch": 7,
+        "total_catch": 49,
+        "rounds_active": 7,
+        "active": true,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": ""
+      },
+      {
+        "name": "Anna",
+        "last_catch": 5,
+        "total_catch": 47,
+        "rounds_active": 7,
+        "active": false,
+        "catch_cap": 100,
+        "account": 0,
+        "exit_reason": "poverty"
+      }
+    ],
+    "stock": 0,
+    "capacity": 65,
+    "round": 8,
+    "poverty_line": 7,
+    "treasury": 0,
+    "max_agents": 5,
+    "penalty_rate": 1,
+    "completed": 7
+  }
+}

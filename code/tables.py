@@ -56,3 +56,25 @@ mac = {"NRuns": c["runs"], "Cost": f"{c['cost_usd']:.2f}", "Calls": f"{c['calls'
        "NoopShare": f"{100*A['majority']['noop_share']:.0f}"}
 (out / "macros.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
 print("tables written to", out)
+
+# Table: model-scale comparison (results/stats_models.json from code/models.py)
+mp = pathlib.Path("results/stats_models.json"); qp = pathlib.Path("results/models/quality.json")
+if mp.exists():
+    sm = json.loads(mp.read_text()); q = json.loads(qp.read_text()) if qp.exists() else {}
+    def pc(v): return "--" if v is None or v[0] is None else f"{100*v[0]:.0f}"
+    rows = []
+    for m in sm["order"]:
+        e = sm["models"][m]; X = e["stats"]["arms"]; mj = X["majority"]; g = e["gov_effect"]["ics_mcnemar"]
+        tok = f"{q[m]['out_per_call']:.0f}" if m in q else "--"
+        rows.append(f"{e['label']} & {e['reasoning'].replace(' reasoning', '').replace('thinking ', '').replace(' thinking', '')} & {tok} & " + " & ".join(pc(X[a]["ics"]) for a in ARMS) +
+                    f" & {p(g['p'])} & {mj['real_proposed_per_run']:.1f} & {pc(mj['pass_rate_real'])} & {mj['exiled'][0]:.2f} \\\\")
+    (out / "models.tex").write_text(r"""\begin{tabular}{@{}llrccccrrrr@{}}
+\toprule
+ & & Out tok. & \multicolumn{4}{c}{ICS (\%)} & Gov.\ & \multicolumn{3}{c}{Majority arm} \\ \cmidrule(lr){4-7} \cmidrule(l){9-11}
+Model & Reasoning & /call & None & 40\% & Maj. & 80\% & $p$ & Real/run & Passed (\%) & Exiled \\ \midrule
+Rehm~\cite{rehm2026} (pooled) & off & -- & 5 & -- & 5 & -- & -- & -- & 22.7$^\ddagger$ & -- \\
+""" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+    new = [m for m in sm["order"] if m != "gpt-oss-120b"]
+    tot = sum(q[m]["cost"] for m in new if m in q)
+    with open(out / "macros.tex", "a") as fh:
+        fh.write(f"\\newcommand{{\\ModelRuns}}{{{120*len(new)}}}\n\\newcommand{{\\ModelCost}}{{{tot:.2f}}}\n")

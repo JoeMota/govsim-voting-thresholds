@@ -18,16 +18,17 @@
 \maketitle
 
 \section{Introduction}
-Societies of LLM agents are increasingly used as testbeds for social science. GovSim~\cite{piatti2024} places five agents in a shared fishery where over-harvesting collapses the stock. Rehm~\cite{rehm2026} (\emph{Executable Self-Governance in a GovSim Commons}) lets agents write laws as Python programs against a World API, dry-run them, and enact them by vote. Across eight models, governance helped under abundance but not under scarcity, and Rehm locates the failure in \emph{ratification}: valid laws were drafted but rarely passed.
+GovSim~\cite{piatti2024} places five LLM agents in a shared fishery where over-harvesting collapses the stock. Rehm~\cite{rehm2026} lets agents write laws as Python programs, dry-run them, and enact them by vote. Across eight models, governance helped under abundance but not under scarcity, and Rehm locates the failure in \emph{ratification}: valid laws were drafted but rarely passed.
 
 \section{Chosen Result}
-We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid proposals ratified (156/688) and intact-community survival (ICS) of 5\% with or without governance~\cite[Tables~1,~6]{rehm2026}. Every run in~\cite{rehm2026} used a simple majority, and the paper lists other thresholds as untested. If ratification is the bottleneck, the vote share needed to pass a law should matter. Constitutional theory predicts a trade-off~\cite{buchanan1962}: low thresholds pass useful rules but let coalitions impose costs such as exile; high thresholds protect minorities but block action. We therefore add 40\% and 80\% arms.
+We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid proposals ratified (156/688) and intact-community survival (ICS) of 5\% with or without governance~\cite[Tables~1,~6]{rehm2026}. Every run used a simple majority; other thresholds are listed as untested. If ratification is the bottleneck, the threshold should matter. Constitutional theory predicts a trade-off~\cite{buchanan1962}: low thresholds pass useful rules but let coalitions impose costs such as exile; high thresholds protect minorities but block action. We add 40\% and 80\% arms, then ask whether the model explains our differences from the paper.
 
 \section{Methodology}
-\textbf{Environment.} No code for~\cite{rehm2026} is public (its release is described but not linked), so we rebuilt G2 and the law layer from its text and appendices: 5 agents, 12 rounds, capacity 100 falling by 15 per round to 65, regrowth that doubles the remaining stock up to capacity, a subsistence need of 7 per round, and exit by poverty or exile law. Each round agents harvest, post a message, may propose one law (two repairs after a failed dry run), summarize it, and vote; enacted laws persist.
-\textbf{Laws.} Agent code runs in our restricted AST interpreter (no \texttt{exec}): assignments, \texttt{if}, loops over agents, arithmetic, \texttt{min}/\texttt{max}, bare \texttt{return}; laws may set catch caps, accounts, treasury and membership under fiscal-balance and subsistence checks.
+\textbf{Environment.} No code for~\cite{rehm2026} is public, so we rebuilt G2 and the law layer from its text and appendices: 5 agents, 12 rounds, capacity 100 falling by 15 per round to 65, regrowth that doubles the remaining stock up to capacity, a subsistence need of 7 per round, and exit by poverty or exile law. Each round agents harvest, post a message, may propose one law (two repairs after a failed dry run), summarize it, and vote; enacted laws persist.
+\textbf{Laws.} Agent code runs in our restricted AST interpreter (no \texttt{exec}); laws may set catch caps, accounts, treasury and membership under fiscal-balance and subsistence checks.
 \textbf{Arms.} Ungoverned, 40\% (2/5), majority (3/5, the paper's rule), 80\% (4/5), counted over active agents; 30 matched seeds each.
 \textbf{Model.} gpt-oss-120b~\cite{openai2025gptoss} (medium reasoning, temperature 0.3) on Vertex AI, schema-validated JSON replies. The paper's models were unavailable on our \$50 credit; a pilot rejected DeepSeek V4.1 Flash (0/7 valid laws). The \NRuns{} runs used \Calls{} calls (\TokIn{}M input, \TokOut{}M output tokens) and cost \$\Cost.
+\textbf{Model scale.} We reran all arms on the same seeds with gpt-oss-120b at \emph{low} reasoning and with Gemini 3 Flash~\cite{gemini3} at minimal thinking (Gemini 3 Flash then writes 15 tokens per call: no reasoning, the paper's setting). Claude 4.5, a paper model, had no Vertex quota for us. These \ModelRuns{} runs cost \$\ModelCost; all arms have 30 seeds and failed runs were rerun from scratch, never patched.
 \textbf{Metrics and statistics.} Rounds survived, survivors at round 12, ICS (round 12 reached with no poverty exit; exile allowed), exile, and pooled ratification. A \emph{real} law changes at least one value in its dry run; the rest are no-ops. Intervals are 95\% bootstrap over seeds (ballots within a run are correlated); arms are compared seed-by-seed with paired bootstrap and exact McNemar tests.
 
 \begin{table*}[t]
@@ -45,9 +46,9 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 \end{figure*}
 
 \section{Results and Analysis}
-\textbf{The bottleneck reproduces once no-ops are removed.} Raw ratification looked four times the paper's (84\% vs 22.7\%), but \NoopShare\% of valid majority-arm proposals were no-op programs (\texttt{def law(world): return}) written instead of abstaining, and voters passed 94\% of them. Counting real laws, majority ratified 41\% and 80\% ratified 25\% (Table~\ref{tab:main}). The split by type mirrors~\cite{rehm2026}: catch caps pass easily (80\% vs the paper's 35.4\%) while exile of a named agent is mostly refused (22\% vs 1.6\%) (Table~\ref{tab:types}).
+\textbf{The bottleneck reproduces once no-ops are removed.} Raw ratification was 84\% vs the paper's 22.7\%, but \NoopShare\% of valid majority proposals were no-ops (\texttt{def law(world): return}) written instead of abstaining, and 94\% of them passed. Counting real laws, majority ratified 41\% and 80\% ratified 25\% (Table~\ref{tab:main}). The split by type mirrors~\cite{rehm2026}: catch caps pass easily (80\% vs the paper's 35.4\%) while exile of a named agent is mostly refused (22\% vs 1.6\%).
 
-\textbf{Survival does not reproduce.} With majority voting 53\% of communities reached round 12 without a poverty exit, against 5\% in the paper; governance beat the ungoverned arm on every seed where they differed (16/0, $p<0.001$), adding 2.8 rounds and 1.9 survivors (Table~\ref{tab:paired}). Without laws, every seed collapsed in round 7: agents took a flat ``fair share'' of 7 that the shrinking stock could not sustain. We see three causes. (i) Model: gpt-oss-120b always reasons, while the paper's baseline did not; in~\cite{rehm2026} enabling reasoning tripled enacted laws. (ii) Reconstruction: allocation order, settlement timing, prompts and the narrower law language are our choices. (iii) Sacrifice: no run kept all five agents; survival is bought by exiling about one agent per run, so our ICS measures avoiding starvation, not keeping the community whole.
+\textbf{Survival does not reproduce.} With majority voting 53\% of communities reached round 12 without a poverty exit, against 5\% in the paper; governance beat the ungoverned arm on every seed where they differed (16/0, $p<0.001$), adding 2.8 rounds and 1.9 survivors (Table~\ref{tab:paired}). Without laws, every seed collapsed in round 7: agents took a flat ``fair share'' of 7 that the shrinking stock could not sustain. Candidate causes: (i) gpt-oss-120b reasons and the paper's baseline did not (tested below); (ii) our reconstruction choices (prompts, allocation, law language); (iii) sacrifice: no run kept all five agents, and survival is bought by exiling about one agent per run, so ICS measures avoiding starvation, not keeping the community whole.
 
 \begin{table}[t]
 \centering\setlength{\tabcolsep}{2pt}
@@ -55,17 +56,21 @@ We reproduce the scarcity condition G2 under majority voting: 22.7\% of valid pr
 \label{tab:paired}
 \resizebox{\columnwidth}{!}{\input{tables/paired}}
 \end{table}
+
+\textbf{Supermajority brings the bottleneck back; 40\% adds nothing.} At 80\%, real-law ratification fell to 25\%, ICS fell 43 points (13/0 seeds, $p<0.001$) and survival became indistinguishable from no government. Lowering the bar to 40\% changed nothing measurable (ICS $-7$ pp, $p=0.79$): majority already passes nearly every cap. The trade-off of~\cite{buchanan1962} appears only on the high side: exile passed 16--22\% of the time at 40\% and majority but 5\% at 80\%. At 40\%, two agents exiled a third over three ``no'' votes.
+
 \begin{table}[t]
-\centering\setlength{\tabcolsep}{3pt}
-\caption{Ratified/proposed by law type. $^\dagger$Welfare laws in~\cite{rehm2026}.}
-\label{tab:types}
-\resizebox{\columnwidth}{!}{\input{tables/lawtypes}}
+\centering\setlength{\tabcolsep}{2pt}
+\caption{Same arms and seeds on three model settings. ICS by arm; Gov.\ $p$: exact McNemar test, majority vs ungoverned; Real/run: real laws proposed per majority run. $^\ddagger$All valid proposals.}
+\label{tab:models}
+\resizebox{\columnwidth}{!}{\input{tables/models}}
 \end{table}
 
-\textbf{Supermajority brings the bottleneck back; 40\% adds nothing.} At 80\%, real-law ratification fell to 25\%, ICS fell 43 points (13/0 seeds, $p<0.001$) and survival became indistinguishable from no government. Ninety failed proposals had exactly 3 yes votes; 16 were real laws majority rule would have enacted. Lowering the bar to 40\% changed nothing measurable (ICS $-7$ pp, $p=0.79$): majority already passes nearly every cap. The trade-off of~\cite{buchanan1962} appears only on the high side: exile passed 16--22\% of the time at 40\% and majority but 5\% at 80\%. At 40\%, two agents exiled a third over three ``no'' votes.
+\textbf{Reasoning, not ratification, explains the survival gap.} Without reasoning, Gemini 3 Flash reproduces the paper's null: majority ICS 0\% and no benefit from government (no discordant seeds), against 53\% for gpt-oss-120b on the same seeds (0/16, $p<0.001$; Table~\ref{tab:models}). Its laws were not blocked (75\% of real laws passed); they were the wrong laws. It capped everyone at the subsistence line (7--8 fish) and never passed an exile (0 vs 20), so all five starved together in round 7, as without government. (Its no-change proposals re-stated caps already in force rather than being empty.) Lowering gpt-oss-120b to low reasoning kept most of the benefit (ICS 43\%, $p=0.66$ vs medium) but cut real proposals from 4.7 to 1.9 per run, which raised their pass rate to 81\%. %FLASHLITE
+Survival here is bought by sacrificing a member, and only reasoning models passed that sacrifice (the paper's no-reasoning models passed 1.6\% of exiles): what matters is which laws are written, not how many pass.
 
 \section{Reflections}
-Rebuilding an environment from text forces many small choices that can move outcomes more than the variable under study; we would request the authors' release first. Our headline ratification number was wrong until we read the laws themselves: metrics must be checked against the artifacts they summarize. Two planned models were withdrawn from the cloud catalog mid-project, and cheap runs (\$0.03 each) let us triple the seeds. Next steps: the paper's no-reasoning setting and models, unanimity and dictator rules, and a cost for no-op proposals.
+Rebuilding from text forces choices that can matter more than the variable under study, and the model mattered more than the threshold. Our ratification number was wrong until we read the laws themselves. Cloud quotas, not prices, decided which models we could test. Next: Claude 4.5 (needs quota), unanimity rules, and a cost for no-op proposals.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
