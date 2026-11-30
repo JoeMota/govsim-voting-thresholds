@@ -20,7 +20,8 @@
 \setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{normal text}{fg=ink}
 \setbeamertemplate{navigation symbols}{}
-\setbeamerfont{block title}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{size=\Large,series=\mdseries}
+\setbeamerfont{title}{series=\mdseries}\setbeamerfont{frametitle}{series=\mdseries}
 \setbeamertemplate{block begin}{%
   \vspace{0.5ex}{\usebeamerfont{block title}\color{blue}\insertblocktitle}\par\vspace{0.15ex}
   {\color{blue}\rule{\linewidth}{3pt}}\par\vspace{0.6ex}\begin{minipage}{\linewidth}}
@@ -30,8 +31,8 @@
 \setlength{\leftmargini}{1.1em}
 \newtcolorbox{takeaway}[1][]{colback=white,colframe=blue,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
 \newtcolorbox{warn}[1][]{colback=black!10,colframe=orng,boxrule=2.5pt,arc=6pt,left=10pt,right=10pt,top=4pt,bottom=4pt,#1}
-\newcommand{\bignum}[2]{{\fontsize{80}{80}\selectfont\bfseries\color{#1}#2}}
-\lstset{basicstyle=\ttfamily\footnotesize,keywordstyle=\color{blue}\bfseries,language=Python,frame=single,rulecolor=\color{black!25},backgroundcolor=\color{paper},xleftmargin=4pt,framexleftmargin=4pt}
+\newcommand{\bignum}[2]{{\fontsize{80}{80}\selectfont\mdseries\color{#1}#2}}
+\lstset{basicstyle=\ttfamily\footnotesize,keywordstyle=\color{blue}\mdseries,language=Python,frame=single,rulecolor=\color{black!25},backgroundcolor=\color{paper},xleftmargin=4pt,framexleftmargin=4pt}
 \renewcommand{\arraystretch}{1.15}
 
 \begin{document}
@@ -41,7 +42,7 @@
   \fill[navy] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
   
   \node[anchor=north west,text=white,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-1.3cm]current page.north west)
-    {\fontsize{74}{82}\selectfont\bfseries Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?};
+    {\fontsize{74}{82}\selectfont\mdseries Do Voting Thresholds Unblock Self-Governance in LLM Agent Commons?};
   \node[anchor=north west,text=white!85!navy,align=left,inner sep=0] at ([xshift=2.2cm,yshift=-5.0cm]current page.north west)
     {\fontsize{44}{48}\selectfont Sebastian Balderrama \quad Joe Mota \qquad\textbar\qquad AI for Science, Fall 2026};
   \node[anchor=north east,text=white!85!navy,align=right,inner sep=0] at ([xshift=-2.2cm,yshift=-5.15cm]current page.north east)
@@ -54,14 +55,14 @@
 \begin{column}{0.25\paperwidth}\begin{minipage}[t][49.5cm]{\linewidth}
 \begin{block}{Question}
 \begin{itemize}
-\item LLM agents share a fishery, write \textbf{laws as Python}, and \textbf{vote} \cite{1,2}.
-\item Under scarcity the paper found laws \textbf{did not help}, blaming ratification.
-\item Every run used a \textbf{majority} vote. \textbf{Does the threshold matter?} \cite{3}
+\item LLM agents share a fishery, write laws as Python, and vote \cite{1,2}.
+\item Under scarcity the paper found laws did not help, blaming ratification.
+\item Every run used a majority vote. Does the threshold matter? \cite{3}
 \end{itemize}
 \end{block}\vfill
 \begin{block}{One round of the game}
 \centering
-\begin{tikzpicture}[node distance=0.6cm, every node/.style={font=\normalsize\bfseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=5.2cm,minimum height=2.2cm,align=center}]
+\begin{tikzpicture}[node distance=0.6cm, every node/.style={font=\normalsize\mdseries}, box/.style={draw=blue,line width=2.5pt,rounded corners=6pt,fill=paper,minimum width=5.2cm,minimum height=2.2cm,align=center}]
 \node[box] (h) {Harvest};
 \node[box,right=of h] (d) {Discuss};
 \node[box,right=of d] (p) {Propose\\law};
@@ -119,10 +120,10 @@ real laws passed (ours) & proposals passed \cite{1}
 {\small Most valid proposals are no-ops; real laws pass far less often. Caps pass, exile is refused.}
 \end{block}\vfill
 \begin{block}{Findings}
-\begin{takeaway}\textbf{1.} 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{2pt}
-\begin{takeaway}\textbf{2.} 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{2pt}
-\begin{warn}\textbf{3.} Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
-\begin{takeaway}\textbf{4.} No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
+\begin{takeaway}1. 80\% vote: survival 53\%\,$\to$\,10\% ($p<0.001$).\end{takeaway}\vspace{2pt}
+\begin{takeaway}2. 40\% adds nothing over majority ($p=0.79$).\end{takeaway}\vspace{2pt}
+\begin{warn}3. Survival costs $\sim$1 exile per run.\end{warn}\vspace{3pt}
+\begin{takeaway}4. No reasoning: 53\%\,$\to$\,0\%. Laws pass but never exile, so all starve.\end{takeaway}
 \end{block}\vfill
 
 \end{minipage}\end{column}
