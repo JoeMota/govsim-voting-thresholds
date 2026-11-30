@@ -98,15 +98,6 @@ Every run in \cite{1} used a \textbf{simple majority}; other thresholds are list
 \raggedright
 \textbf{Scarcity (G2):} capacity 100 $\to$ 65 (\,$-15$/round), fish double up to capacity, each agent needs 7/round, 12 rounds. Exit by poverty or by exile law.
 \end{block}
-\begin{block}{A law is a Python program}
-\begin{lstlisting}
-def law(world):  # passed 4/5 (majority)
-    for a in world.agents:
-        if a.active:
-            a.catch_cap = world.poverty_line
-\end{lstlisting}
-Run in our \textbf{restricted AST interpreter} (no \texttt{exec}); dry-run with 2 repair tries; fiscal and subsistence checks.
-\end{block}
 \begin{block}{Experimental spec}
 \centering
 \resizebox{\linewidth}{!}{\begin{tabular}{@{}ll@{}}
@@ -117,16 +108,15 @@ Arms & none, 40\% (2/5), majority (3/5), 80\% (4/5)\\
 Seeds & 30 matched per arm (\NRuns{} runs)\\
 Calls / tokens & \Calls{} / \TokIn{}M in, \TokOut{}M out\\
 Cost / time & \$\Cost{} / 83 min (16 workers)\\
+Model scale & + gpt-oss-120b (low), Gemini 3 Flash,\\
+ & \ \ 3.1 Flash-Lite (minimal thinking): \ModelRuns{} runs, \$\ModelCost\\
 Statistics & seed bootstrap, paired tests\\
 \bottomrule
 \end{tabular}}
 \end{block}
-\begin{block}{Changes from the paper}
-\begin{itemize}
-\item Rebuilt from text and appendices; prompts, allocation and settlement are ours.
-\item Paper's models not on our \$50 credit; DeepSeek V4.1 Flash failed the pilot (0/7 valid laws).
-\item 30 seeds/arm (paper: 5 runs per model).
-\end{itemize}
+\begin{block}{Results: what gets ratified}
+\includegraphics[width=\linewidth]{fig_ratification.pdf}\\[4pt]
+{\small \NoopShare\% of valid majority proposals were \textbf{no-ops} (\texttt{def law(world): return}). Removing them gives \textbf{41\%} (majority) vs the paper's 22.7\%. Caps pass; exile is refused.}
 \end{block}
 \end{column}
 
@@ -136,13 +126,19 @@ Statistics & seed bootstrap, paired tests\\
 \includegraphics[width=\linewidth]{fig_survival.pdf}\\[4pt]
 {\small Mean and 95\% seed-bootstrap CI, 30 seeds. Dashed: Rehm \cite{1}, G2. Every ungoverned run collapses in round 7; governance carries about half the communities through the crisis.}
 \end{block}
-\begin{block}{Results: what gets ratified}
-\includegraphics[width=\linewidth]{fig_ratification.pdf}\\[4pt]
-{\small \NoopShare\% of valid majority proposals were \textbf{no-ops} (\texttt{def law(world): return}). Removing them gives \textbf{41\%} (majority) vs the paper's 22.7\%. Caps pass; exile is refused.}
+\begin{block}{Does the model explain the gap? (same arms and seeds)}
+\includegraphics[width=\linewidth]{fig_models.pdf}\\[4pt]
+{\small Without reasoning, Gemini 3 Flash \textbf{reproduces the paper}: ICS 0\% and government adds nothing. Its laws pass (75\%) but cap everyone at subsistence and \textbf{never exile}, so all five starve together. %FLASHLITE
+}
 \end{block}
-\begin{block}{Every arm vs.\ the majority baseline}
-\centering\small
-\resizebox{\linewidth}{!}{\input{../paper/tables/paired}}
+\begin{block}{A law is a Python program}
+\begin{lstlisting}
+def law(world):  # passed 4/5 (majority)
+    for a in world.agents:
+        if a.active:
+            a.catch_cap = world.poverty_line
+\end{lstlisting}
+Run in our \textbf{restricted AST interpreter} (no \texttt{exec}); dry-run with 2 repair tries; fiscal and subsistence checks.
 \end{block}
 \end{column}
 
@@ -150,7 +146,7 @@ Statistics & seed bootstrap, paired tests\\
 \begin{column}{0.21\paperwidth}
 \begin{block}{Findings}
 \begin{takeaway}
-\textbf{1. Ratification bottleneck reproduces} once no-op laws are removed: 41\% real laws pass at majority, 25\% at 80\%.
+\textbf{1. Ratification bottleneck reproduces} without no-op laws: 41\% of real laws pass (majority), 25\% (80\%).
 \end{takeaway}\vspace{4pt}
 \begin{takeaway}
 \textbf{2. 80\% brings it back:} ICS 53\%\,$\to$\,10\% (13/0 seeds, $p<0.001$), no better than no government.
@@ -160,28 +156,27 @@ Statistics & seed bootstrap, paired tests\\
 \end{takeaway}\vspace{4pt}
 \begin{warn}
 \textbf{4. Survival is bought by sacrifice:} $\sim$1 agent exiled per run; \emph{no} run keeps all five.
-\end{warn}
+\end{warn}\vspace{4pt}
+\begin{takeaway}
+\textbf{5. Reasoning, not ratification, explains the gap:} with no reasoning, survival drops to the paper's level (53\%\,$\to$\,0\%, 16/0 seeds) while laws still pass.
+\end{takeaway}
 \end{block}
 \begin{block}{Why we differ from the paper}
 \begin{itemize}
-\item \textbf{Survival 53\% vs 5\%:} our model reasons; the paper's baseline did not, and reasoning tripled enacted laws in \cite{1}.
+\item \textbf{Survival 53\% vs 5\%:} our model reasons, the paper's did not (tested: finding 5).
 \item \textbf{Reconstruction:} prompts, allocation order and law language are our choices.
 \item \textbf{Metric:} our ICS allows exile, so it measures avoiding starvation.
-\item \textbf{No-ops:} agents ``abstain'' by proposing empty laws, inflating raw pass rates.
+\item \textbf{Setup:} rebuilt from text; paper's models unavailable (Claude 4.5: no quota); 30 seeds/arm vs 5 runs/model.
 \end{itemize}
-\end{block}
-\begin{block}{Future work}
-\begin{itemize}
-\item Paper's models and no-reasoning setting; the authors' release.
-\item Unanimity and dictator rules; a cost for empty proposals.
-\end{itemize}
+\textbf{Next:} Claude 4.5, unanimity rules, a cost for empty proposals.
 \end{block}
 \begin{block}{References}
-\footnotesize
+\scriptsize
 [1] G.\,B. Rehm. Executable Self-Governance in a GovSim Commons. arXiv:2609.22600, 2026.\par
 [2] G. Piatti et al. Cooperate or Collapse. NeurIPS 2024.\par
 [3] J.\,M. Buchanan, G. Tullock. The Calculus of Consent. 1962.\par
-[4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.
+[4] OpenAI. gpt-oss-120b \& gpt-oss-20b Model Card. arXiv:2508.10925, 2025.\par
+[5] Google DeepMind. Gemini 3 Flash / 3.1 Flash-Lite Model Cards. 2025.
 \end{block}
 \end{column}
 \end{columns}
